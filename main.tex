@@ -1,0 +1,69 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{vietnam}
+
+% Nạp file layer giao diện
+\usepackage{layer}
+
+% Các gói toán học, bảng biểu và đồ thị giống báo cáo mẫu
+\usepackage{amsmath, amssymb, bm}
+\usepackage{graphicx}
+\usepackage{booktabs, longtable, array, multirow}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+% Thư mục chứa ảnh mặc định
+\graphicspath{{images/}}
+
+% ========== THÔNG TIN TRANG BÌA ==========
+\logo[width=3cm]{hust_logo.png} % Xóa dòng này nếu chưa có ảnh logo
+\title{PHÂN TÍCH SỐ LIỆU}
+\subtitle{Suy luận về vector kỳ vọng}
+\info{GVHD: ThS. Lê Xuân Lý -- Mã lớp: 174369}
+\author{
+    Nguyễn Văn A & 2023xxxx \\
+    Trần Thị B & 2023xxxx \\
+    Lê Văn C & 2023xxxx \\
+}
+
+\begin{document}
+
+% 1. Trang bìa (tự động vẽ theo layer.sty)
+\maketitlepage
+
+% 2. Phần đầu báo cáo (đánh số trang La Mã i, ii, iii...)
+\pagenumbering{roman}
+\input{frontmatter/LoiCamOn.tex}
+\newpage
+\input{frontmatter/DanhGia.tex}
+\newpage
+
+\tableofcontents
+\newpage
+\input{frontmatter/KyHieu.tex}
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
+
+% 3. Nội dung chính (đánh số trang 1, 2, 3...)
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{sections/1&2Ninh.tex} \newpage
+\input{sections/3Loan.tex} \newpage
+\input{sections/4.1Minh.tex} \newpage
+\input{sections/4.2TramAnh.tex} \newpage
+\input{sections/4.3Vinh.tex} \newpage
+\input{sections/5Hang.tex} \newpage
+\input{sections/6.1Huy.tex} \newpage
+\input{sections/6.2Thuy.tex} \newpage
+\input{sections/7Thao.tex} \newpage
+\input{sections/8Khanh.tex} \newpage
+\input{sections/9BaiTap.tex} \newpage
+% 4. Lời kết và Tài liệu tham khảo
+\input{sections/KetLuan.tex} \newpage
+\input{sections/TLTK.tex}
+
+\end{document}

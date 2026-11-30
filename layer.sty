@@ -1,0 +1,166 @@
+\NeedsTeXFormat{LaTeX2e}
+\RequirePackage{geometry}
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm, a4paper}
+\RequirePackage{fix-cm}
+\RequirePackage{tikz}
+\usetikzlibrary{shapes.geometric, shapes.symbols}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\definecolor{HustRed}{RGB}{20,70,165}
+% \definecolor{SamiBlue}{RGB}{0,0,128}
+\RequirePackage{tcolorbox}
+\RequirePackage{fancyhdr}
+\fancyhf{}
+\pagestyle{fancy}
+\setlength\footskip{20pt}
+% \renewcommand{\textbf}[1]{\textcolor{\@usecolor}{\textbf{#1}}}
+\renewcommand{\headrulewidth}{1pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{\@usecolor}\leaders\hrule height \headrulewidth\hfill}}
+\if@twoside
+\fancyfoot[RO]{
+\makebox[1cm][l]{
+    \begin{tikzpicture}[baseline]
+    \node[anchor=base, signal, font=\bfseries, text=white, signal to=west, fill=\@usecolor, text width=\evensidemargin+1in+1cm, align=left](re){\sffamily\thepage};
+    \draw[overlay, \@usecolor, line width=1pt] (re.west)--++(-\textwidth+1cm,0);
+    \end{tikzpicture} 
+    }
+}
+\fancyfoot[LE]{
+\makebox[1cm][r]{
+    \begin{tikzpicture}[baseline]
+    \node[anchor=base, signal, font=\bfseries, text=white, signal to=east, fill=\@usecolor, text width=\oddsidemargin+1in+1cm, align=right](lo){\sffamily\thepage};
+    \draw[overlay, \@usecolor, line width=1pt] (lo.east)--++(\textwidth-1cm,0);
+    \end{tikzpicture} }
+}
+\fancyfoot[LO,RE]{
+\mbox{
+    \begin{tikzpicture}[baseline]
+    \node[anchor=north, font=\bfseries, text=\@usecolor, fill=white, rectangle, inner sep=0pt]{\sffamily };
+    \end{tikzpicture}
+    }
+}
+\else
+\rfoot{\makebox[1cm][l]{
+    \begin{tikzpicture}[baseline]
+    \node[anchor=base, signal, font=\bfseries, text=white, signal to=west, fill=\@usecolor, text width=\evensidemargin+1in+1cm, align=left](re){\sffamily\thepage};
+    \draw[overlay, \@usecolor, line width=1pt] (re.west)--++(-\textwidth+1cm,0);
+    \end{tikzpicture}
+    }
+}
+
+%Footer nhóm
+\lfoot{\mbox{
+    \begin{tikzpicture}[baseline]
+    \node[anchor=north, font=\bfseries, text=\@usecolor, fill=white, rectangle, inner sep=0pt]{\sffamily Nhóm 8};
+    \end{tikzpicture}
+    }
+}
+\fi
+\RequirePackage[explicit]{titlesec}
+\titleformat{\section}[hang]
+{\bfseries\sffamily}
+{\filright
+\begin{tikzpicture}
+\node[inner xsep=2pt,
+font=\color{white},minimum height=1cm,
+align=center, diamond, fill = \@usecolor, aspect=1.5
+]{\Large\thesection};
+\end{tikzpicture}
+}
+{-15pt}
+{
+\begin{tikzpicture}
+ \node[inner xsep=5pt,
+    align=left,  minimum height=1cm, signal, signal from=west, fill=\@usecolor, font=\color{white}, signal pointer angle = 67.38]
+    {\mbox{\Large\bfseries\raggedright\strut\hspace{3pt}#1
+    }};
+\end{tikzpicture}}
+\titleformat{\subsection}
+{\large\bfseries\color{\@usecolor}}
+{\thesubsection}{7.5pt}{#1}
+\titleformat{\subsubsection}
+{\bfseries\color{\@usecolor}}
+{\thesubsubsection}{7.5pt}{#1}
+\def\@insertlogo{}
+\newcommand{\logo}[2][]{
+\gdef\@insertlogo{\includegraphics[#1]{#2}}}
+\def\subtitle#1{\gdef\@subtitle{#1}}
+\def\@subtitle{\@latex@error{No \noexpand\subtitle given}\@ehc}
+\def\info#1{\gdef\@info{#1}}
+\def\@info{\@latex@error{No \noexpand\info given}\@ehc}
+\def\usecolor#1{\gdef\@usecolor{#1}}
+\def\@maketitle{
+\newpage\null
+\thispagestyle{empty}
+\begin{tikzpicture}[overlay, remember picture, shift=(current page.north west), x={(current page.north east)}, y={(current page.south west)}, place/.style={circle,draw,fill=\@usecolor,thick,inner sep=0pt,minimum size=1.5mm}]
+% \draw[\@usecolor, line width=0.1cm] (0,0.1)--(1,0.725);
+% % % \fill[\@usecolor!5] (0,0) rectangle (1,1);
+
+% \fill[\@usecolor!55] (0,0.3) rectangle (0.15,0.8);
+% \fill[\@usecolor!45] (0,0.2) rectangle (0.3,0.65);
+% \fill[\@usecolor!35] (0,0.1) rectangle (0.45,0.5);
+% \fill[\@usecolor!15] (0,0) rectangle (0.75,0.2);
+% \fill[\@usecolor!25] (0,0) rectangle (0.6,0.35);
+% \draw[thick, color=\@usecolor, line width=1mm, rounded corners =2mm] (0.03,0.015) rectangle (0.97,0.985);  % viền
+
+\fill[\@usecolor!15] (0.03,0.985) rectangle (0.75,0.85);
+\fill[\@usecolor!25] (0.03,0.985) rectangle (0.6,0.75);
+\fill[\@usecolor!35] (0.03,0.9) rectangle (0.45,0.6);
+\fill[\@usecolor!45] (0.03,0.8) rectangle (0.3,0.45);
+\fill[\@usecolor!55] (0.03,0.7) rectangle (0.15,0.25);
+\draw[thick, color=\@usecolor, line width=1mm, rounded corners =2mm] (0.03,0.015) rectangle (0.97,0.985);  % viền
+
+\node [align=left, right, inner ysep=25pt, inner xsep=0pt, font=\fontsize{36}{14}\selectfont\sffamily\bfseries\color{\@usecolor}] at (0.205,0.285) {\@title};
+\node[align=left, inner ysep=25pt, inner xsep=5pt, font=\sffamily\bfseries\color{\@usecolor}\fontsize{25}{12}\selectfont, right] at (0.205,0.375) {\@subtitle};
+\node[below right] at (0.325, 0.46) {\Large\begin{tabular}[t]{ll}
+
+
+\end{tabular}};
+\node[right] at (0.415, 0.572) {\Large \@info};
+\node[below right] at (0.460, 0.6) {\Large\begin{tabular}[t]{ll}
+\@author
+\end{tabular}};
+
+\node[above right] at (0.12,0.16) {\@insertlogo};
+% \node[above right] at (0.12,0.9) {\@insertfirstlogo};
+% \node[above right] at (0.7,0.15) {\@insertfirstlogo};
+% \node[above right] at (0.8,0.149) {\@insertsecondlogo};
+\end{tikzpicture}
+}
+
+\newenvironment{block}[1]
+{ \begin{tcolorbox}[%
+      colback=white,
+      colframe=\@usecolor,
+      arc=3mm,
+      title={\textbf{#1}},
+      colbacktitle=\@usecolor,
+      coltitle=white,
+      boxrule=2pt,
+     % detach title,
+      before upper={\tcbtitle\vskip0pt\par}
+    ]
+    \begin{minipage}{\textwidth}}
+{\end{minipage}
+\end{tcolorbox}}
+\setlist{format={\color{\@usecolor}\bfseries}}
+\newcommand{\maketitlepage}{
+\maketitle
+\thispagestyle{empty}
+\newpage
+\setcounter{page}{1}
+}
+\usecolor{HustRed}
+
+\pagestyle{fancy}
+\lhead{\textsf{\textcolor{\@usecolor}{\textbf{Mã HP}}}}
+\rhead{\textcolor{\@usecolor}{\textbf{\nouppercase{\leftmark}}}}
+
+% Footer cá nhân
+%\lfoot{\textsf{\textbf{\textcolor{\@usecolor}{Tên sinh viên – Mã SV}}}}
+
+\cfoot{}
+\rfoot{\textcolor{\@usecolor}{\thepage}}
+
+% Tăng độ dày đường kẻ nếu muốn
+\renewcommand{\footrulewidth}{0.4pt}
