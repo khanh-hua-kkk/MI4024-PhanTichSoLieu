@@ -1,0 +1,309 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{arydshln}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
+% Màu chủ đạo tương tự tài liệu gốc
+\definecolor{mainblue}{RGB}{12, 92, 156}
+\definecolor{lightbluebg}{RGB}{245, 249, 253}
+
+% Hộp công thức viền xanh, nền trắng
+\newtcolorbox{formulabox}[1][]{
+  colback=white,
+  colframe=mainblue,
+  boxrule=0.8pt,
+  arc=6pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  breakable,
+  #1
+}
+
+% Hộp kết quả/định lý có tiêu đề nền xanh
+\newtcolorbox{resultbox}[2][]{
+  colback=white,
+  colframe=mainblue,
+  colbacktitle=mainblue,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title={#2},
+  boxrule=0.8pt,
+  arc=6pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  breakable,
+  #1
+}
+
+% Đặt bộ đếm để section đầu tiên bắt đầu từ số 3
+\setcounter{section}{2}
+
+\begin{document}
+
+\section{Thống kê Hotelling's $T^2$ và Kiểm định tỷ số hợp lý}
+
+\subsection{Mở đầu về Hotelling's $T^2$ và Kiểm định Tỉ số hợp lý}
+
+\subsubsection{Đặt vấn đề bài toán kiểm định giả thuyết}
+Chúng ta đã giới thiệu thống kê $T^2$ thông qua sự tương tự với bình phương khoảng cách trong trường hợp đơn biến $t^2$. Trong thống kê, có một nguyên lý tổng quát để xây dựng các quy trình kiểm định được gọi là phương pháp kiểm định tỉ số hợp lý (likelihood ratio method). Thống kê $T^2$ đa biến hoàn toàn tương đương với kiểm định tỉ số hợp lý cho bài toán:
+\[
+H_0 : \boldsymbol{\mu} = \boldsymbol{\mu}_0 \quad \text{so với} \quad H_1 : \boldsymbol{\mu} \neq \boldsymbol{\mu}_0
+\]
+
+\subsubsection{Hàm hợp lý của phân phối chuẩn đa biến}
+Xét một mẫu ngẫu nhiên gồm $n$ quan sát $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_n$ được rút ra từ một quần thể tuân theo phân phối chuẩn đa biến $p$-chiều với vector kỳ vọng $\boldsymbol{\mu}$ và ma trận hiệp phương sai $\boldsymbol{\Sigma}$, ký hiệu là $N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$.
+
+Dựa vào hàm mật độ xác suất đồng thời của mẫu ngẫu nhiên, ta thiết lập được hàm hợp lý (likelihood function) biểu diễn khả năng quan sát được mẫu dữ liệu phụ thuộc vào các tham số chưa biết $\boldsymbol{\mu}$ và $\boldsymbol{\Sigma}$:
+
+\begin{formulabox}
+\begin{center}
+\textbf{Công thức hàm hợp lý tổng quát:}
+\end{center}
+\vspace{-6pt}
+\begin{equation}
+L(\boldsymbol{\mu}, \boldsymbol{\Sigma}) = \frac{1}{(2\pi)^{np/2}|\boldsymbol{\Sigma}|^{n/2}} \exp\left(-\frac{1}{2}\sum_{j=1}^{n}(\mathbf{x}_j - \boldsymbol{\mu})'\boldsymbol{\Sigma}^{-1}(\mathbf{x}_j - \boldsymbol{\mu})\right) \tag{1}
+\end{equation}
+\end{formulabox}
+
+\subsection{Tối đa hóa hàm hợp lý (Maximum Likelihood)}
+Phương pháp tỉ số hợp lý yêu cầu chúng ta phải tìm được các giá trị lớn nhất của hàm hợp lý trên hai không gian: không gian tham số tổng quát và không gian tham số bị ràng buộc
+
+\subsubsection{Ước lượng hợp lý cực đại trên toàn không gian tham số}
+Khi tham số $\boldsymbol{\mu}$ và $\boldsymbol{\Sigma}$ được biến thiên tự do trên toàn bộ không gian các tham số của chúng, hàm số đạt cực đại tại các ước lượng hợp lý cực đại (MLE) của mẫu.
+
+\begin{resultbox}{Giá trị cực đại của hàm hợp lý khi không có ràng buộc}
+\begin{equation}
+\max_{\boldsymbol{\mu}, \boldsymbol{\Sigma}} L(\boldsymbol{\mu}, \boldsymbol{\Sigma}) = \frac{1}{(2\pi)^{np/2}|\hat{\boldsymbol{\Sigma}}|^{n/2}} e^{-np/2} \tag{5-10}
+\end{equation}
+Với:
+\[
+\hat{\boldsymbol{\Sigma}} = \frac{1}{n}\sum_{j=1}^{n}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})' \quad \text{và} \quad \hat{\boldsymbol{\mu}} = \bar{\mathbf{x}} = \frac{1}{n}\sum_{j=1}^{n}\mathbf{x}_j
+\]
+\end{resultbox}
+
+\subsubsection{Ước lượng hợp lý cực đại dưới điều kiện giả thuyết $H_0$}
+Dưới giả thuyết $H_0 : \boldsymbol{\mu} = \boldsymbol{\mu}_0$, vector kỳ vọng $\boldsymbol{\mu}_0$ cố định. Lúc này, chỉ còn ma trận hiệp phương sai $\boldsymbol{\Sigma}$ có thể thay đổi để tìm giá trị ``hợp lý nhất'' dẫn đến mẫu quan sát được. Khi đó hàm hợp lý của phân phối chuẩn trở thành:
+\[
+L(\boldsymbol{\mu}_0, \boldsymbol{\Sigma}) = \frac{1}{(2\pi)^{np/2}|\boldsymbol{\Sigma}|^{n/2}} \exp\left(-\frac{1}{2}\sum_{j=1}^{n}(\mathbf{x}_j - \boldsymbol{\mu}_0)'\boldsymbol{\Sigma}^{-1}(\mathbf{x}_j - \boldsymbol{\mu}_0)\right)
+\]
+
+\begin{itemize}
+\item Theo (4-13) phần số mũ trong $L(\boldsymbol{\mu}_0, \boldsymbol{\Sigma})$ có thể được biến đổi thành:
+\[
+-\frac{1}{2}\sum_{j=1}^{n}(\mathbf{x}_j - \boldsymbol{\mu}_0)'\boldsymbol{\Sigma}^{-1}(\mathbf{x}_j - \boldsymbol{\mu}_0)
+\]
+\item Áp dụng các tính chất của toán tử truy vết ($\mathrm{tr}$):
+\begin{formulabox}
+\begin{itemize}
+\item[$\bullet$] $c = \mathrm{tr}(c)$
+\item[$\bullet$] $\mathrm{tr}(\mathbf{x}'\mathbf{A}\mathbf{x}) = \mathrm{tr}(\mathbf{A}\mathbf{x}\mathbf{x}')$
+\end{itemize}
+\end{formulabox}
+Ta thu được:
+\begin{align*}
+&= -\frac{1}{2}\sum_{j=1}^{n}\mathrm{tr}\left[(\mathbf{x}_j - \boldsymbol{\mu}_0)'\boldsymbol{\Sigma}^{-1}(\mathbf{x}_j - \boldsymbol{\mu}_0)\right] \\
+&= -\frac{1}{2}\sum_{j=1}^{n}\mathrm{tr}\left[\boldsymbol{\Sigma}^{-1}(\mathbf{x}_j - \boldsymbol{\mu}_0)(\mathbf{x}_j - \boldsymbol{\mu}_0)'\right] \\
+&= -\frac{1}{2}\mathrm{tr}\left[\boldsymbol{\Sigma}^{-1}\left(\sum_{j=1}^{n}(\mathbf{x}_j - \boldsymbol{\mu}_0)(\mathbf{x}_j - \boldsymbol{\mu}_0)'\right)\right]
+\end{align*}
+
+\item Đặt $\mathbf{B} = \sum_{j=1}^{n}(\mathbf{x}_j - \boldsymbol{\mu}_0)(\mathbf{x}_j - \boldsymbol{\mu}_0)'$. Khi đó:
+\[
+L(\boldsymbol{\mu}_0, \boldsymbol{\Sigma}) = \frac{1}{(2\pi)^{np/2}|\boldsymbol{\Sigma}|^{n/2}} \exp\left(-\frac{1}{2}\mathrm{tr}(\boldsymbol{\Sigma}^{-1}\mathbf{B})\right)
+\]
+
+\item Áp dụng kết quả 4.10 với ma trận $\mathbf{B}$ và $b = \frac{n}{2}$
+\end{itemize}
+
+\begin{resultbox}{Kết quả 4.10}
+Cho $\mathbf{B}$ là một ma trận đối xứng xác định dương cấp $p \times p$ và $b > 0$, khi đó ta có:
+\[
+\frac{1}{|\boldsymbol{\Sigma}|^b} e^{-\mathrm{tr}(\boldsymbol{\Sigma}^{-1}\mathbf{B})/2} \le \frac{1}{|\mathbf{B}|^b} (2b)^{pb} e^{-bp}
+\]
+với mọi ma trận xác định dương $\underset{(p \times p)}{\boldsymbol{\Sigma}}$, trong đó dấu bằng chỉ xảy ra khi $\boldsymbol{\Sigma} = \frac{1}{2b}\mathbf{B}$
+\end{resultbox}
+
+Khi đó ta có:
+\[
+\frac{1}{|\boldsymbol{\Sigma}|^{n/2}} e^{-\mathrm{tr}(\boldsymbol{\Sigma}^{-1}\mathbf{B})/2} \le \frac{1}{|\mathbf{B}|^{n/2}} n^{np/2} e^{-np/2} = \frac{1}{\left|\frac{1}{n}\mathbf{B}\right|^{n/2}} e^{-np/2} = \frac{1}{|\hat{\boldsymbol{\Sigma}}_0|^{n/2}} e^{-np/2}
+\]
+
+\begin{itemize}
+\item Nhân cả hai vế với $\frac{1}{(2\pi)^{np/2}}$ và xét dấu bằng xảy ra khi $\boldsymbol{\Sigma} = \frac{1}{2(n/2)}\mathbf{B} = \frac{1}{n}\mathbf{B} = \hat{\boldsymbol{\Sigma}}_0$, ta thu được:
+\end{itemize}
+
+\begin{resultbox}{Giá trị cực đại của hàm hợp lý dưới giả thuyết $H_0 : \boldsymbol{\mu} = \boldsymbol{\mu}_0$}
+\begin{equation}
+\max_{\boldsymbol{\Sigma}} L(\boldsymbol{\mu}_0, \boldsymbol{\Sigma}) = \frac{1}{(2\pi)^{np/2}|\hat{\boldsymbol{\Sigma}}_0|^{n/2}} e^{-np/2} \tag{5-11}
+\end{equation}
+\end{resultbox}
+
+với
+\[
+\hat{\boldsymbol{\Sigma}}_0 = \frac{1}{n}\sum_{j=1}^{n}(\mathbf{x}_j - \boldsymbol{\mu}_0)(\mathbf{x}_j - \boldsymbol{\mu}_0)'
+\]
+
+\subsection{Thống kê tỉ số hợp lý và Wilks' Lambda}
+
+\subsubsection{Thiết lập tỉ số hợp lý $\Lambda$}
+Để xác định xem $\boldsymbol{\mu}_0$ có phải là một giá trị hợp lý của vector kỳ vọng $\boldsymbol{\mu}$ hay không,ta sẽ so sánh cực đại bị ràng buộc của hàm hợp lý (khi $\boldsymbol{\mu} = \boldsymbol{\mu}_0$) so với cực đại không bị ràng buộc của hàm hợp lý (khi $\boldsymbol{\mu}$ biến thiên tự do).
+
+Tỉ số thu được từ phép so sánh này được gọi là \textbf{thống kê tỉ số hợp lý} (likelihood ratio statistic), ký hiệu là $\Lambda$:
+
+\begin{formulabox}
+\begin{center}
+\textbf{Công thức Thống kê tỉ số hợp lý $\Lambda$:}
+\end{center}
+\vspace{-6pt}
+\begin{equation}
+\Lambda = \frac{\max\limits_{\boldsymbol{\Sigma}} L(\boldsymbol{\mu}_0, \boldsymbol{\Sigma})}{\max\limits_{\boldsymbol{\mu}, \boldsymbol{\Sigma}} L(\boldsymbol{\mu}, \boldsymbol{\Sigma})} = \frac{\frac{1}{(2\pi)^{np/2}|\hat{\boldsymbol{\Sigma}}_0|^{n/2}} e^{-np/2}}{\frac{1}{(2\pi)^{np/2}|\hat{\boldsymbol{\Sigma}}|^{n/2}} e^{-np/2}} = \left(\frac{|\hat{\boldsymbol{\Sigma}}|}{|\hat{\boldsymbol{\Sigma}}_0|}\right)^{n/2} \tag{5-12}
+\end{equation}
+\end{formulabox}
+
+\subsubsection{Đại lượng Wilks' Lambda ($\Lambda^{2/n}$) và tiêu chuẩn bác bỏ $H_0$}
+Lấy lũy thừa bậc $2/n$ của thống kê $\Lambda$ nhằm khử số mũ $n/2$, ta thu được đại lượng tương đương là tỷ số giữa hai định thức ma trận hiệp phương sai ước lượng, gọi là \textbf{Wilks' lambda}: $\Lambda^{2/n} = \frac{|\hat{\boldsymbol{\Sigma}}|}{|\hat{\boldsymbol{\Sigma}}_0|}$.
+
+Nguyên lý của kiểm định chỉ ra rằng: Nếu giá trị quan sát được của tỉ số hợp lý này quá nhỏ, thì giả thuyết $H_0 : \boldsymbol{\mu} = \boldsymbol{\mu}_0$ sẽ bị bác bỏ.
+
+\begin{resultbox}{Tiêu chuẩn bác bỏ kiểm định tỉ số hợp lý}
+Kiểm định tỉ số hợp lý của giả thuyết $H_0 : \boldsymbol{\mu} = \boldsymbol{\mu}_0$ so với $H_1 : \boldsymbol{\mu} \neq \boldsymbol{\mu}_0$ sẽ bác bỏ $H_0$ nếu:
+\begin{equation}
+\Lambda = \left(\frac{|\hat{\boldsymbol{\Sigma}}|}{|\hat{\boldsymbol{\Sigma}}_0|}\right)^{n/2} < c_\alpha \tag{5-13}
+\end{equation}
+Trong đó $c_\alpha$ là phân vị mức $100\alpha\%$ phía dưới của phân phối của thống kê $\Lambda$.
+\end{resultbox}
+
+\textbf{Nhận xét về giá trị tới hạn $c_\alpha$:} Về mặt lý thuyết, phân phối chính xác của thống kê $\Lambda$ là một hàm rất phức tạp. Do đó, việc tính toán hay tra bảng trực tiếp giá trị $c_\alpha$ trong thực hành là điều gần như không thể. Để vượt qua khó khăn này, các nhà thống kê không tìm trực tiếp $c_\alpha$, mà sử dụng các biến đổi toán học để quy bài toán về các phân phối quen thuộc và dễ tra bảng hơn (như phân phối Fisher cho cỡ mẫu bất kỳ, hoặc phân phối Chi-bình phương cho cỡ mẫu lớn).
+
+\subsection{Mối liên hệ giữa Wilks' Lambda và Hotelling's $T^2$}
+Theo công thức (5-13) thống kê kiểm định tỉ số hợp lý là lũy thừa của tỉ số các phương sai tổng quát. May mắn thay, nhờ có mối liên hệ toán học trực tiếp giữa $T^2$ và $\Lambda$, chúng ta không cần phải tìm phân phối phức tạp của $\Lambda$ để thực hiện kiểm định.
+
+\subsubsection{Định lý và ý nghĩa của Kết quả 5.1}
+\begin{resultbox}{Kết quả 5.1}
+Cho $\mathbf{X}_1, \mathbf{X}_2, \dots, \mathbf{X}_n$ là mẫu ngẫu nhiên từ tổng thể tuân theo phân phối chuẩn đa biến $N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$. Khi đó, kiểm định dựa trên thống kê $T^2$ tương đương với kiểm định tỷ số hợp lý đối với giả thuyết $H_0 : \boldsymbol{\mu} = \boldsymbol{\mu}_0$ đối với $H_1 : \boldsymbol{\mu} \neq \boldsymbol{\mu}_0$ bởi vì:
+\begin{equation}
+\Lambda^{2/n} = \left(1 + \frac{T^2}{n - 1}\right)^{-1} \tag{5-14}
+\end{equation}
+\end{resultbox}
+
+Hệ thức (5-14) cho thấy rằng giả thuyết $H_0$ bị bác bỏ khi các giá trị của Wilks' lambda quá nhỏ hay khi các giá trị của $T^2$ quá lớn. Các giá trị tới hạn của $T^2$ có thể dễ dàng xác định thông qua phân phối Fisher đã biết.
+
+\subsubsection{Chứng minh toán học chi tiết sự tương đương}
+Để chứng minh đẳng thức trên, ta sẽ sử dụng phương pháp tính định thức của một ma trận khối-. Ta định nghĩa ma trận khối $\mathbf{A}$ kích thước $(p + 1) \times (p + 1)$ như sau:
+\[
+\mathbf{A} = \left[\begin{array}{c:c}
+\displaystyle\sum_{j=1}^{n}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})' & \sqrt{n}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0) \\[10pt]
+\hdashline
+\rule{0pt}{15pt}\sqrt{n}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)' & -1
+\end{array}\right] = \left[\begin{array}{c:c}
+\mathbf{A}_{11} & \mathbf{A}_{12} \\[2pt]
+\hdashline
+\rule{0pt}{13pt}\mathbf{A}_{21} & \mathbf{A}_{22}
+\end{array}\right]
+\]
+
+Theo tính chất định thức của ma trận phân khối (Bài tập 4.11), định thức của $\mathbf{A}$ có thể được tính theo hai cách khác nhau:
+\begin{equation}
+|\mathbf{A}| = |\mathbf{A}_{22}| \cdot |\mathbf{A}_{11} - \mathbf{A}_{12}\mathbf{A}_{22}^{-1}\mathbf{A}_{21}| = |\mathbf{A}_{11}| \cdot |\mathbf{A}_{22} - \mathbf{A}_{21}\mathbf{A}_{11}^{-1}\mathbf{A}_{12}| \tag{2}
+\end{equation}
+
+\textbf{Cách 1: Khai triển vế trái của (2)}
+
+Ta có phần tử vô hướng $\mathbf{A}_{22} = -1 \implies |\mathbf{A}_{22}| = -1$ và $\mathbf{A}_{22}^{-1} = -1$. Thế vào vế trái:
+\begin{align*}
+|\mathbf{A}| &= (-1)\left|\sum_{j=1}^{n}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})' - \sqrt{n}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)(-1)\sqrt{n}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\right| \\
+&= (-1)\left|\sum_{j=1}^{n}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})' + n(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\right|
+\end{align*}
+
+Áp dụng phép phân rã tổng bình phương quen thuộc (Phương trình 4-14), biểu thức trong dấu định thức chính là $\sum_{j=1}^{n}(\mathbf{x}_j - \boldsymbol{\mu}_0)(\mathbf{x}_j - \boldsymbol{\mu}_0)' = n\hat{\boldsymbol{\Sigma}}_0$. Do đó:
+\begin{equation}
+|\mathbf{A}| = (-1)|n\hat{\boldsymbol{\Sigma}}_0| \tag{3}
+\end{equation}
+
+\textbf{Cách 2: Khai triển vế phải của (2)}
+
+Ta có $\mathbf{A}_{11} = \sum_{j=1}^{n}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})' = n\hat{\boldsymbol{\Sigma}} = (n - 1)\mathbf{S}$, với $\mathbf{S}$ là ma trận hiệp phương sai mẫu. Từ đó, nghịch đảo $\mathbf{A}_{11}^{-1} = \frac{1}{n-1}\mathbf{S}^{-1}$. Thế vào vế phải của phương trình định thức:
+\begin{align*}
+|\mathbf{A}| &= |n\hat{\boldsymbol{\Sigma}}| \cdot \left|-1 - \sqrt{n}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\left[\frac{1}{n - 1}\mathbf{S}^{-1}\right]\sqrt{n}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)\right| \\
+&= |n\hat{\boldsymbol{\Sigma}}| \cdot \left(-1 - \frac{n}{n - 1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)\right)
+\end{align*}
+
+Nhắc lại định nghĩa của Hotelling's $T^2 = n(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)$. Đưa $T^2$ vào biểu thức, ta có:
+\begin{equation}
+|\mathbf{A}| = |n\hat{\boldsymbol{\Sigma}}| \cdot \left(-1 - \frac{T^2}{n - 1}\right) = (-1)|n\hat{\boldsymbol{\Sigma}}|\left(1 + \frac{T^2}{n - 1}\right) \tag{4}
+\end{equation}
+
+\textbf{Cân bằng hai kết quả}
+
+Cho hai biểu thức (3) và (4) bằng nhau:
+\[
+(-1)|n\hat{\boldsymbol{\Sigma}}_0| = (-1)|n\hat{\boldsymbol{\Sigma}}|\left(1 + \frac{T^2}{n - 1}\right)
+\]
+
+Sử dụng tính chất định thức $|k\mathbf{M}| = k^p|\mathbf{M}|$, ta có $|n\hat{\boldsymbol{\Sigma}}_0| = n^p|\hat{\boldsymbol{\Sigma}}_0|$ và $|n\hat{\boldsymbol{\Sigma}}| = n^p|\hat{\boldsymbol{\Sigma}}|$. Triệt tiêu $(-1)$ và $n^p$ ở cả hai vế:
+\[
+|\hat{\boldsymbol{\Sigma}}_0| = |\hat{\boldsymbol{\Sigma}}|\left(1 + \frac{T^2}{n - 1}\right) \implies \frac{|\hat{\boldsymbol{\Sigma}}|}{|\hat{\boldsymbol{\Sigma}}_0|} = \left(1 + \frac{T^2}{n - 1}\right)^{-1}
+\]
+
+Theo định nghĩa $\Lambda^{2/n} = \frac{|\hat{\boldsymbol{\Sigma}}|}{|\hat{\boldsymbol{\Sigma}}_0|}$, ta thu được điều phải chứng minh.
+
+\subsubsection{Ứng dụng tính toán $T^2$ thông qua định thức ma trận}
+Bằng cách giải phương trình (5-14) theo ẩn $T^2$, chúng ta có thể tính được thống kê $T^2$ chỉ bằng tỉ số của hai định thức mà không cần phải trải qua bước tính ma trận nghịch đảo $\mathbf{S}^{-1}$ phức tạp:
+
+\begin{formulabox}
+\begin{center}
+\textbf{Công thức tính nhanh $T^2$ bằng định thức:}
+\end{center}
+\vspace{-6pt}
+\begin{equation}
+T^2 = \frac{(n - 1)|\hat{\boldsymbol{\Sigma}}_0|}{|\hat{\boldsymbol{\Sigma}}|} - (n - 1) = \frac{(n - 1)\left|\sum_{j=1}^{n}(\mathbf{x}_j - \boldsymbol{\mu}_0)(\mathbf{x}_j - \boldsymbol{\mu}_0)'\right|}{\left|\sum_{j=1}^{n}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})'\right|} - (n - 1) \tag{5-15}
+\end{equation}
+\end{formulabox}
+
+\subsection{Phương pháp Kiểm định Tỉ số Hợp lý Tổng quát}
+Các phương pháp kiểm định tỉ số hợp lý rất phổ biến trong phân tích đa biến. Các tính chất tối ưu của chúng đối với mẫu lớn vẫn đúng trong những bối cảnh rất tổng quát. Phần này sẽ trình bày nền tảng lý thuyết mở rộng của phương pháp này.
+
+\subsubsection{Mô hình không gian tham số tổng quát và thống kê $\Lambda$}
+Giả sử $\boldsymbol{\theta}$ là một vector chứa tất cả các tham số chưa biết của quần thể. Vector tham số $\boldsymbol{\theta}$ nhận các giá trị nằm trong toàn bộ không gian tham số $\Theta$. Gọi $L(\boldsymbol{\theta})$ là hàm hợp lý thu được bằng cách tính giá trị hàm mật độ đồng thời của mẫu tại các giá trị quan sát $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_n$.
+
+Dưới giả thuyết không $H_0 : \boldsymbol{\theta} \in \Theta_0$, tham số $\boldsymbol{\theta}$ bị giới hạn nằm trong một không gian con $\Theta_0$ (là tập con của $\Theta$). Kiểm định tỉ số hợp lý của giả thuyết $H_0$ sẽ so sánh giá trị lớn nhất của hàm hợp lý trên không gian con $\Theta_0$ với giá trị lớn nhất trên toàn không gian $\Theta$.
+
+\begin{formulabox}
+\begin{center}
+\textbf{Công thức thống kê tỉ số hợp lý tổng quát:}
+\end{center}
+\vspace{-6pt}
+\begin{equation}
+\Lambda = \frac{\max_{\boldsymbol{\theta} \in \Theta_0} L(\boldsymbol{\theta})}{\max_{\boldsymbol{\theta} \in \Theta} L(\boldsymbol{\theta})} \tag{5-16}
+\end{equation}
+\end{formulabox}
+
+\subsubsection{Quy tắc quyết định và Tính chất phân phối mẫu lớn}
+Theo trực giác, chúng ta sẽ bác bỏ $H_0$ nếu giá trị lớn nhất của hàm hợp lý thu được bằng cách cho phép $\boldsymbol{\theta}$ biến thiên trong tập $\Theta_0$ nhỏ hơn rất nhiều so với giá trị lớn nhất thu được khi cho phép $\boldsymbol{\theta}$ biến thiên trên toàn bộ $\Theta$. Khi tử số của biểu thức (5-16) nhỏ hơn nhiều so với mẫu số, điều đó có nghĩa là $\Theta_0$ không chứa các giá trị hợp lý của $\boldsymbol{\theta}$.
+
+Quy tắc quyết định sẽ là: \textbf{Bác bỏ $H_0$ nếu} $\Lambda < c$, với $c$ là một hằng số được chọn phù hợp với mức ý nghĩa $\alpha$.
+
+Trong mỗi ứng dụng của phương pháp tỉ số hợp lý, chúng ta cần tìm phân phối mẫu của thống kê $\Lambda$ để xác định ngưỡng $c$. Tuy nhiên, phương pháp này sở hữu một đặc tính tiệm cận rất mạnh mẽ:
+
+\begin{resultbox}{Kết quả 5.2 Tính chất phân phối mẫu lớn}
+Khi kích thước mẫu $n$ đủ lớn và một số điều kiện chính quy nhất định được thỏa mãn, phân phối mẫu của đại lượng biến đổi:
+\[
+-2\ln\Lambda
+\]
+sẽ xấp xỉ rất tốt với \textbf{phân phối Chi-bình phương ($\chi^2$)}.
+
+Số bậc tự do của phân phối $\chi^2$ này bằng số chiều của không gian $\Theta$ trừ đi số chiều của không gian con $\Theta_0$ (tức là bằng hiệu số lượng tham số độc lập cần ước lượng giữa hai không gian).
+\end{resultbox}
+
+Điều này giúp giải thích một phần tại sao các quy trình kiểm định tỉ số hợp lý lại được sử dụng rộng rãi và phổ biến đến vậy trong thực hành thống kê hiện đại, đặc biệt là khi làm việc với các bộ dữ liệu lớn mà giả định phân phối chuẩn có thể được nới lỏng.
+
+\end{document}
