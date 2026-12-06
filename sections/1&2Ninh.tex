@@ -1,0 +1,639 @@
+% =====================================================================
+%  PHẦN CỦA NINH: Chương 1 (Giới thiệu) và Chương 2 (Kiểm định giả thuyết
+%  về vector kỳ vọng của tổng thể)
+%  Tương ứng Mục 5.1 và 5.2 -- Johnson & Wichern, Applied Multivariate
+%  Statistical Analysis (6th ed.), tr. 210--216.
+%  Chỉ dùng các gói đã nạp trong main.tex / layer.sty
+%  (amsmath, amssymb, bm, tcolorbox, tikz, enumitem, booktabs, ...).
+% =====================================================================
+
+% ---- Hộp công thức viền bo góc (màu đồng bộ theo \usecolor của layer.sty)
+\makeatletter
+\newtcolorbox{ninhcongthuc}{%
+  colback=white, colframe=\@usecolor, arc=3mm, boxrule=1pt,
+  left=6pt, right=6pt, top=0pt, bottom=2pt}
+\makeatother
+
+% =====================================================================
+\section{Giới thiệu}
+\label{sec:Ninh-gioithieu}
+
+Trong những năm gần đây, khoa học dữ liệu và thống kê ứng dụng phát triển
+mạnh mẽ, kéo theo việc dữ liệu trở thành nguồn tài nguyên then chốt để mô tả
+hiện tượng, phát hiện quy luật và hỗ trợ ra quyết định. Ở hầu hết các lĩnh vực
+như kinh tế, tài chính, y sinh, sản xuất công nghiệp hay khoa học xã hội, mỗi
+đối tượng được khảo sát thường không chỉ được mô tả bởi một con số mà bởi
+nhiều đặc trưng đo đồng thời. Vì vậy, người phân tích không thể dừng lại ở
+việc xem xét từng biến tách rời mà cần nghiên cứu cả mối liên hệ giữa chúng.
+Đây chính là lý do các phương pháp thống kê nhiều chiều ngày càng được quan tâm
+và sử dụng rộng rãi.
+
+Chương này là chương đầu tiên mang tính \emph{phương pháp} của giáo trình: các
+khái niệm và kết quả đã được xây dựng ở những chương trước -- về ma trận dữ
+liệu, khoảng cách thống kê, đại số ma trận và phân phối chuẩn nhiều chiều --
+nay được vận dụng để xây dựng các kỹ thuật phân tích dữ liệu cụ thể. Một phần
+lớn công việc phân tích dữ liệu xoay quanh \emph{suy luận thống kê}, tức là
+rút ra những kết luận có cơ sở về tổng thể dựa trên thông tin thu được từ một
+mẫu.
+
+Khác với thống kê một chiều, nơi ta chỉ quan tâm đến một đại lượng ngẫu nhiên
+duy nhất, thống kê nhiều chiều mô hình hóa đồng thời nhiều biến ngẫu nhiên có
+thể tương quan với nhau. Trong thực tế, các biến hiếm khi độc lập hoàn toàn:
+các chỉ số sinh hóa của một bệnh nhân cùng biến động theo tình trạng sức khỏe;
+nhiều chỉ tiêu chất lượng của một sản phẩm cùng chịu tác động của một dây
+chuyền công nghệ; các chỉ tiêu kinh tế như thu nhập, chi tiêu và lạm phát có
+liên hệ chặt chẽ với nhau. Nếu tách riêng từng biến và bỏ qua cấu trúc tương
+quan, kết luận rút ra có thể không phản ánh đúng bản chất dữ liệu. Thông điệp
+xuyên suốt của phân tích đa biến, và cũng là thông điệp được minh họa bởi các
+phương pháp trong chương này, là: \textbf{$p$ biến có tương quan với nhau cần
+được phân tích một cách đồng thời}.
+
+Trong bức tranh đó, bài toán suy luận về vector kỳ vọng giữ vai trò trung tâm.
+Vector kỳ vọng đại diện cho ``vị trí trung bình'' của tổng thể trong không gian
+nhiều chiều. Mặc dù quá trình trình bày sẽ bắt đầu từ việc thảo luận về kiểm
+định giả thuyết, mục tiêu cuối cùng là đi tới một phân tích thống kê đầy đủ về
+các thành phần của vector kỳ vọng thông qua các \emph{phát biểu tin cậy đồng
+thời}. Cụ thể, báo cáo tập trung vào hai hướng tiếp cận gắn bó với nhau:
+\begin{itemize}
+  \item \textbf{Kiểm định giả thuyết:} đánh giá xem một vector giá trị cho
+        trước $\boldsymbol{\mu}_0$ có phải là một giá trị hợp lý của vector kỳ
+        vọng tổng thể hay không;
+  \item \textbf{Ước lượng bằng miền tin cậy:} xác định tập hợp tất cả các giá
+        trị của vector kỳ vọng phù hợp với dữ liệu ở một mức tin cậy cho trước.
+\end{itemize}
+
+Đối với trường hợp một chiều, bài toán kiểm định kỳ vọng đã được giải quyết
+trọn vẹn bằng thống kê $t$ của Student. Khi chuyển sang nhiều chiều, ta không
+còn so sánh một số với một số mà phải so sánh cả một vector trung bình với một
+vector giả thuyết, đồng thời phải tính đến cấu trúc phương sai -- hiệp phương
+sai giữa các biến. Công cụ tự nhiên cho nhiệm vụ này là thống kê
+\textbf{Hotelling's $T^2$}, một sự mở rộng trực tiếp của bình phương thống kê
+$t$. Điểm mạnh của $T^2$ là nó không đo độ lệch riêng lẻ trên từng thành phần
+mà đo khoảng cách tổng thể giữa vector trung bình mẫu và vector giả thuyết,
+có hiệu chỉnh theo độ biến thiên và tương quan của các biến thông qua ma trận
+hiệp phương sai mẫu.
+
+Bên cạnh $T^2$, chương này còn đề cập tới nhiều công cụ quan trọng khác: kiểm
+định tỷ số hợp lý, miền tin cậy và khoảng tin cậy đồng thời, phương pháp
+Bonferroni cho nhiều phép so sánh, suy luận mẫu lớn dựa trên xấp xỉ tiệm cận,
+biểu đồ kiểm soát chất lượng đa biến cũng như cách xử lý khi dữ liệu có quan
+sát bị khuyết. Những công cụ này cho phép không chỉ kiểm định một giả thuyết
+cụ thể mà còn đánh giá đồng thời nhiều khía cạnh của vector kỳ vọng, đồng thời
+kiểm soát được xác suất sai lầm chung của toàn bộ bài toán -- điều mà việc kiểm
+định rời rạc từng thành phần không đảm bảo được.
+
+Nội dung báo cáo được tổ chức theo các chương chính sau:
+\begin{itemize}
+  \item \textbf{Chương 2: Kiểm định giả thuyết về vector kỳ vọng của tổng thể}
+  \item \textbf{Chương 3: Thống kê Hotelling's $T^2$ và Kiểm định tỷ số hợp lý}
+  \item \textbf{Chương 4: Phân tích thống kê đa biến}
+  \item \textbf{Chương 5: Suy luận mẫu lớn cho vector kỳ vọng}
+  \item \textbf{Chương 6: Biểu đồ kiểm soát chất lượng đa biến}
+  \item \textbf{Chương 7: Suy luận về vector kỳ vọng khi có quan sát bị khuyết}
+  \item \textbf{Chương 8: Khó khăn do sự phụ thuộc thời gian trong các quan sát
+        đa biến}
+  \item \textbf{Chương 9: Bài tập}
+\end{itemize}
+
+% Chương 2 bắt đầu ở trang mới
+\newpage
+
+% =====================================================================
+\section[Kiểm định giả thuyết về vector kỳ vọng của tổng thể]{\parbox{10.5cm}{\raggedright Kiểm định giả thuyết về vector kỳ vọng của tổng thể}}
+\label{sec:Ninh-kiemdinh}
+
+\subsection{Bài toán}
+
+Mục đích cốt lõi của suy luận thống kê là sử dụng thông tin từ mẫu để đưa ra
+kết luận về tổng thể. Với dữ liệu một biến, đối tượng cần suy luận là kỳ vọng
+của một biến ngẫu nhiên. Tuy nhiên, trong phần lớn các ứng dụng, mỗi quan sát
+gồm nhiều đặc trưng được đo cùng lúc, do đó cần được biểu diễn bằng một vector
+ngẫu nhiên. Khi ấy, đối tượng suy luận không còn là từng kỳ vọng riêng lẻ mà là
+toàn bộ vector kỳ vọng của tổng thể.
+
+Giả sử $\mathbf{X}$ là vector ngẫu nhiên $p$ chiều có phân phối chuẩn nhiều
+chiều $N_p(\boldsymbol{\mu},\boldsymbol{\Sigma})$, trong đó vector kỳ vọng
+$\boldsymbol{\mu}$ và ma trận hiệp phương sai $\boldsymbol{\Sigma}$ đều chưa
+biết. Từ tổng thể này, ta rút ra một mẫu ngẫu nhiên gồm $n$ quan sát độc lập
+\[
+  \mathbf{X}_1, \mathbf{X}_2, \ldots, \mathbf{X}_n .
+\]
+Mỗi $\mathbf{X}_j$ là một vector $p$ chiều ghi nhận đồng thời các đặc trưng của
+đối tượng thứ $j$. Thông tin của mẫu được cô đọng qua hai đại lượng: vector
+trung bình mẫu và ma trận hiệp phương sai mẫu
+\[
+  \bar{\mathbf{X}} = \frac{1}{n}\sum_{j=1}^{n}\mathbf{X}_j ,\qquad
+  \mathbf{S} = \frac{1}{n-1}\sum_{j=1}^{n}
+  (\mathbf{X}_j-\bar{\mathbf{X}})(\mathbf{X}_j-\bar{\mathbf{X}})' .
+\]
+
+Câu hỏi đặt ra là: \emph{từ mẫu quan sát được, ta có thể kết luận gì về vector
+kỳ vọng $\boldsymbol{\mu}$ của tổng thể?} Câu hỏi này thường được cụ thể hóa
+thành hai dạng:
+\begin{enumerate}
+  \item \textbf{Kiểm định giả thuyết:} xét xem một vector cho trước
+        $\boldsymbol{\mu}_0$ có phải là giá trị hợp lý của
+        $\boldsymbol{\mu}$ hay không.
+  \item \textbf{Ước lượng:} xây dựng miền tin cậy cho $\boldsymbol{\mu}$,
+        tức tập các giá trị khả dĩ của vector kỳ vọng ở một mức tin cậy cho
+        trước.
+\end{enumerate}
+
+Ở trường hợp một chiều, cả hai dạng bài toán đều được giải quyết trọn vẹn nhờ
+kiểm định $t$ và khoảng tin cậy dựa trên phân phối Student. Khi chuyển sang
+nhiều chiều, khó khăn mới nảy sinh, chủ yếu do các biến có thể tương quan với
+nhau. Một cách làm thiếu chặt chẽ là kiểm định riêng rẽ từng thành phần của
+$\boldsymbol{\mu}$: cách này bỏ qua cấu trúc hiệp phương sai và có thể dẫn tới
+kết luận sai lệch, nhất là khi các biến tương quan mạnh. Do đó, ta cần những
+thủ tục xem xét \emph{đồng thời} mọi thành phần của vector kỳ vọng.
+
+Trong chương này, các công cụ cần thiết sẽ được xây dựng theo trình tự: trước
+hết nhắc lại lý thuyết một chiều, sau đó tổng quát hóa sang nhiều chiều bằng
+thống kê Hotelling's $T^2$.
+
+% ---------------------------------------------------------------------
+\subsection{Kiểm định giả thuyết 1 chiều}
+
+Để làm nền tảng cho trường hợp nhiều chiều, ta nhắc lại cách xác định xem một
+giá trị cụ thể $\mu_0$ có phải là giá trị hợp lý cho kỳ vọng tổng thể $\mu$ hay
+không.
+
+Giả sử $X$ là biến ngẫu nhiên có phân phối chuẩn $N(\mu,\sigma^2)$ với kỳ vọng
+$EX=\mu$ chưa biết. Dưới góc độ kiểm định, vấn đề được phát biểu thành bài toán
+kiểm định hai giả thuyết cạnh tranh:
+
+\begin{block}{Bài toán kiểm định}
+  \[
+    H_0:\ \mu=\mu_0 \qquad\text{và}\qquad H_1:\ \mu\neq\mu_0
+  \]
+  Trong đó $H_0$ là giả thuyết không, $H_1$ là đối thuyết (hai phía).
+\end{block}
+
+Với $X_1,X_2,\ldots,X_n$ là một mẫu ngẫu nhiên lấy từ tổng thể chuẩn, trung bình
+mẫu và phương sai mẫu hiệu chỉnh được xác định bởi
+\[
+  \bar{X}=\frac{1}{n}\sum_{j=1}^{n}X_j ,\qquad
+  s^2=\frac{1}{n-1}\sum_{j=1}^{n}(X_j-\bar{X})^2 .
+\]
+Tiêu chuẩn kiểm định thích hợp là
+\[
+  t=\frac{\bar{X}-\mu_0}{s/\sqrt{n}} .
+\]
+Khi $H_0$ đúng, thống kê này tuân theo phân phối Student với $n-1$ bậc tự do.
+Ta bác bỏ $H_0$, tức kết luận $\mu_0$ không phải là giá trị hợp lý của $\mu$,
+khi giá trị quan sát $|t|$ vượt quá một phân vị xác định của phân phối $t$ với
+$n-1$ bậc tự do.
+
+Bác bỏ $H_0$ khi $|t|$ lớn cũng tương đương với bác bỏ $H_0$ khi bình phương
+của nó lớn:
+\begin{ninhcongthuc}
+  \begin{equation}
+    t^2=\frac{(\bar{X}-\mu_0)^2}{s^2/n}
+       = n(\bar{X}-\mu_0)(s^2)^{-1}(\bar{X}-\mu_0)
+    \tag{5-1}
+  \end{equation}
+\end{ninhcongthuc}
+
+Đại lượng $t^2$ trong (5-1) chính là bình phương khoảng cách từ trung bình mẫu
+$\bar{X}$ đến giá trị cần kiểm định $\mu_0$, trong đó đơn vị đo khoảng cách là
+$s/\sqrt{n}$ -- độ lệch chuẩn ước lượng của $\bar{X}$. Khi đã có các giá trị
+quan sát $\bar{x}$ và $s^2$, quy tắc kiểm định trở thành: bác bỏ $H_0$, chấp
+nhận $H_1$ ở mức ý nghĩa $\alpha$ nếu
+\begin{ninhcongthuc}
+  \begin{equation}
+    n(\bar{x}-\mu_0)(s^2)^{-1}(\bar{x}-\mu_0) > t_{n-1}^2(\alpha/2)
+    \tag{5-2}
+  \end{equation}
+\end{ninhcongthuc}
+trong đó $t_{n-1}(\alpha/2)$ là phân vị trên thứ $100(\alpha/2)$ của phân phối
+$t$ với $n-1$ bậc tự do.
+
+% ---------------------------------------------------------------------
+\subsection{Khoảng tin cậy}
+
+Nếu $H_0$ không bị bác bỏ, ta kết luận $\mu_0$ là một giá trị hợp lý cho kỳ vọng
+của tổng thể chuẩn. Câu hỏi tiếp theo là: liệu còn những giá trị nào khác của
+$\mu$ cũng phù hợp với dữ liệu? Câu trả lời là có -- thực tế luôn tồn tại cả
+một \emph{tập hợp} các giá trị khả dĩ cho kỳ vọng của tổng thể chuẩn.
+
+Từ mối tương ứng quen thuộc giữa miền chấp nhận của kiểm định
+$H_0:\mu=\mu_0$ với $H_1:\mu\neq\mu_0$ và khoảng tin cậy cho $\mu$, ta có
+\[
+  \bigl\{\text{Không bác bỏ } H_0:\mu=\mu_0 \text{ ở mức } \alpha\bigr\}
+  \iff
+  \left|\frac{\bar{x}-\mu_0}{s/\sqrt{n}}\right| \le t_{n-1}(\alpha/2),
+\]
+điều này tương đương với
+\[
+  \left\{\mu_0 \text{ nằm trong khoảng tin cậy } 100(1-\alpha)\% :\
+  \bar{x}\pm t_{n-1}(\alpha/2)\frac{s}{\sqrt{n}}\right\},
+\]
+hay
+\begin{ninhcongthuc}
+  \begin{equation}
+    \bar{x}-t_{n-1}(\alpha/2)\frac{s}{\sqrt{n}}
+    \;\le\; \mu_0 \;\le\;
+    \bar{x}+t_{n-1}(\alpha/2)\frac{s}{\sqrt{n}}
+    \tag{5-3}
+  \end{equation}
+\end{ninhcongthuc}
+
+Như vậy, khoảng tin cậy chính là tập hợp tất cả các giá trị $\mu_0$ \emph{không}
+bị bác bỏ bởi kiểm định mức $\alpha$ của $H_0:\mu=\mu_0$. Hai cách tiếp cận --
+kiểm định và ước lượng khoảng -- vì thế mang cùng một lượng thông tin.
+
+Cần lưu ý rằng trước khi lấy mẫu, khoảng tin cậy $100(1-\alpha)\%$ trong (5-3)
+là một \emph{khoảng ngẫu nhiên}, bởi hai đầu mút của nó phụ thuộc vào các biến
+ngẫu nhiên $\bar{X}$ và $s$. Xác suất để khoảng này chứa $\mu$ bằng $1-\alpha$;
+nói cách khác, nếu lặp lại việc lấy mẫu và dựng khoảng tin cậy độc lập nhiều
+lần, sẽ có xấp xỉ $100(1-\alpha)\%$ số khoảng chứa giá trị thật $\mu$.
+
+Về mặt hình học, khoảng tin cậy một chiều là một đoạn thẳng trên trục số. Khi
+chuyển sang $p$ chiều, đoạn thẳng này được thay bằng một miền trong không gian
+$\mathbb{R}^p$, thường có dạng ellipsoid. Miền đó sẽ được xây dựng thông qua
+thống kê Hotelling's $T^2$ dưới đây.
+
+% ---------------------------------------------------------------------
+\subsection{Thống kê Hotelling's \texorpdfstring{$T^2$}{T2}}
+
+Xét bài toán xác định xem một vector $\boldsymbol{\mu}_0$ kích thước $p\times 1$
+cho trước có phải là giá trị hợp lý của vector kỳ vọng của một phân phối chuẩn
+nhiều chiều hay không. Ta tiến hành tương tự như cách xây dựng một chiều ở trên.
+
+Giả sử $\mathbf{X}_1,\mathbf{X}_2,\ldots,\mathbf{X}_n$ là mẫu ngẫu nhiên từ
+$N_p(\boldsymbol{\mu},\boldsymbol{\Sigma})$. Để đo độ xa giữa
+$\bar{\mathbf{X}}$ và $\boldsymbol{\mu}_0$, khoảng cách Euclid thông thường là
+không phù hợp vì nó bỏ qua sự khác biệt về độ biến thiên giữa các biến cũng như
+tương quan giữa chúng. Thay vào đó, ta dùng một khoảng cách thống kê (kiểu
+Mahalanobis). Sự tổng quát hóa tự nhiên của bình phương khoảng cách (5-1) sang
+nhiều chiều là
+\begin{ninhcongthuc}
+  \begin{equation}
+    T^2=(\bar{\mathbf{X}}-\boldsymbol{\mu}_0)'
+        \Bigl(\frac{1}{n}\mathbf{S}\Bigr)^{-1}
+        (\bar{\mathbf{X}}-\boldsymbol{\mu}_0)
+      = n(\bar{\mathbf{X}}-\boldsymbol{\mu}_0)'\mathbf{S}^{-1}
+        (\bar{\mathbf{X}}-\boldsymbol{\mu}_0)
+    \tag{5-4}
+  \end{equation}
+\end{ninhcongthuc}
+trong đó
+\[
+  \underset{(p\times 1)}{\bar{\mathbf{X}}}=\frac{1}{n}\sum_{j=1}^{n}\mathbf{X}_j,
+  \qquad
+  \underset{(p\times p)}{\mathbf{S}}=\frac{1}{n-1}\sum_{j=1}^{n}
+  (\mathbf{X}_j-\bar{\mathbf{X}})(\mathbf{X}_j-\bar{\mathbf{X}})',
+  \qquad
+  \underset{(p\times 1)}{\boldsymbol{\mu}_0}=
+  \begin{bmatrix}\mu_{10}\\ \mu_{20}\\ \vdots\\ \mu_{p0}\end{bmatrix}.
+\]
+
+Thống kê $T^2$ được gọi là \emph{Hotelling's $T^2$} để ghi nhận công lao của
+Harold Hotelling -- một trong những người tiên phong của phân tích nhiều chiều
+và là người đầu tiên tìm ra phân phối mẫu của nó. Ở đây, $\frac{1}{n}\mathbf{S}$
+chính là ma trận hiệp phương sai ước lượng của $\bar{\mathbf{X}}$ (do
+$\operatorname{Cov}(\bar{\mathbf{X}})=\frac{1}{n}\boldsymbol{\Sigma}$ và
+$\mathbf{S}$ là ước lượng không chệch của $\boldsymbol{\Sigma}$).
+
+Về ý nghĩa, $T^2$ đo mức độ sai khác giữa $\bar{\mathbf{X}}$ và
+$\boldsymbol{\mu}_0$ sau khi đã hiệu chỉnh theo độ biến thiên và tương quan
+giữa các biến thông qua $\mathbf{S}$. Nếu khoảng cách thống kê quan sát được
+$T^2$ quá lớn -- tức là $\bar{\mathbf{x}}$ nằm ``quá xa'' $\boldsymbol{\mu}_0$
+-- thì giả thuyết $H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0$ bị bác bỏ.
+
+Để quyết định thế nào là ``quá lớn'', cần biết phân phối mẫu của $T^2$ khi
+$H_0$ đúng. Điều thuận lợi là ta không cần đến những bảng phân vị riêng cho
+$T^2$, vì
+\begin{ninhcongthuc}
+  \begin{equation}
+    T^2 \ \text{có phân phối như}\ \frac{(n-1)p}{(n-p)}\,F_{p,\,n-p}
+    \tag{5-5}
+  \end{equation}
+\end{ninhcongthuc}
+trong đó $F_{p,n-p}$ là biến ngẫu nhiên có phân phối Fisher ($F$-phân phối)
+với $p$ và $n-p$ bậc tự do. Kết quả này đóng vai trò giống như phân phối Student
+trong trường hợp một chiều và là cơ sở cho mọi thủ tục kiểm định cũng như xây
+dựng miền tin cậy cho vector kỳ vọng ở các chương sau.
+
+% ---------------------------------------------------------------------
+\subsection{Kiểm định giả thuyết cho vector kỳ vọng của biến nhiều chiều}
+
+Tổng hợp các kết quả trên, ta có phát biểu sau.
+
+\begin{block}{Kết quả}
+  Cho $\mathbf{X}_1,\mathbf{X}_2,\ldots,\mathbf{X}_n$ là mẫu ngẫu nhiên từ tổng
+  thể $N_p(\boldsymbol{\mu},\boldsymbol{\Sigma})$, với
+  $\bar{\mathbf{X}}=\frac{1}{n}\sum_{j=1}^{n}\mathbf{X}_j$ và
+  $\mathbf{S}=\frac{1}{n-1}\sum_{j=1}^{n}
+  (\mathbf{X}_j-\bar{\mathbf{X}})(\mathbf{X}_j-\bar{\mathbf{X}})'$. Khi đó
+  \begin{equation}
+    \begin{aligned}
+      \alpha &= P\!\left[T^2>\frac{(n-1)p}{(n-p)}F_{p,n-p}(\alpha)\right]\\
+             &= P\!\left[n(\bar{\mathbf{X}}-\boldsymbol{\mu})'\mathbf{S}^{-1}
+                (\bar{\mathbf{X}}-\boldsymbol{\mu})
+                >\frac{(n-1)p}{(n-p)}F_{p,n-p}(\alpha)\right]
+    \end{aligned}
+    \tag{5-6}
+  \end{equation}
+  với mọi giá trị thật của $\boldsymbol{\mu}$ và $\boldsymbol{\Sigma}$. Ở đây
+  $F_{p,n-p}(\alpha)$ là phân vị trên thứ $(100\alpha)$ của phân phối
+  $F_{p,n-p}$.
+\end{block}
+
+Từ (5-6) ta suy ra ngay quy tắc kiểm định cho bài toán
+$H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0$ với
+$H_1:\boldsymbol{\mu}\neq\boldsymbol{\mu}_0$: ở mức ý nghĩa $\alpha$, ta bác bỏ
+$H_0$, chấp nhận $H_1$ nếu giá trị quan sát
+\begin{ninhcongthuc}
+  \begin{equation}
+    T^2=n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\mathbf{S}^{-1}
+        (\bar{\mathbf{x}}-\boldsymbol{\mu}_0)
+        >\frac{(n-1)p}{(n-p)}F_{p,n-p}(\alpha)
+    \tag{5-7}
+  \end{equation}
+\end{ninhcongthuc}
+
+\paragraph{Bản chất của phân phối $T^2$.}
+Sẽ rất hữu ích nếu ta xem xét ngắn gọn bản chất của phân phối $T^2$ và sự tương
+ứng của nó với tiêu chuẩn kiểm định một chiều. Nhắc lại rằng phân phối Wishart
+là sự tổng quát hóa của phân phối khi bình phương sang trường hợp ma trận. Ta có
+thể viết lại $T^2$ dưới dạng
+\[
+  T^2=\sqrt{n}\,(\bar{\mathbf{X}}-\boldsymbol{\mu}_0)'
+  \left(\frac{\sum_{j=1}^{n}(\mathbf{X}_j-\bar{\mathbf{X}})
+  (\mathbf{X}_j-\bar{\mathbf{X}})'}{n-1}\right)^{-1}
+  \sqrt{n}\,(\bar{\mathbf{X}}-\boldsymbol{\mu}_0).
+\]
+Biểu thức này kết hợp một vector ngẫu nhiên chuẩn $N_p(\mathbf{0},\boldsymbol{\Sigma})$
+và một ma trận ngẫu nhiên Wishart $\mathbf{W}_{p,n-1}(\boldsymbol{\Sigma})$ theo
+dạng
+\begin{ninhcongthuc}
+  \begin{equation}
+    \begin{aligned}
+      T^2_{p,\,n-1}
+      &=\begin{pmatrix}\text{vector ngẫu}\\ \text{nhiên chuẩn}\\ \text{$p$ chiều}\end{pmatrix}'
+        \begin{pmatrix}\dfrac{\begin{matrix}\text{ma trận ngẫu nhiên}\\ \text{Wishart}\end{matrix}}{\text{bậc tự do}}\end{pmatrix}^{-1}
+        \begin{pmatrix}\text{vector ngẫu}\\ \text{nhiên chuẩn}\\ \text{$p$ chiều}\end{pmatrix}\\[4pt]
+      &=N_p(\mathbf{0},\boldsymbol{\Sigma})'
+        \left[\frac{1}{n-1}\mathbf{W}_{p,n-1}(\boldsymbol{\Sigma})\right]^{-1}
+        N_p(\mathbf{0},\boldsymbol{\Sigma})
+    \end{aligned}
+    \tag{5-8}
+  \end{equation}
+\end{ninhcongthuc}
+
+Dạng biểu diễn này hoàn toàn tương tự với trường hợp một chiều
+\[
+  t^2=\sqrt{n}\,(\bar{X}-\mu_0)\,(s^2)^{-1}\,\sqrt{n}\,(\bar{X}-\mu_0),
+\]
+hay
+\[
+  t^2_{n-1}=
+  \begin{pmatrix}\text{biến ngẫu nhiên}\\ \text{chuẩn}\end{pmatrix}
+  \begin{pmatrix}\dfrac{\text{biến ngẫu nhiên } \chi^2 \text{ (hiệu chỉnh)}}{\text{bậc tự do}}\end{pmatrix}^{-1}
+  \begin{pmatrix}\text{biến ngẫu nhiên}\\ \text{chuẩn}\end{pmatrix}.
+\]
+
+Vì vector ngẫu nhiên chuẩn nhiều chiều và ma trận ngẫu nhiên Wishart ở trên độc
+lập với nhau, hàm mật độ đồng thời của chúng bằng tích các hàm mật độ biên. Từ
+mật độ đồng thời này và biểu diễn (5-8), bằng các công cụ giải tích ta có thể
+suy ra phân phối (5-5) của $T^2$.
+
+Trong thực hành đa biến, hiếm khi ta chỉ dừng lại ở kiểm định
+$H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0$, trong đó mọi thành phần của vector
+kỳ vọng đều được cố định bởi giả thuyết. Thông thường, ta muốn tìm ra
+\emph{miền} các giá trị $\boldsymbol{\mu}$ hợp lý với dữ liệu quan sát được.
+Vấn đề này sẽ được trình bày chi tiết ở Chương 4 của báo cáo.
+
+\begin{block}{Ví dụ minh họa 5.1 (Tính giá trị $T^2$)}
+  Cho ma trận dữ liệu của một mẫu ngẫu nhiên cỡ $n=3$ lấy từ tổng thể chuẩn hai
+  chiều:
+  \[
+    \mathbf{X}=\begin{bmatrix}6 & 9\\ 10 & 6\\ 8 & 3\end{bmatrix}.
+  \]
+  Tính giá trị quan sát của $T^2$ với $\boldsymbol{\mu}_0'=[9,\ 5]$. Phân phối
+  mẫu của $T^2$ trong trường hợp này là gì?
+\end{block}
+
+\noindent\textbf{Lời giải:}
+
+Vector trung bình mẫu:
+\[
+  \bar{\mathbf{x}}=\begin{bmatrix}\bar{x}_1\\ \bar{x}_2\end{bmatrix}
+  =\begin{bmatrix}\dfrac{6+10+8}{3}\\[8pt] \dfrac{9+6+3}{3}\end{bmatrix}
+  =\begin{bmatrix}8\\ 6\end{bmatrix}.
+\]
+Các phần tử của ma trận $\mathbf{S}$:
+\[
+  \begin{aligned}
+    s_{11}&=\frac{(6-8)^2+(10-8)^2+(8-8)^2}{2}=4,\\
+    s_{12}&=\frac{(6-8)(9-6)+(10-8)(6-6)+(8-8)(3-6)}{2}=-3,\\
+    s_{22}&=\frac{(9-6)^2+(6-6)^2+(3-6)^2}{2}=9,
+  \end{aligned}
+\]
+nên
+\[
+  \mathbf{S}=\begin{bmatrix}4 & -3\\ -3 & 9\end{bmatrix},
+  \qquad
+  \mathbf{S}^{-1}=\frac{1}{(4)(9)-(-3)(-3)}
+  \begin{bmatrix}9 & 3\\ 3 & 4\end{bmatrix}
+  =\begin{bmatrix}\frac{1}{3} & \frac{1}{9}\\[2pt] \frac{1}{9} & \frac{4}{27}\end{bmatrix}.
+\]
+Áp dụng (5-4):
+\[
+  T^2=3\,\begin{bmatrix}8-9 & 6-5\end{bmatrix}
+  \begin{bmatrix}\frac{1}{3} & \frac{1}{9}\\[2pt] \frac{1}{9} & \frac{4}{27}\end{bmatrix}
+  \begin{bmatrix}8-9\\ 6-5\end{bmatrix}
+  =3\,\begin{bmatrix}-1 & 1\end{bmatrix}
+  \begin{bmatrix}-\frac{2}{9}\\[2pt] \frac{1}{27}\end{bmatrix}
+  =\frac{7}{9}.
+\]
+Trước khi mẫu được chọn, theo (5-5) với $n=3$, $p=2$, $T^2$ có phân phối của
+biến ngẫu nhiên
+\[
+  \frac{(3-1)2}{(3-2)}F_{2,\,3-2}=4F_{2,1}. \qquad\blacksquare
+\]
+
+Ví dụ tiếp theo minh họa kiểm định giả thuyết
+$H_0:\boldsymbol{\mu}=\boldsymbol{\mu}_0$ trên bộ dữ liệu được thu thập trong
+một nghiên cứu tìm kiếm kỹ thuật chẩn đoán mới tại Trường Y, Đại học Wisconsin.
+
+\begin{block}{Ví dụ minh họa 5.2 (Kiểm định vector kỳ vọng bằng $T^2$)}
+  Mồ hôi của 20 phụ nữ khỏe mạnh được phân tích theo ba thành phần:
+  $X_1=$ tốc độ tiết mồ hôi, $X_2=$ hàm lượng natri và $X_3=$ hàm lượng kali.
+  Kết quả đo (gọi là \emph{dữ liệu mồ hôi}) được cho trong
+  Bảng~\ref{tab:Ninh-sweat}.
+
+  Kiểm định giả thuyết $H_0:\boldsymbol{\mu}'=[4,\ 50,\ 10]$ với đối thuyết
+  $H_1:\boldsymbol{\mu}'\neq[4,\ 50,\ 10]$ ở mức ý nghĩa $\alpha=0{,}10$.
+\end{block}
+
+\begin{table}[!t]
+  \centering\small
+  \renewcommand{\arraystretch}{0.95}
+  \caption{Dữ liệu mồ hôi (Sweat Data) -- Bảng 5.1 trong giáo trình}
+  \label{tab:Ninh-sweat}
+  \begin{tabular}{cccc}
+    \toprule
+    Cá thể & $X_1$ (Tốc độ tiết mồ hôi) & $X_2$ (Natri) & $X_3$ (Kali)\\
+    \midrule
+     1 & 3.7 & 48.5 &  9.3\\
+     2 & 5.7 & 65.1 &  8.0\\
+     3 & 3.8 & 47.2 & 10.9\\
+     4 & 3.2 & 53.2 & 12.0\\
+     5 & 3.1 & 55.5 &  9.7\\
+     6 & 4.6 & 36.1 &  7.9\\
+     7 & 2.4 & 24.8 & 14.0\\
+     8 & 7.2 & 33.1 &  7.6\\
+     9 & 6.7 & 47.4 &  8.5\\
+    10 & 5.4 & 54.1 & 11.3\\
+    11 & 3.9 & 36.9 & 12.7\\
+    12 & 4.5 & 58.8 & 12.3\\
+    13 & 3.5 & 27.8 &  9.8\\
+    14 & 4.5 & 40.2 &  8.4\\
+    15 & 1.5 & 13.5 & 10.1\\
+    16 & 8.5 & 56.4 &  7.1\\
+    17 & 4.5 & 71.6 &  8.2\\
+    18 & 6.5 & 52.8 & 10.9\\
+    19 & 4.1 & 44.1 & 11.2\\
+    20 & 5.5 & 40.9 &  9.4\\
+    \bottomrule
+    \multicolumn{4}{l}{\footnotesize Nguồn: Johnson \& Wichern (2007), Bảng 5.1;
+    dữ liệu do Dr.\ Gerald Bargman cung cấp.}
+  \end{tabular}
+\end{table}
+
+\noindent\textbf{Lời giải:} Tính toán bằng máy tính cho kết quả
+\[
+  \bar{\mathbf{x}}=\begin{bmatrix}4.640\\ 45.400\\ 9.965\end{bmatrix},\qquad
+  \mathbf{S}=\begin{bmatrix}
+     2.879 & 10.010 & -1.810\\
+    10.010 & 199.788 & -5.640\\
+    -1.810 & -5.640 & 3.628
+  \end{bmatrix}
+\]
+và
+\[
+  \mathbf{S}^{-1}=\begin{bmatrix}
+     .586 & -.022 & .258\\
+    -.022 &  .006 & -.002\\
+     .258 & -.002 & .402
+  \end{bmatrix}.
+\]
+Khi đó
+\[
+  \begin{aligned}
+    T^2 &= 20\,\begin{bmatrix}4.640-4 & 45.400-50 & 9.965-10\end{bmatrix}
+      \begin{bmatrix}
+         .586 & -.022 & .258\\
+        -.022 &  .006 & -.002\\
+         .258 & -.002 & .402
+      \end{bmatrix}
+      \begin{bmatrix}4.640-4\\ 45.400-50\\ 9.965-10\end{bmatrix}\\[4pt]
+    &= 20\,\begin{bmatrix}.640 & -4.600 & -.035\end{bmatrix}
+      \begin{bmatrix}.467\\ -.042\\ .160\end{bmatrix} = 9.74 .
+  \end{aligned}
+\]
+So sánh giá trị quan sát $T^2=9.74$ với giá trị tới hạn
+\[
+  \frac{(n-1)p}{(n-p)}F_{p,n-p}(.10)=\frac{19(3)}{17}F_{3,17}(.10)
+  =3.353\,(2.44)=8.18 .
+\]
+Vì $T^2=9.74>8.18$ nên ta \textbf{bác bỏ $H_0$} ở mức ý nghĩa $10\%$.
+
+\paragraph{Nhận xét.} $H_0$ sẽ bị bác bỏ khi một hoặc vài thành phần kỳ vọng,
+hoặc một tổ hợp nào đó của các kỳ vọng, khác quá nhiều so với các giá trị giả
+thuyết $[4,\ 50,\ 10]$. Tuy nhiên, tại thời điểm này ta chưa biết giá trị giả
+thuyết nào không được dữ liệu ủng hộ -- câu hỏi đó sẽ được trả lời bằng các
+khoảng tin cậy đồng thời ở Chương 4.
+
+Trong ví dụ trên, ta đã giả định dữ liệu mồ hôi có phân phối chuẩn nhiều chiều.
+Theo giáo trình, các biểu đồ Q--Q dựng từ phân phối biên của $X_1$, $X_2$, $X_3$
+đều xấp xỉ đường thẳng, đồng thời biểu đồ tán xạ của từng cặp biến có dạng gần
+elip, nên giả định chuẩn là chấp nhận được trong trường hợp này.
+
+% ---------------------------------------------------------------------
+\subsection{Tính bất biến của \texorpdfstring{$T^2$}{T2}}
+
+Một đặc điểm quan trọng của thống kê Hotelling's $T^2$ là nó \emph{bất biến}
+(không thay đổi) trước các phép đổi đơn vị đo của $\mathbf{X}$ có dạng biến đổi
+tuyến tính không suy biến.
+
+\begin{block}{Tính chất}
+  Thống kê $T^2$ không đổi khi thay $\mathbf{X}$ bởi
+  \begin{equation}
+    \underset{(p\times 1)}{\mathbf{Y}}
+    =\underset{(p\times p)}{\mathbf{C}}\ \underset{(p\times 1)}{\mathbf{X}}
+    +\underset{(p\times 1)}{\mathbf{d}},
+    \qquad \mathbf{C}\ \text{không suy biến.}
+    \tag{5-9}
+  \end{equation}
+\end{block}
+
+Một phép biến đổi dạng này xuất hiện chẳng hạn khi ta trừ biến thứ $i$ cho một
+hằng số $b_i$ để được $X_i-b_i$, rồi nhân với hằng số $a_i>0$ để được
+$a_i(X_i-b_i)$. Tổng quát hơn, nhân bên trái các đại lượng đã được dịch chuyển
+và co giãn $a_i(X_i-b_i)$ với một ma trận không suy biến bất kỳ cũng cho ta
+dạng (5-9). Ví dụ quen thuộc là việc đổi nhiệt độ $X_i$ từ độ Fahrenheit sang
+độ Celsius: phép đổi này chính là một biến đổi $a_i(X_i-b_i)$ như trên.
+
+\medskip\noindent\textbf{Chứng minh:} Cho các quan sát
+$\mathbf{x}_1,\mathbf{x}_2,\ldots,\mathbf{x}_n$ và phép biến đổi (5-9). Theo
+Kết quả 3.6 của giáo trình, ta có
+\[
+  \bar{\mathbf{y}}=\mathbf{C}\bar{\mathbf{x}}+\mathbf{d},\qquad
+  \mathbf{S}_y=\frac{1}{n-1}\sum_{j=1}^{n}
+  (\mathbf{y}_j-\bar{\mathbf{y}})(\mathbf{y}_j-\bar{\mathbf{y}})'
+  =\mathbf{C}\mathbf{S}\mathbf{C}' .
+\]
+Mặt khác, theo tính chất tuyến tính của kỳ vọng,
+\[
+  \boldsymbol{\mu}_Y=E(\mathbf{Y})=E(\mathbf{C}\mathbf{X}+\mathbf{d})
+  =E(\mathbf{C}\mathbf{X})+E(\mathbf{d})
+  =\mathbf{C}\boldsymbol{\mu}+\mathbf{d}.
+\]
+Do đó, $T^2$ tính theo $\mathbf{y}$ với giá trị giả thuyết
+$\boldsymbol{\mu}_{Y,0}=\mathbf{C}\boldsymbol{\mu}_0+\mathbf{d}$ là
+\[
+  \begin{aligned}
+    T^2 &= n(\bar{\mathbf{y}}-\boldsymbol{\mu}_{Y,0})'\mathbf{S}_y^{-1}
+           (\bar{\mathbf{y}}-\boldsymbol{\mu}_{Y,0})\\
+        &= n\bigl(\mathbf{C}(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)\bigr)'
+           (\mathbf{C}\mathbf{S}\mathbf{C}')^{-1}
+           \bigl(\mathbf{C}(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)\bigr)\\
+        &= n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\mathbf{C}'
+           (\mathbf{C}\mathbf{S}\mathbf{C}')^{-1}
+           \mathbf{C}(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)\\
+        &= n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\mathbf{C}'(\mathbf{C}')^{-1}
+           \mathbf{S}^{-1}\mathbf{C}^{-1}\mathbf{C}
+           (\bar{\mathbf{x}}-\boldsymbol{\mu}_0)\\
+        &= n(\bar{\mathbf{x}}-\boldsymbol{\mu}_0)'\mathbf{S}^{-1}
+           (\bar{\mathbf{x}}-\boldsymbol{\mu}_0).
+  \end{aligned}
+\]
+Biểu thức cuối cùng chính là giá trị $T^2$ tính theo $\mathbf{x}$, tức là
+\[
+  T^2(\mathbf{Y})=T^2(\mathbf{X}). \qquad\blacksquare
+\]
+
+\paragraph{Ý nghĩa.} Có thể giải thích tính chất này qua bản chất của khoảng
+cách thống kê: khi thực hiện một biến đổi tuyến tính khả nghịch, cả vector
+trung bình lẫn ma trận hiệp phương sai đều thay đổi theo cùng một quy luật, nên
+giá trị của dạng toàn phương trong $T^2$ được bảo toàn. Trong thực hành, điều
+này có nghĩa là kết luận kiểm định không phụ thuộc vào cách biểu diễn dữ liệu:
+\begin{itemize}
+  \item việc đổi đơn vị đo (chẳng hạn từ độ F sang độ C, hay từ cm sang m)
+        không ảnh hưởng đến kết quả;
+  \item việc chuẩn hóa dữ liệu hay áp dụng một phép biến đổi tuyến tính khả
+        nghịch bất kỳ không làm thay đổi kết luận kiểm định.
+\end{itemize}
+
+Từ góc độ hình học, miền tin cậy dạng ellipsoid được ánh xạ thành một ellipsoid
+khác, nhưng vị trí tương đối của một điểm như $\boldsymbol{\mu}_0$ so với miền
+này vẫn được giữ nguyên. Cần lưu ý rằng tính chất chỉ đúng khi $\mathbf{C}$ khả
+nghịch; nếu phép biến đổi làm giảm số chiều của dữ liệu, một phần thông tin bị
+mất và kết luận kiểm định có thể thay đổi.
+
+Tóm lại, tính bất biến là một ưu điểm quan trọng của Hotelling's $T^2$, bảo đảm
+tính nhất quán và khả năng áp dụng rộng rãi của phương pháp trong phân tích
+thống kê nhiều chiều.
