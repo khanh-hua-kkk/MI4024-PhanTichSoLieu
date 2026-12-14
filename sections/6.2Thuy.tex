@@ -1,0 +1,246 @@
+
+\section{Cơ sở lý thuyết về Biểu đồ kiểm soát chất lượng đa biến}
+
+% ==================== SUBSECTION 1.1: 5.6.2 SUBSAMPLE MEANS ====================
+\subsection{Biểu đồ kiểm soát dựa trên giá trị trung bình mẫu con }
+
+Trong thực tế sản xuất, quá trình kiểm soát chất lượng thường không chỉ tiến hành trên từng mẫu đơn lẻ cho mỗi chỉ tiêu. Thay vào đó, tại cùng một thời điểm kiểm tra, hệ thống sẽ thu thập đồng thời một \textbf{nhóm mẫu (mẫu con)} gồm $m > 1$ đơn vị sản phẩm từ quá trình.\
+
+\indent Trong kiểm soát chất lượng đa biến, biểu đồ dựa trên giá trị trung bình mẫu con được dùng để theo dõi sự thay đổi đồng thời của nhiều đặc tính có thể tương quan với nhau. Tại mỗi thời điểm kiểm tra, ta lấy một mẫu con gồm $m > 1$ đơn vị; vectơ trung bình $\barX_j$ tóm tắt mức chất lượng của mẫu con thứ $j$, còn ma trận hiệp phương sai $\bS_j$ mô tả biến thiên giữa các đặc tính trong mẫu đó. So sánh các vectơ trung bình mẫu con với trung bình chung, có xét đến cấu trúc hiệp phương sai, giúp phát hiện những dịch chuyển của quá trình mà các biểu đồ đơn biến riêng lẻ có thể bỏ sót. Phần này trình bày cách xây dựng giới hạn kiểm soát cho các mẫu con đã thu thập (Giai đoạn I) và miền kiểm soát cho mẫu con trong tương lai (Giai đoạn II).
+
+
+\subsubsection{Thiết lập mô hình và ký hiệu}
+Giả sử tại mỗi thời điểm kiểm tra $j \in \{1, 2, \dots, n\}$, ta thu thập một mẫu con gồm $m$ quan sát độc lập, mỗi quan sát là một vectơ ngẫu nhiên $p$ chiều:
+\[
+    \bX_{j1}, \bX_{j2}, \dots, \bX_{jm} \stackrel{\text{i.i.d.}}{\sim} N_p(\bmu, \bSigma).
+\]
+Các quan sát đều có cùng ma trận hiệp phương sai chung $\bSigma$:
+\begin{equation}
+    \Cov(\bX_{jk}) = \bSigma \qquad \text{với mọi } k = 1, 2, \dots, m.
+\end{equation}
+Khi đó, ta định nghĩa hai đại lượng trung bình cốt lõi:
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+    \item \textbf{Vectơ trung bình của mẫu con thứ $j$:}
+    \begin{equation}
+        \barX_j = \frac{1}{m}\sum_{k=1}^{m} \bX_{jk} = \frac{1}{m}\left(\bX_{j1} + \bX_{j2} + \cdots + \bX_{jm}\right), \qquad j = 1, \dots, n.
+    \end{equation}
+    \item \textbf{Vectơ trung bình của các trung bình mẫu con (trung bình tổng):}
+    \begin{equation}
+        \bbarX = \frac{1}{n}\sum_{j=1}^{n} \barX_j.
+    \end{equation}
+\end{itemize}
+
+\subsubsection{Phân phối và chứng minh ma trận hiệp phương sai của \texorpdfstring{$\barX_j - \bbarX$}{Xbar j - Xbarbar}}
+Khi tổng thể tuân theo phân phối chuẩn đa biến $N_p(\bmu, \bSigma)$, theo tính chất cơ bản của mẫu ngẫu nhiên chuẩn đa biến, $\barX_j$ và $\bS_j$ độc lập với nhau. Với một mẫu con tổng quát thứ $j$ có trung bình $\barX_j$, hiệu $\barX_j - \bbarX$ tuân theo phân phối chuẩn đa biến với vectơ kỳ vọng bằng $\bzero$ và ma trận hiệp phương sai được cho bởi mệnh đề sau:
+
+\begin{formulabox}{Tính chất phân phối của độ lệch trung bình mẫu con}
+Với mọi $j = 1, 2, \dots, n$, ta có:
+\begin{equation}
+    \barX_j - \bbarX \sim N_p\!\left(\bzero,\; \frac{n-1}{nm}\bSigma\right),
+\end{equation}
+trong đó:
+\begin{equation}
+    \Cov(\barX_j - \bbarX) = \left(1 - \frac{1}{n}\right)^2 \Cov(\barX_j) + \frac{n-1}{n^2}\Cov(\barX_1) = \frac{n-1}{nm}\bSigma.
+    \label{eq:cov-subsample-diff}
+\end{equation}
+\end{formulabox}
+
+\begin{proof}
+Ta tách trung bình tổng $\bbarX$ thành thành phần chứa $\barX_j$ và phần tổng của $n - 1$ mẫu con còn lại:
+\[
+    \barX_j - \bbarX = \barX_j - \frac{1}{n}\left(\barX_j + \sum_{k \neq j} \barX_k\right)
+    = \left(1 - \frac{1}{n}\right)\barX_j - \frac{1}{n}\sum_{k \neq j} \barX_k.
+\]
+Do các mẫu con $\barX_1, \barX_2, \dots, \barX_n$ được thu thập độc lập với nhau, hiệp phương sai của tổ hợp tuyến tính tách thành tổng các hiệp phương sai thành phần (chú ý dấu trừ khi bình phương hệ số vô hướng trở thành dấu cộng):
+\begin{align*}
+    \Cov(\barX_j - \bbarX)
+    &= \Cov\!\left[\left(1 - \frac{1}{n}\right)\barX_j\right] + \Cov\!\left[\frac{1}{n}\sum_{k \neq j} \barX_k\right] \\
+    &= \left(1 - \frac{1}{n}\right)^2 \Cov(\barX_j) + \frac{1}{n^2}\sum_{k \neq j} \Cov(\barX_k).
+\end{align*}
+Vì tất cả $n$ mẫu con đều có cùng kích thước $m$ và xuất phát từ cùng một tổng thể nên:
+\[
+    \Cov(\barX_1) = \Cov(\barX_2) = \cdots = \Cov(\barX_n) = \frac{1}{m}\bSigma.
+\]
+Tổng ở vế sau gồm đúng $n - 1$ số hạng bằng nhau (đều bằng $\Cov(\barX_1)$), do đó:
+\begin{align*}
+    \Cov(\barX_j - \bbarX)
+    &= \left(1 - \frac{1}{n}\right)^2 \Cov(\barX_j) + \frac{n-1}{n^2}\Cov(\barX_1) \\
+    &= \left[\left(1 - \frac{1}{n}\right)^2 + \frac{n-1}{n^2}\right] \cdot \frac{1}{m}\bSigma \\
+    &= \left[\frac{(n-1)^2 + (n-1)}{n^2}\right] \cdot \frac{1}{m}\bSigma
+    = \frac{(n-1)n}{n^2}\cdot\frac{1}{m}\bSigma
+    = \frac{n-1}{nm}\bSigma. \qedhere
+\end{align*}
+\end{proof}
+
+\subsubsection{Ước lượng gộp \texorpdfstring{$\bS_{\mathrm{pooled}}$}{S pooled} và phân phối chính xác của thống kê \texorpdfstring{$T^2$}{T2}}
+
+\begin{formulabox}{Định nghĩa: Ma trận hiệp phương sai gộp $\bS_{\mathrm{pooled}}$}
+$\bS_{\mathrm{pooled}}$ (ký hiệu ngắn gọn là $\bS$) là ước lượng gộp của ma trận hiệp phương sai chung $\bSigma$, được tính bằng trung bình cộng các ma trận hiệp phương sai mẫu từ $n$ mẫu con:
+\begin{equation}
+    \bS = \frac{1}{n}\left(\bS_1 + \bS_2 + \cdots + \bS_n\right) = \frac{1}{n}\sum_{i=1}^{n} \bS_i,
+    \label{eq:spooled}
+\end{equation}
+với $\bS_i = \frac{1}{m-1}\sum_{k=1}^{m}(\bX_{ik} - \barX_i)(\bX_{ik} - \barX_i)'$ là ma trận hiệp phương sai mẫu của mẫu con thứ $i$.
+\end{formulabox}
+
+Do từng cặp $(\barX_i, \bS_i)$ độc lập và các mẫu con độc lập với nhau, đại lượng $(nm - n)\bS = \sum_{i=1}^n (m-1)\bS_i$ hoàn toàn độc lập với mỗi $\barX_j$, do đó cũng độc lập với trung bình tổng $\bbarX$ và với hiệu $\barX_j - \bbarX$. Hơn nữa, vì mỗi $(m-1)\bS_i \sim W_{p,\,m-1}(\bSigma)$ độc lập, theo tính chất cộng tính của phân phối Wishart:
+\begin{equation}
+    (nm - n)\bS \sim W_{p,\, nm - n}(\bSigma),
+\end{equation}
+tức là $(nm - n)\bS$ tuân theo phân phối Wishart với $nm - n = n(m-1)$ bậc tự do.
+
+\textbf{Ý nghĩa thống kê quan trọng:} Ở đây, ta ước lượng $\bSigma$ \textit{nội bộ} từ biến thiên bên trong từng mẫu con tại mỗi khoảng thời gian nhất định, rồi kết hợp chúng lại thành một ước lượng duy nhất có số bậc tự do lớn ($nm - n$). Nhờ kết hợp vectơ chuẩn đa biến chuẩn hóa $\sqrt{\frac{nm}{n-1}}(\barX_j - \bbarX) \sim N_p(\bzero, \bSigma)$ với ma trận Wishart độc lập $\bS = \frac{(nm-n)\bS}{nm-n}$, ta thu được hệ quả phân phối chính xác của thống kê Hotelling $T^2$ (Công thức 5-35):
+
+\begin{formulabox}{Phân phối của thống kê $T^2$ cho trung bình mẫu con (5-35)}
+Thống kê Hotelling $T^2$ cho mẫu con thứ $j$:
+\begin{equation*}
+    T^2 = \frac{nm}{n-1}(\barX_j - \bbarX)'\bS^{-1}(\barX_j - \bbarX) \tag{5-35}
+\end{equation*}
+tuân theo phân phối $F$ nhân tỷ lệ:
+\begin{equation}
+    T^2 \sim \frac{(nm - n)p}{(nm - n) - p + 1} F_{p,\; (nm - n) - p + 1}.
+    \label{eq:t2-sub-dist}
+\end{equation}
+\end{formulabox}
+
+\subsubsection{Biểu đồ Elip và Biểu đồ \texorpdfstring{$T^2$}{T2} cho các trung bình mẫu con (Giai đoạn I)}
+
+Từ phân phối \eqref{eq:t2-sub-dist}, với mức ý nghĩa $\alpha = 0.05$ (độ tin cậy 95\%), bất đẳng thức kiểm soát
+\[
+    \frac{nm}{n-1}(\barx - \bbarx)'\bS^{-1}(\barx - \bbarx) \le \frac{n(m-1)p}{nm - n - p + 1} F_{p,\, nm - n - p + 1}(0.05)
+\]
+cho phép rút ra ngay hai biểu đồ kiểm soát sau (giản ước thừa số $n$ ở cả hai vế):
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=6pt]
+    \item \textbf{Biểu đồ Elip cho các cặp trung bình mẫu con ($p = 2$, Công thức 5-36):}
+    Chia cả hai vế cho $\frac{nm}{n-1}$ và đặt $p = 2$ (khi đó bậc tự do mẫu là $nm - n - 2 + 1 = nm - n - 1$), miền kiểm soát dạng elip là tập hợp các điểm $\barx$ thỏa mãn:
+    \begin{equation*}
+        (\barx - \bbarx)'\bS^{-1}(\barx - \bbarx) \le \frac{(n-1)(m-1)2}{m(nm - n - 1)} F_{2,\, nm - n - 1}(0.05). \tag{5-36}
+    \end{equation*}
+    Trong thực hành, khi $n$ đủ lớn, vế phải của (5-36) thường được xấp xỉ bởi $\chi_2^2(0.05)/m$. Các mẫu con tương ứng với các điểm nằm ngoài elip kiểm soát cần được kiểm tra cẩn thận để phát hiện những thay đổi trong hành vi của các đặc tính chất lượng đang đo lường.
+
+    \item \textbf{Biểu đồ $T^2$ cho dữ liệu mẫu con ($p$ đặc tính bất kỳ):}
+    Với mỗi mẫu con thứ $j = 1, 2, \dots, n$, ta tính thống kê:
+    \begin{equation}
+        T_j^2 = m(\barX_j - \bbarX)'\bS^{-1}(\barX_j - \bbarX)
+    \end{equation}
+    và biểu diễn trên trục thời gian với $\LCL = 0$ cùng giới hạn kiểm soát trên:
+    \begin{equation}
+        \UCL = \frac{(n-1)(m-1)p}{nm - n - p + 1} F_{p,\, nm - n - p + 1}(0.05).
+        \label{eq:ucl-sub-p1}
+    \end{equation}
+    Khi $n$ lớn, $\UCL$ thường được xấp xỉ bởi $\chi_p^2(0.05)$. Bất kỳ giá trị $T_j^2$ nào vượt quá $\UCL$ đều báo hiệu sự biến thiên có khả năng vượt ngoài tầm kiểm soát hoặc phát sinh từ nguyên nhân đặc biệt, cần được điều tra nguyên nhân gốc rễ.
+\end{enumerate}
+
+% ==================== SUBSECTION 1.2: FUTURE SUBSAMPLE OBSERVATIONS ====================
+\subsection{Miền kiểm soát cho các quan sát mẫu con trong tương lai (Giai đoạn II)}
+
+Sau khi dữ liệu thu thập từ Giai đoạn I xác nhận quá trình đang vận hành ổn định, ta sử dụng vectơ trung bình tổng $\bbarX$ và ma trận hiệp phương sai gộp $\bS$ làm chuẩn tham chiếu để thiết lập các giới hạn kiểm soát cho giá trị trung bình của các mẫu con trong tương lai.
+
+\subsubsection{Phân phối của độ lệch mẫu con tương lai}
+Giả sử $\barX$ là vectơ trung bình của một mẫu con mới kích thước $m$ được lấy trong tương lai, độc lập với $n$ mẫu con lịch sử. Khi quá trình vẫn duy trì ổn định, hiệu $\barX - \bbarX$ tuân theo phân phối chuẩn đa biến với vectơ kỳ vọng $\bzero$ và ma trận hiệp phương sai:
+\begin{equation}
+    \Cov(\barX - \bbarX) = \Cov(\barX) + \frac{1}{n}\Cov(\barX_1)
+    = \frac{1}{m}\bSigma + \frac{1}{n}\left(\frac{1}{m}\bSigma\right)
+    = \frac{n+1}{nm}\bSigma.
+    \label{eq:cov-future-sub}
+\end{equation}
+Do $\barX - \bbarX$ độc lập với $(nm-n)\bS \sim W_{p,\,nm-n}(\bSigma)$, ta thu được hệ quả phân phối chính xác:
+
+\begin{formulabox}{Hệ quả phân phối cho mẫu con trong tương lai}
+\begin{equation}
+    \frac{nm}{n+1}(\barX - \bbarX)'\bS^{-1}(\barX - \bbarX) \sim \frac{(nm - n)p}{nm - n - p + 1} F_{p,\, nm - n - p + 1}.
+    \label{eq:dist-future-sub}
+\end{equation}
+\end{formulabox}
+Để xây dựng miền dự báo (miền kiểm soát) với mức ý nghĩa $\alpha$ (độ tin cậy $1 - \alpha$), ta thiết lập bất phương trình:
+\begin{align}
+    \frac{nm}{n+1}(\barX - \bbarX)'\bS^{-1}(\barX - \bbarX) &\le \frac{(nm - n)p}{nm - n - p + 1} F_{p,\, nm - n - p + 1}(\alpha) \nonumber \\
+    \Longleftrightarrow (\barX - \bbarX)'\bS^{-1}(\barX - \bbarX) &\le \left[\frac{n+1}{nm}\cdot\frac{(nm - n)p}{nm - n - p + 1}\right] F_{p,\, nm - n - p + 1}(\alpha) \nonumber \\
+    \Longleftrightarrow (\barX - \bbarX)'\bS^{-1}(\barX - \bbarX) &\le \frac{(n+1)(m-1)p}{m(nm - n - p + 1)} F_{p,\, nm - n - p + 1}(\alpha).
+    \label{eq:future-quad-bound}
+\end{align}
+
+\subsubsection{Elip dự báo cho trung bình mẫu con trong tương lai (\texorpdfstring{$p = 2$}{p = 2})}
+Đặt $p = 2$ và $\alpha = 0.05$ vào bất đẳng thức \eqref{eq:future-quad-bound}, ta nhận được phương trình 
+\begin{formulabox}{Phương trình elip dự đoán cho trung bình mẫu con tương lai}
+\begin{equation*}
+    (\barx - \bbarx)'\bS^{-1}(\barx - \bbarx) \le \frac{(n+1)(m-1)2}{m(nm - n - 1)} F_{2,\, nm - n - 1}(0.05). \tag{5-37}
+\end{equation*}
+\end{formulabox}
+Vế phải của (5-37) thường được xấp xỉ bởi $\chi_2^2(0.05)/m$ khi tính toán thực tế với $n$ lớn.
+
+\subsubsection{Biểu đồ \texorpdfstring{$T^2$}{T2} cho trung bình mẫu con trong tương lai}
+Từ kết quả $\Cov(\barX - \bbarX) = \frac{n+1}{nm}\bSigma$, đại lượng kiểm soát chuẩn hóa lý thuyết $T_0^2$ cho một mẫu con tương lai có dạng:
+\begin{equation}
+    T_0^2 = (\barX - \bbarX)'\left[\frac{n+1}{nm}\bS\right]^{-1}(\barX - \bbarX)
+    = \frac{n}{n+1}\cdot\Big[m(\barX - \bbarX)'\bS^{-1}(\barX - \bbarX)\Big].
+\end{equation}
+Thay vì mỗi lần thu thập một mẫu mới lại phải nhân thêm thừa số $\frac{n}{n+1}$ vào thống kê quan sát, trong thực hành kiểm soát chất lượng, người ta giữ nguyên công thức chuẩn hóa dạng Giai đoạn I:
+\begin{equation}
+    T^2 = m(\barX - \bbarX)'\bS^{-1}(\barX - \bbarX).
+\end{equation}
+Mẫu con mới đạt yêu cầu kiểm soát khi và chỉ khi $T_0^2$ không vượt quá giới hạn lý thuyết $\UCL_0 = \frac{(nm-n)p}{nm-n-p+1}F_{p,\,nm-n-p+1}(\alpha)$:
+\[
+    T_0^2 \le \UCL_0
+    \Longleftrightarrow \frac{n}{n+1}\cdot\Big[m(\barX - \bbarX)'\bS^{-1}(\barX - \bbarX)\Big] \le \UCL_0
+    \Longleftrightarrow T^2 \le \frac{n+1}{n}\UCL_0 = \UCL_{\text{mới}}.
+\]
+Thay biểu thức tường minh của $\UCL_0$ và rút gọn thừa số $n$ (vì $nm - n = n(m-1)$), giới hạn kiểm soát trên mới cho biểu đồ $T^2$ Giai đoạn II là:
+\begin{equation}
+    \UCL_{\text{mới}} = \frac{(n+1)(m-1)p}{nm - n - p + 1} F_{p,\, nm - n - p + 1}(0.05),
+    \label{eq:ucl-sub-p2}
+\end{equation}
+và cũng hội tụ về giá trị xấp xỉ $\chi_p^2(0.05)$ khi $n \to \infty$.
+
+\begin{notebox}{Phân biệt rõ hai đại lượng ngưỡng ở Giai đoạn II}
+Cần lưu ý sự khác biệt một thừa số $m$ giữa ngưỡng của dạng toàn phương $(\barX - \bbarX)'\bS^{-1}(\barX - \bbarX)$ (dùng trực tiếp cho \textbf{Elip dự báo} \eqref{eq:future-quad-bound} và (5-37), có mẫu số chứa $m$) và giới hạn trên $\UCL_{\text{mới}}$ của \textbf{Biểu đồ $T^2$} \eqref{eq:ucl-sub-p2} (trong đó thừa số $m$ đã được đưa vào định nghĩa $T^2 = m(\barX - \bbarX)'\bS^{-1}(\barX - \bbarX)$). Khi $n$ tăng, miền kiểm soát Giai đoạn II luôn rộng hơn Giai đoạn I đúng tỷ lệ $\frac{n+1}{n-1}$ nhằm phản ánh độ bất định tăng thêm của quan sát tương lai, và cả hai cùng hội tụ về $\chi_p^2(0.05)$ khi $n$ lớn (xem Hình~\ref{fig:ucl-convergence}).
+\end{notebox}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.84\textwidth]{figures/fig1_ucl_convergence.pdf}
+    \caption{So sánh giới hạn kiểm soát trên $\UCL$ của biểu đồ $T^2$ trung bình mẫu con giữa Giai đoạn I, Giai đoạn II và ngưỡng xấp xỉ $\chi_2^2(0.05) = 5.991$ theo số mẫu con $n$ (minh họa với $m = 5$, $p = 2$, $\alpha = 0.05$).}
+    \label{fig:ucl-convergence}
+\end{figure}
+
+Để tiện tra cứu và đối chiếu giữa các tình huống ứng dụng, Bảng~\ref{tab:summary-formulas} tổng hợp toàn bộ hệ thống công thức kiểm soát đa biến cho cả quan sát cá thể ($m = 1$) và trung bình mẫu con ($m > 1$).
+
+\begin{table}[H]
+    \centering
+    \caption{Tổng hợp hệ thống công thức biểu đồ kiểm soát chất lượng đa biến (Mục 5.6)}
+    \label{tab:summary-formulas}
+    \renewcommand{\arraystretch}{1.42}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.35cm} >{\centering\arraybackslash}p{4.05cm} >{\raggedright\arraybackslash}X}
+        \toprule
+        \rowcolor{TableHead}
+        \textbf{Trường hợp} & \textbf{Thống kê kiểm soát} & \textbf{Giới hạn kiểm soát trên ($\UCL$) / Ngưỡng Elip ($\alpha$)} \\
+        \midrule
+        Cá thể --- GĐ I \newline ($m=1$, $p$ biến)
+            & $T_j^2 = (\bx_j - \barx)'\bS^{-1}(\bx_j - \barx)$
+            & Elip ($p=2$, 5-32): $\chi_2^2(\alpha)$ \newline
+              Biểu đồ $T^2$: $\chi_p^2(\alpha)$ hoặc $\frac{p(n+1)(n-1)}{n(n-p)}F_{p,\,n-p}(\alpha)$ \\[4pt]
+        \midrule
+        Cá thể --- GĐ II \newline ($m=1$, tương lai)
+            & $T^2 = \frac{n}{n+1}(\bx - \barx)'\bS^{-1}(\bx - \barx)$ \newline (hoặc dạng không hệ số)
+            & Với $T^2$ chuẩn hóa: $\frac{(n-1)p}{n-p}F_{p,\,n-p}(\alpha)$ \newline
+              Elip ($p=2$, 5-34): $\frac{(n^2-1)2}{n(n-2)}F_{2,\,n-2}(\alpha)$ \\[4pt]
+        \midrule
+        Mẫu con --- GĐ I \newline ($m>1$, $n$ mẫu)
+            & $T_j^2 = m(\barX_j - \bbarX)'\bS^{-1}(\barX_j - \bbarX)$
+            & Elip ($p=2$, 5-36): $\frac{(n-1)(m-1)2}{m(nm-n-1)}F_{2,\,nm-n-1}(\alpha) \approx \frac{\chi_2^2(\alpha)}{m}$ \newline
+              Biểu đồ $T^2$: $\frac{(n-1)(m-1)p}{nm-n-p+1}F_{p,\,nm-n-p+1}(\alpha) \approx \chi_p^2(\alpha)$ \\[4pt]
+        \midrule
+        Mẫu con --- GĐ II \newline ($m>1$, tương lai)
+            & $T^2 = m(\barX - \bbarX)'\bS^{-1}(\barX - \bbarX)$
+            & Elip ($p=2$, 5-37): $\frac{(n+1)(m-1)2}{m(nm-n-1)}F_{2,\,nm-n-1}(\alpha) \approx \frac{\chi_2^2(\alpha)}{m}$ \newline
+              Biểu đồ $T^2$: $\frac{(n+1)(m-1)p}{nm-n-p+1}F_{p,\,nm-n-p+1}(\alpha) \approx \chi_p^2(\alpha)$ \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\FloatBarrier
+
+
+\end{document}
