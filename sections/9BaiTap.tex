@@ -1,0 +1,315 @@
+%BT 5-25 nội dung của chương 6
+\section{ Bài tập 5.25: }
+
+\subsection{Phát biểu bài toán}
+
+\begin{introbox}{Đề bài --- Bài tập 5.25 (Mục 5.6, Bảng 5.8)}
+Sử dụng dữ liệu Bảng 5.8 về số giờ làm thêm do giữ lại nhân sự ($x_3$ --- \textit{Holdover Hours}) và số giờ làm thêm được bù bằng nghỉ phép ($x_4$ --- \textit{COA Hours}):
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+    \item Hãy xây dựng một \textbf{elip chất lượng} và một \textbf{biểu đồ $T^2$}.
+    \item Các quan sát hai biến có vẻ nằm trong trạng thái kiểm soát hay không? (Nói cách khác, quá trình có ổn định không?) Hãy nhận xét.
+    \item Bạn có rút ra được điều gì từ các biểu đồ kiểm soát đa biến mà chưa thể nhận thấy từ các biểu đồ $\bar{X}$ riêng lẻ hay không?
+\end{enumerate}
+\end{introbox}
+
+
+% ==================== SECTION 1: INTRODUCTION ====================
+\textbf{Bộ dữ liệu Bảng 5.8 : Mô tả bộ dữ liệu giờ làm thêm Sở cảnh sát Madison}
+
+Sở cảnh sát thành phố Madison, bang Wisconsin (Hoa Kỳ) thường xuyên theo dõi các hoạt động nghiệp vụ như một phần của chương trình cải tiến chất lượng liên tục \cite{JW}. \textbf{Bảng 5.8} ghi nhận số liệu về 5 loại giờ làm thêm khác nhau qua $n = 16$ kỳ quan sát liên tiếp, trong đó mỗi quan sát đại diện cho tổng số giờ của 12 kỳ trả lương (tương đương khoảng nửa năm):
+\begin{itemize}[leftmargin=1.8em, itemsep=1pt]
+    \item $x_1$: \textbf{Giờ ra tòa} (\textit{Legal Appearances Hours});
+    \item $x_2$: \textbf{Giờ sự kiện đặc biệt} (\textit{Extraordinary Event Hours});
+    \item $x_3$: \textbf{Giờ làm thêm do giữ lại nhân sự} (\textit{Holdover Hours});
+    \item $x_4$: \textbf{Giờ làm thêm được bù bằng nghỉ phép} (\textit{COA --- Compensatory Overtime Allowed Hours});
+    \item $x_5$: \textbf{Giờ họp} (\textit{Meeting Hours}).
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption{Bảng 5.8 --- Dữ liệu về 5 loại giờ làm thêm khác nhau của Sở cảnh sát Madison, Wisconsin ($n = 16$ kỳ quan sát)}
+    \label{tab:data58}
+    \renewcommand{\arraystretch}{1.15}
+    \small
+    \begin{tabular}{crrrrr}
+        \toprule
+        \rowcolor{TableHead}
+        \textbf{Kỳ ($i$)} & \textbf{$x_1$ (Ra tòa)} & \textbf{$x_2$ (Sự kiện ĐB)} & \textbf{$x_3$ (Giữ lại)} & \textbf{$x_4$ (COA)} & \textbf{$x_5$ (Họp)} \\
+        \midrule
+        1  & 3387 & 2200 & 1181 & 14861 &  236 \\
+        2  & 3109 &  875 & 3532 & 11367 &  310 \\
+        3  & 2670 &  957 & 2502 & 13329 & 1182 \\
+        4  & 3125 & 1758 & 4510 & 12328 & 1208 \\
+        5  & 3469 &  868 & 3032 & 12847 & 1385 \\
+        6  & 3120 &  398 & 2130 & 13979 & 1053 \\
+        7  & 3671 & 1603 & 1982 & 13528 & 1046 \\
+        8  & 4531 &  523 & 4675 & 12699 & 1100 \\
+        9  & 3678 & 2034 & 2354 & 13534 & 1349 \\
+        10 & 3238 & 1136 & 4606 & 11609 & 1150 \\
+        11 & 3135 & 5326 & 3044 & 14189 & 1216 \\
+        12 & 5217 & 1658 & 3340 & 15052 &  660 \\
+        13 & 3728 & 1945 & 2111 & 12236 &  299 \\
+        14 & 3506 &  344 & 1291 & 15482 &  206 \\
+        15 & 3824 &  807 & 1365 & 14900 &  239 \\
+        16 & 3516 & 1223 & 1175 & 15078 &  161 \\
+        \midrule
+        \textbf{Tổng}       & \textbf{56924} & \textbf{23655} & \textbf{42830} & \textbf{217018} & \textbf{12800} \\
+        \textbf{Trung bình} & \textbf{3557.75} & \textbf{1478.44} & \textbf{2676.88} & \textbf{13563.63} & \textbf{800.00} \\
+        \textbf{Độ lệch chuẩn} & \textbf{606.54} & \textbf{1182.82} & \textbf{1207.70} & \textbf{1303.20} & \textbf{474.04} \\
+        \bottomrule
+    \end{tabular}
+    \vspace{4pt}
+\end{table}
+\subsection{Tính toán các đặc trưng thống kê mẫu}
+
+Mỗi quan sát trong $n = 16$ kỳ được biểu diễn bởi vectơ hai chiều ($p = 2$):
+\[
+    \bx_i = \begin{pmatrix} x_{3i} \\ x_{4i} \end{pmatrix}, \qquad i = 1, 2, \dots, 16.
+\]
+
+\paragraph{1. Vectơ trung bình mẫu $\barx$:}
+Từ số liệu Bảng~\ref{tab:data58}, ta tính trung bình cộng của từng biến:
+\[
+    \bar{x}_3 = \frac{1}{16}\sum_{i=1}^{16} x_{3i} = \frac{42830}{16} = 2676.875,
+    \qquad
+    \bar{x}_4 = \frac{1}{16}\sum_{i=1}^{16} x_{4i} = \frac{217018}{16} = 13563.625.
+\]
+Do đó, vectơ trung bình mẫu là:
+\begin{equation}
+    \barx = \begin{pmatrix} \bar{x}_3 \\ \bar{x}_4 \end{pmatrix} = \begin{pmatrix} 2676.875 \\ 13563.625 \end{pmatrix}.
+\end{equation}
+
+\paragraph{2. Ma trận hiệp phương sai mẫu $\bS$, ma trận nghịch đảo $\bS^{-1}$ và hệ số tương quan $r_{34}$:}
+Các phần tử của ma trận hiệp phương sai mẫu $\bS = \begin{pmatrix} s_{33} & s_{34} \\ s_{34} & s_{44} \end{pmatrix}$ được tính theo công thức:
+\[
+    s_{jk} = \frac{1}{n-1}\sum_{i=1}^{n}(x_{ji} - \bar{x}_j)(x_{ki} - \bar{x}_k), \qquad j, k \in \{3, 4\}.
+\]
+Thay số liệu của 16 quan sát với $n - 1 = 15$, ta thu được:
+\begin{equation}
+    \bS = \begin{pmatrix}
+        1458543.050 & -1113809.783 \\
+       -1113809.783 &  1698324.383
+    \end{pmatrix},
+\end{equation}
+với định thức $\det(\bS) = s_{33}s_{44} - s_{34}^2 \approx 1.236507 \times 10^{12} > 0$, suy ra ma trận nghịch đảo:
+\begin{equation}
+    \bS^{-1} = \frac{1}{\det(\bS)}\begin{pmatrix} s_{44} & -s_{34} \\ -s_{34} & s_{33} \end{pmatrix}
+    \approx \begin{pmatrix}
+        1.37349 \times 10^{-6} & 9.00771 \times 10^{-7} \\
+        9.00771 \times 10^{-7} & 1.17957 \times 10^{-6}
+    \end{pmatrix}.
+\end{equation}
+Độ lệch chuẩn mẫu của hai biến lần lượt là $s_3 = \sqrt{s_{33}} \approx 1207.702$ giờ và $s_4 = \sqrt{s_{44}} \approx 1303.198$ giờ. Hệ số tương quan tuyến tính mẫu giữa $x_3$ và $x_4$ là:
+\begin{equation}
+    r_{34} = \frac{s_{34}}{\sqrt{s_{33}s_{44}}} = \frac{-1113809.783}{\sqrt{1458543.050 \times 1698324.383}} \approx -0.708.
+\end{equation}
+
+\textbf{Ý nghĩa thực tiễn:} Hệ số tương quan $r_{34} \approx -0.708$ cho thấy tồn tại \textbf{mối liên hệ tuyến tính ngược chiều khá mạnh} giữa số giờ làm thêm do giữ lại nhân sự ($x_3$) và số giờ làm thêm được bù bằng nghỉ phép ($x_4$). Khi đơn vị phải giữ nhân sự ở lại trực nhiều hơn thì khối lượng giờ bù nghỉ phép có xu hướng giảm tương ứng và ngược lại.
+
+\subsection{Xây dựng Elip chất lượng tham chiếu 95\% (Quality Ellipse)}
+
+Khoảng cách Mahalanobis bình phương từ quan sát thứ $i$ tới tâm mẫu $\barx$ được xác định bởi:
+\begin{equation}
+    T_i^2 = (\bx_i - \barx)'\bS^{-1}(\bx_i - \barx).
+\end{equation}
+Theo Công thức (5-32), phương trình \textbf{elip tham chiếu 95\% theo phân phối $\chi^2$} với $p = 2$ bậc tự do ($\chi_{2;\,0.95}^2 = 5.991$) là:
+\begin{equation}
+    (\bx - \barx)'\bS^{-1}(\bx - \barx) = 5.991.
+    \label{eq:elip-525}
+\end{equation}
+Khai triển tường minh phương trình \eqref{eq:elip-525} theo hai tọa độ $(x_3, x_4)$:
+\begin{align*}
+    1.3735\!\times\!10^{-6}(x_3 - 2676.875)^2
+    &+ 1.8015\!\times\!10^{-6}(x_3 - 2676.875)(x_4 - 13563.625) \\
+    &+ 1.1796\!\times\!10^{-6}(x_4 - 13563.625)^2 = 5.991.
+\end{align*}
+
+Để phân tích hình học của elip, ta giải bài toán trị riêng -- vectơ riêng của ma trận hiệp phương sai $\bS$:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+    \item \textbf{Trục chính (phương phân tán lớn nhất):} Trị riêng $\lambda_1 \approx 2\,698\,677.44$, vectơ riêng chuẩn hóa $\mathbf{e}_1 \approx (-0.668,\; 0.744)'$ (tạo góc $\approx 131.9^\circ$ hay $-48.1^\circ$ với trục $x_3$, thể hiện độ nghiêng âm rõ rệt). Độ dài bán trục chính của elip 95\% là $a_1 = \sqrt{5.991\,\lambda_1} \approx 4021.1$ giờ.
+    \item \textbf{Trục phụ (phương vuông góc với tương quan âm):} Trị riêng $\lambda_2 \approx 458\,189.99$, vectơ riêng $\mathbf{e}_2 \approx (-0.744,\; -0.668)'$. Độ dài bán trục phụ của elip 95\% là $a_2 = \sqrt{5.991\,\lambda_2} \approx 1656.9$ giờ.
+    \item \textbf{Tỷ số hình dạng:} $a_1 / a_2 = \sqrt{\lambda_1/\lambda_2} \approx 2.43$, khẳng định elip thuôn dài rõ rệt dọc theo hướng tương quan âm và \textbf{rất nhạy} với những điểm lệch theo phương trục phụ (nơi $x_3$ và $x_4$ cùng tăng hoặc cùng giảm bất thường).
+\end{itemize}
+
+\textbf{Quy tắc đọc elip tham chiếu 95\%:}
+\begin{itemize}[leftmargin=1.8em, itemsep=1pt]
+    \item Nếu $T_i^2 \le 5.991$: quan sát $\bx_i$ nằm bên trong (hoặc trên biên) elip tham chiếu 95\%.
+    \item Nếu $T_i^2 > 5.991$: quan sát $\bx_i$ nằm ngoài elip tham chiếu 95\%.
+\end{itemize}
+\textit{Lưu ý:} Đây là elip tham chiếu xây dựng theo xấp xỉ $\chi^2$, cần phân biệt rõ với giới hạn kiểm soát trên $\UCL$ của biểu đồ Hotelling $T^2$ hiệu chỉnh theo phân phối $F$ ở tiểu mục sau.
+
+\begin{figure}[H]
+    \noindent
+    \begin{minipage}[c]{0.62\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.48\textheight,keepaspectratio]{figures/fig4_bt525_ellipse.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.32\textwidth}
+        \captionsetup{justification=raggedright,singlelinecheck=false}
+        \caption{Biểu đồ Elip chất lượng tham chiếu 95\% ($\chi_{2;\,0.95}^2 = 5.991$, đường liền xanh) và biên ngưỡng Hotelling $T^2$ theo phân phối $F$ ($\UCL = 8.513$, đường đứt đỏ) cho cặp biến $(x_3, x_4)$.}
+        \label{fig:bt525-ellipse}
+    \end{minipage}
+\end{figure}
+\FloatBarrier
+
+\subsection{Tính toán thống kê \texorpdfstring{$T_i^2$}{Ti2} và xây dựng Biểu đồ Hotelling \texorpdfstring{$T^2$}{T2}}
+
+\paragraph{1. Minh họa chi tiết cho quan sát thứ nhất ($i = 1$):}
+Với quan sát thứ nhất $\bx_1 = \begin{pmatrix} 1181 \\ 14861 \end{pmatrix}$, vectơ độ lệch so với tâm mẫu là:
+\[
+    \bx_1 - \barx = \begin{pmatrix} 1181 - 2676.875 \\ 14861 - 13563.625 \end{pmatrix}
+    = \begin{pmatrix} -1495.875 \\ 1297.375 \end{pmatrix}.
+\]
+Thay vào công thức khoảng cách Mahalanobis bình phương:
+\[
+    T_1^2 = (\bx_1 - \barx)'\bS^{-1}(\bx_1 - \barx)
+    = \begin{pmatrix} -1495.875 & 1297.375 \end{pmatrix}
+      \bS^{-1}
+      \begin{pmatrix} -1495.875 \\ 1297.375 \end{pmatrix}
+    \approx \mathbf{1.563}.
+\]
+
+Thực hiện hoàn toàn tương tự cho 15 quan sát còn lại, ta thu được toàn bộ bảng kết quả (gồm cả giá trị chuẩn hóa đơn biến $z_{3i} = (x_{3i}-\bar{x}_3)/s_3$ và $z_{4i} = (x_{4i}-\bar{x}_4)/s_4$ phục vụ so sánh ở Mục~\ref{sec:compare-univariate}) tại Bảng~\ref{tab:bt525-t2}.
+
+\begin{table}[H]
+    \centering
+    \caption{Kết quả tính toán độ lệch, điểm chuẩn hóa đơn biến và thống kê $T_i^2$ cho 16 quan sát của Bài tập 5.25}
+    \label{tab:bt525-t2}
+    \renewcommand{\arraystretch}{1.15}
+    \small
+    \begin{tabular}{crrrrrrr}
+        \toprule
+        \rowcolor{TableHead}
+        \textbf{Kỳ $i$} & \textbf{$x_{3i}$} & \textbf{$x_{4i}$} & \textbf{$x_{3i} - \bar{x}_3$} & \textbf{$x_{4i} - \bar{x}_4$} & \textbf{$z_{3i}$} & \textbf{$z_{4i}$} & \textbf{$T_i^2$} \\
+        \midrule
+         1 & 1181 & 14861 & $-1495.875$ & $+1297.375$ & $-1.239$ & $+0.996$ & $1.563$ \\
+         2 & 3532 & 11367 & $+855.125$  & $-2196.625$ & $+0.708$ & $-1.686$ & $3.312$ \\
+         3 & 2502 & 13329 & $-174.875$  & $-234.625$  & $-0.145$ & $-0.180$ & $0.181$ \\
+         4 & 4510 & 12328 & $+1833.125$ & $-1235.625$ & $+1.518$ & $-0.948$ & $2.336$ \\
+         5 & 3032 & 12847 & $+355.125$  & $-716.625$  & $+0.294$ & $-0.550$ & $0.321$ \\
+         6 & 2130 & 13979 & $-546.875$  & $+415.375$  & $-0.453$ & $+0.319$ & $0.205$ \\
+         7 & 1982 & 13528 & $-694.875$  & $-35.625$   & $-0.575$ & $-0.027$ & $0.709$ \\
+         8 & 4675 & 12699 & $+1998.125$ & $-864.625$  & $+1.654$ & $-0.663$ & $3.253$ \\
+         9 & 2354 & 13534 & $-322.875$  & $-29.625$   & $-0.267$ & $-0.023$ & $0.161$ \\
+        10 & 4606 & 11609 & $+1929.125$ & $-1954.625$ & $+1.597$ & $-1.500$ & $2.825$ \\
+        11 & 3044 & 14189 & $+367.125$  & $+625.375$  & $+0.304$ & $+0.480$ & $1.060$ \\
+        \rowcolor{SoftRedBg}
+        \textbf{12} & \textbf{3340} & \textbf{15052} & \textbf{$+663.125$} & \textbf{$+1488.375$} & \textbf{$+0.549$} & \textbf{$+1.142$} & \textbf{4.995} \\
+        \rowcolor{SoftBg}
+        13 & 2111 & 12236 & $-565.875$  & $-1327.625$ & $-0.469$ & $-1.019$ & $3.872$ \\
+        14 & 1291 & 15482 & $-1385.875$ & $+1918.375$ & $-1.148$ & $+1.472$ & $2.189$ \\
+        15 & 1365 & 14900 & $-1311.875$ & $+1336.375$ & $-1.086$ & $+1.025$ & $1.312$ \\
+        16 & 1175 & 15078 & $-1501.875$ & $+1514.375$ & $-1.244$ & $+1.162$ & $1.706$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Từ Bảng~\ref{tab:bt525-t2}, giá trị lớn nhất của thống kê $T^2$ đạt tại quan sát thứ 12:
+\[
+    \max_{1 \le i \le 16} T_i^2 = T_{12}^2 \approx \mathbf{4.995}.
+\]
+Như vậy, quan sát thứ 12 có khoảng cách Mahalanobis lớn nhất so với tâm dữ liệu, tiếp theo là quan sát thứ 13 ($T_{13}^2 \approx 3.872$).
+
+\paragraph{2. Xác định giới hạn kiểm soát trên ($\UCL$) cho biểu đồ Hotelling $T^2$:}
+Theo đúng công thức hiệu chỉnh phân phối $F$ sử dụng trong bài thuyết trình (tương ứng ngưỡng Kết quả 5.6 / Công thức (5-34) với $n = 16$, $p = 2$, $\alpha = 0.05$):
+\begin{equation}
+    \UCL = \frac{p(n+1)(n-1)}{n(n-p)} F_{p,\, n-p;\, 1-\alpha}.
+\end{equation}
+Thay các tham số $n = 16$, $p = 2$, $1 - \alpha = 0.95$ và tra phân vị phân phối Fisher $F_{2, 14;\, 0.95} \approx 3.739$:
+\begin{equation}
+    \UCL = \frac{2(17)(15)}{16(14)} F_{2, 14;\, 0.95} = \frac{510}{224} \times 3.739 \approx \mathbf{8.513}.
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.90\textwidth,
+            height=6.8cm,
+            xlabel={Số thứ tự quan sát $i$},
+            ylabel={$T_i^2$},
+            xmin=1, xmax=16,
+            ymin=0, ymax=10,
+            xtick={1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16},
+            ytick={0,2,4,6,8,10},
+            grid=major,
+            grid style={gray!35},
+            legend pos=north west,
+            legend style={font=\small, fill=white, fill opacity=0.92, draw=gray!60, cells={anchor=west}},
+            label style={font=\normalsize},
+            tick label style={font=\small}
+        ]
+            \addplot[blue!85!black, thick, mark=*, mark size=2.4pt] coordinates {
+                (1, 1.563) (2, 3.312) (3, 0.181) (4, 2.336)
+                (5, 0.321) (6, 0.205) (7, 0.709) (8, 3.253)
+                (9, 0.161) (10, 2.825) (11, 1.060) (12, 4.995)
+                (13, 3.872) (14, 2.189) (15, 1.312) (16, 1.706)
+            };
+            \addlegendentry{$T_i^2$}
+
+            \addplot[red!85!black, dashed, very thick, domain=1:16] {8.513};
+            \addlegendentry{$\UCL = 8.513$ (phân phối $F$)}
+
+            \addplot[TealAccent, dotted, very thick, domain=1:16] {5.991};
+            \addlegendentry{Ngưỡng elip $\chi^2_{2;0.95} = 5.991$}
+
+            % Highlight max point at i=12
+            \addplot[only marks, mark=*, mark size=3.2pt, red!85!black] coordinates {(12, 4.995)};
+            \node[anchor=west, font=\footnotesize\bfseries, text=HustRed, fill=white, inner sep=1.5pt] at (axis cs:12.25, 5.15) {$\max T_i^2 = 4.995$};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Biểu đồ kiểm soát Hotelling $T^2$ cho cặp biến $(x_3, x_4)$ trong bài tập 5.25 (tái hiện chính xác theo biểu đồ thuyết trình và bổ sung đường tham chiếu $\chi_{2;0.95}^2 = 5.991$).}
+    \label{fig:bt525-t2}
+\end{figure}
+
+\subsection{Đánh giá trạng thái kiểm soát và so sánh với các biểu đồ \texorpdfstring{$\bar{X}$}{X-bar} riêng lẻ}
+\label{sec:compare-univariate}
+
+\subsubsection{Đánh giá độ ổn định của quá trình (Trả lời câu hỏi 2)}
+Quan sát Hình~\ref{fig:bt525-ellipse} và Hình~\ref{fig:bt525-t2}, ta rút ra bốn nhận xét định lượng trực tiếp:
+\begin{enumerate}[leftmargin=1.8em, itemsep=3pt]
+    \item Hệ số tương quan mẫu giữa hai biến xấp xỉ $r_{34} \approx -0.708$, phản ánh mối liên hệ tuyến tính ngược chiều khá mạnh.
+    \item Với elip tham chiếu 95\% theo phân phối $\chi^2$: $\max T_i^2 = 4.995 < 5.991 = \chi_{2;\,0.95}^2$. Do đó, \textbf{toàn bộ 16 quan sát đều nằm bên trong elip tham chiếu 95\%}.
+    \item Giá trị lớn nhất của thống kê Hotelling là $T_{\max}^2 = T_{12}^2 \approx 4.995$, nằm xa tâm dữ liệu nhất nhưng vẫn nằm an toàn trong cả elip tham chiếu lẫn miền kiểm soát.
+    \item Trên biểu đồ Hotelling $T^2$: vì $4.995 < 8.513 = \UCL$, \textbf{không có bất kỳ điểm quan sát nào vượt giới hạn kiểm soát trên} (ngay cả khi so với ngưỡng phân phối Beta chính xác Giai đoạn I $\frac{(n-1)^2}{n}B_{1,\,6.5;\,0.95} \approx 5.193$, giá trị $4.995$ vẫn không vượt ngưỡng).
+\end{enumerate}
+
+\begin{keyresultbox}{Kết luận về trạng thái kiểm soát (Câu hỏi 2)}
+Xét thuần túy theo \textbf{tiêu chí vượt giới hạn kiểm soát} ($\max T_i^2 = 4.995 < 5.991 < 8.513$), quá trình hai biến $(x_3, x_4)$ \textbf{nằm trong trạng thái kiểm soát thống kê} (không có điểm ngoại lai đa biến). Tuy nhiên, do tồn tại dấu hiệu dịch chuyển mức độ ở 4 kỳ cuối (kỳ 13--16) và hai đỉnh gần ngưỡng tại kỳ 12--13, cần tiếp tục theo dõi thêm các kỳ tiếp theo và kiểm tra các quy tắc về chuỗi, xu hướng trước khi khẳng định quá trình ổn định tuyệt đối về lâu dài.
+\end{keyresultbox}
+
+\subsubsection{Những điều biểu đồ đa biến phát hiện được mà biểu đồ \texorpdfstring{$\bar{X}$}{X-bar} riêng lẻ chưa thấy (Trả lời câu hỏi 3)}
+
+Để so sánh trực tiếp, ta xây dựng hai biểu đồ kiểm soát đơn biến $\bar{X}$ riêng lẻ theo công thức \eqref{eq:xbar-limits}:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+    \item \textbf{Biểu đồ $\bar{X}$ cho $x_3$:} $\bar{x}_3 = 2676.9$, $s_3 = 1207.7 \implies \UCL_3 = 6300.0$, $\LCL_3 = -946.2 \to 0$. Toàn bộ 16 điểm nằm gọn trong $[0,\; 6300.0]$ (Hình~\ref{fig:bt525-comparison}a).
+    \item \textbf{Biểu đồ $\bar{X}$ cho $x_4$:} $\bar{x}_4 = 13563.6$, $s_4 = 1303.2 \implies \UCL_4 = 17473.2$, $\LCL_4 = 9654.0$. Toàn bộ 16 điểm nằm gọn trong $[9654.0,\; 17473.2]$ (Hình~\ref{fig:bt525-comparison}b).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig6_bt525_univariate_comparison.pdf}
+    \caption{So sánh hai biểu đồ $\bar{X}$ đơn biến riêng lẻ cho $x_3$, $x_4$ và sự đối lập giữa miền kiểm soát hình chữ nhật (đơn biến) với Elip chất lượng 95\% (đa biến) trong Bài tập 5.25.}
+    \label{fig:bt525-comparison}
+\end{figure}
+
+Từ việc đối chiếu Hình~\ref{fig:bt525-comparison} và Bảng~\ref{tab:bt525-t2}, các biểu đồ kiểm soát đa biến mang lại \textbf{bốn phát hiện cốt lõi} mà các biểu đồ $\bar{X}$ đơn biến riêng lẻ không thể nhận thấy:
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=4pt]
+    \item \textbf{Phát hiện cấu trúc tương quan âm mạnh ($r_{34} \approx -0.708$):}
+    Hai biểu đồ $\bar{X}$ riêng lẻ nhìn nhận $x_3$ và $x_4$ như hai quá trình hoàn toàn độc lập, tạo ra miền chấp nhận hình chữ nhật (Hình~\ref{fig:bt525-comparison}c). Ngược lại, biểu đồ elip cho thấy dữ liệu phân bố thuôn dài theo trục nghiêng âm ($a_1/a_2 \approx 2.43$), phản ánh quy luật bù trừ chặt chẽ giữa giờ giữ lại nhân sự và giờ nghỉ bù COA.
+
+    \item \textbf{Đảo ngược thứ hạng mức độ ``bất thường'' --- trường hợp điển hình của kỳ 12 và kỳ 13:}
+    Nếu chỉ nhìn biểu đồ $\bar{X}$ riêng lẻ, những kỳ lệch xa tâm nhất là \textbf{kỳ 8} ($z_3 = +1.654$, $x_3$ cao nhất), \textbf{kỳ 2} ($z_4 = -1.686$, $x_4$ thấp nhất), \textbf{kỳ 10} ($z_3 = +1.597, z_4 = -1.500$) và \textbf{kỳ 14} ($z_4 = +1.472$, $x_4$ cao nhất). Trong khi đó, \textbf{kỳ 12} trông hoàn toàn bình thường trên cả hai biểu đồ $\bar{X}$ ($z_3 = +0.549$, $z_4 = +1.142$) và \textbf{kỳ 13} cũng rất sát trung bình ($z_3 = -0.469$, $z_4 = -1.019$).
+    Thế nhưng trên biểu đồ $T^2$ và Elip, \textbf{kỳ 12 ($T_{12}^2 = 4.995$) và kỳ 13 ($T_{13}^2 = 3.872$) lại là hai điểm xa tâm nhất!} Lý do toán học rất rõ ràng:
+    \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+        \item Tại các kỳ 2, 4, 8, 10, 14, 15, 16, dấu của độ lệch $(z_3, z_4)$ \textbf{trái nhau} --- hoàn toàn phù hợp với tương quan âm $r_{34} = -0.708$, nên chúng trượt dọc theo \textit{trục chính} của elip và cho giá trị $T^2$ vừa phải ($1.31$--$3.31$).
+        \item Ngược lại, tại \textbf{kỳ 12} cả hai biến \textit{đồng thời tăng cao} ($z_3 > 0, z_4 > 0$), còn tại \textbf{kỳ 13} cả hai biến \textit{đồng thời giảm thấp} ($z_3 < 0, z_4 < 0$). Sự biến động cùng chiều này \textbf{phá vỡ quy luật tương quan âm}, đẩy điểm dữ liệu lệch mạnh theo \textit{trục phụ} hẹp của elip, khiến khoảng cách Mahalanobis tăng vọt.
+    \end{itemize}
+
+    \item \textbf{Nhận diện các ``vùng mù'' kiểm soát (\textit{blind zones}):}
+    Như minh họa ở hai góc trên-phải và dưới-trái của Hình~\ref{fig:bt525-comparison}c, tồn tại những miền diện tích rất lớn nằm \textit{bên trong} hình chữ nhật đơn biến (cả hai biểu đồ $\bar{X}$ đều kết luận ổn định) nhưng lại nằm \textit{hoàn toàn bên ngoài} elip chất lượng 95\%. Một quan sát tương lai rơi vào góc trên-phải (chẳng hạn $x_3 = 4500,\; x_4 = 15500$) vẫn nhỏ hơn cả $\UCL_3$ lẫn $\UCL_4$, nhưng biểu đồ đa biến sẽ lập tức phát tín hiệu mất kiểm soát ($T^2 \approx 15.35 \gg 5.991$).
+
+    \item \textbf{Kiểm soát chặt chẽ tỷ lệ sai lầm loại I tổng thể:}
+    Biểu đồ elip và biểu đồ $T^2$ thiết lập chính xác xác suất báo động giả chung ở mức $\alpha = 0.05$ trên không gian 2 chiều đồng thời, tránh hiện tượng sai lệch mức ý nghĩa thực tế khi ghép nhiều biểu đồ đơn biến rời rạc.
+\end{enumerate}
