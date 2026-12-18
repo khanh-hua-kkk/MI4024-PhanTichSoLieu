@@ -1,0 +1,309 @@
+\section[Miền tin cậy và so sánh đồng thời các kỳ vọng thành phần]{\parbox{11cm}{\raggedright Miền tin cậy và so sánh đồng thời\\ các kỳ vọng thành phần}}
+\label{sec:mientincay}
+ 
+\subsection{Miền tin cậy cho vector kỳ vọng của tổng thể}
+\label{sec:mientincay-vector}
+ 
+\subsubsection{Khái niệm miền tin cậy}
+Trong trường hợp đơn biến, khoảng tin cậy (5-3) cho biết tập các giá trị hợp lý của kỳ vọng $\mu$ dựa trên mẫu quan sát. Khi làm việc với $p$ biến đồng thời, ta cần mở rộng khái niệm này thành \textbf{miền tin cậy} (confidence region) trong không gian nhiều chiều.
+ 
+Gọi $\boldsymbol{\theta}$ là vector các tham số chưa biết của tổng thể và $\Theta$ là tập hợp mọi giá trị có thể của $\boldsymbol{\theta}$. Miền tin cậy, ký hiệu $R(\mathbf{X})$, là một miền gồm các giá trị có khả năng của $\boldsymbol{\theta}$, được xác định từ ma trận dữ liệu
+\[
+\mathbf{X} = [\mathbf{X}_1, \mathbf{X}_2, \dots, \mathbf{X}_n]'
+\]
+trong đó $\mathbf{X}_j$ là vector quan sát thứ $j$.
+ 
+\begin{block}{Định nghĩa miền tin cậy $100(1-\alpha)\%$}
+Miền $R(\mathbf{X})$ được gọi là miền tin cậy $100(1-\alpha)\%$ nếu, trước khi lấy mẫu,
+\begin{equation}
+P\big[R(\mathbf{X}) \text{ phủ giá trị thật của } \boldsymbol{\theta}\big] = 1 - \alpha \tag{5-17}
+\end{equation}
+Xác suất này được tính dưới giá trị thật nhưng chưa biết của $\boldsymbol{\theta}$.
+\end{block}
+ 
+Cần lưu ý rằng $R(\mathbf{X})$ là một miền ngẫu nhiên vì nó phụ thuộc vào mẫu, còn $\boldsymbol{\theta}$ là hằng số cố định. Do đó, mệnh đề (5-17) nói rằng nếu lặp lại việc lấy mẫu nhiều lần thì khoảng $100(1-\alpha)\%$ số miền được xây dựng sẽ chứa giá trị thật của $\boldsymbol{\theta}$.
+ 
+\subsubsection{Ellipsoid tin cậy cho vector kỳ vọng \texorpdfstring{$\boldsymbol{\mu}$}{mu}}
+Xét mẫu ngẫu nhiên $\mathbf{X}_1, \dots, \mathbf{X}_n$ từ tổng thể chuẩn $N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$. Theo (5-6), thống kê $T^2$ có phân phối $\dfrac{(n-1)p}{n-p}F_{p,n-p}$. Vì vậy, trước khi lấy mẫu,
+\[
+P\left[n(\bar{\mathbf{X}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}} - \boldsymbol{\mu}) \le \frac{(n-1)p}{n-p}F_{p,n-p}(\alpha)\right] = 1 - \alpha
+\]
+với mọi giá trị chưa biết của $\boldsymbol{\mu}$ và $\boldsymbol{\Sigma}$. Nói cách khác, $\bar{\mathbf{X}}$ sẽ nằm trong phạm vi $\big[(n-1)pF_{p,n-p}(\alpha)/(n-p)\big]^{1/2}$ đơn vị khoảng cách thống kê tính từ $\boldsymbol{\mu}$ với xác suất $1-\alpha$, trong đó khoảng cách được đo theo ma trận $n\mathbf{S}^{-1}$ (đây là lý do $\sqrt{n}$ xuất hiện ở mẫu số của độ dài các trục trong (5-19)).
+ 
+Khi đã có một mẫu cụ thể, $\bar{\mathbf{x}}$ và $\mathbf{S}$ được tính ra, bất đẳng thức trong dấu $P[\cdot]$ xác định một miền $R(\mathbf{X})$ trong không gian tham số. Với tổng thể chuẩn, miền này là một \textbf{ellipsoid có tâm tại} $\bar{\mathbf{x}}$.
+ 
+\begin{block}{Miền tin cậy $100(1-\alpha)\%$ cho vector kỳ vọng của tổng thể chuẩn $p$ chiều}
+Miền tin cậy $100(1-\alpha)\%$ cho $\boldsymbol{\mu}$ là ellipsoid gồm mọi $\boldsymbol{\mu}$ thỏa mãn
+\begin{equation}
+n(\bar{\mathbf{x}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}) \le \frac{p(n-1)}{n-p}F_{p,n-p}(\alpha) \tag{5-18}
+\end{equation}
+trong đó
+\[
+\bar{\mathbf{x}} = \frac{1}{n}\sum_{j=1}^{n}\mathbf{x}_j, \qquad \mathbf{S} = \frac{1}{n-1}\sum_{j=1}^{n}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})'
+\]
+lần lượt là vector trung bình mẫu và ma trận hiệp phương sai mẫu, $\mathbf{x}_1, \dots, \mathbf{x}_n$ là các quan sát. Công thức đòi hỏi $n > p$ để $\mathbf{S}$ khả nghịch (với xác suất 1) và phân phối $F_{p,n-p}$ xác định.
+\end{block}
+ 
+\paragraph{Vì sao miền (5-18) là một ellipsoid?}
+Đặt
+\[
+c^2 = \frac{p(n-1)}{n-p}F_{p,n-p}(\alpha).
+\]
+Theo (5-6), với mọi giá trị thật $\boldsymbol{\mu}$ và $\boldsymbol{\Sigma}$, thống kê $T^2 = n(\bar{\mathbf{X}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}} - \boldsymbol{\mu})$ có phân phối $\frac{(n-1)p}{n-p}F_{p,n-p}$, nên
+\[
+P\left[T^2 \le c^2\right] = P\left[F_{p,n-p} \le F_{p,n-p}(\alpha)\right] = 1 - \alpha .
+\]
+Biến cố $\{T^2 \le c^2\}$ trùng với biến cố $\{\boldsymbol{\mu} \in R(\mathbf{X})\}$, trong đó $R(\mathbf{X})$ là tập các $\boldsymbol{\mu}$ thỏa (5-18). Vì vậy $P[R(\mathbf{X}) \text{ phủ } \boldsymbol{\mu}] = 1 - \alpha$, tức là $R(\mathbf{X})$ đúng là miền tin cậy $100(1-\alpha)\%$ theo định nghĩa (5-17).
+ 
+Để thấy hình dạng của $R(\mathbf{X})$, chú ý rằng khi $n > p$ thì $\mathbf{S}$ xác định dương với xác suất 1, do đó $\mathbf{S}^{-1}$ cũng xác định dương. Xét theo biến $\boldsymbol{\mu}$, hàm
+\[
+Q(\boldsymbol{\mu}) = n(\bar{\mathbf{x}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu})
+\]
+là một dạng toàn phương xác định dương theo $\boldsymbol{\mu} - \bar{\mathbf{x}}$. Nó bằng $0$ duy nhất tại $\boldsymbol{\mu} = \bar{\mathbf{x}}$, và các tập mức $\{Q(\boldsymbol{\mu}) \le c^2\}$ là các ellipsoid đặc có tâm tại $\bar{\mathbf{x}}$.
+ 
+\subsubsection{Kiểm tra một giá trị \texorpdfstring{$\boldsymbol{\mu}_0$}{mu0} có thuộc miền tin cậy hay không}
+Để biết một vector $\boldsymbol{\mu}_0$ có nằm trong miền tin cậy (tức là một giá trị hợp lý của $\boldsymbol{\mu}$) hay không, ta tính bình phương khoảng cách suy rộng
+\[
+n(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)
+\]
+rồi so sánh với $\dfrac{p(n-1)}{n-p}F_{p,n-p}(\alpha)$:
+\begin{itemize}
+\item Nếu khoảng cách \textbf{lớn hơn} giá trị này thì $\boldsymbol{\mu}_0$ \textbf{không thuộc} miền tin cậy.
+\item Nếu khoảng cách \textbf{nhỏ hơn hoặc bằng} giá trị này thì $\boldsymbol{\mu}_0$ \textbf{thuộc} miền tin cậy và được xem là một giá trị hợp lý của $\boldsymbol{\mu}$.
+\end{itemize}
+ 
+\begin{block}{Liên hệ giữa miền tin cậy và kiểm định $T^2$}
+Vế trái của (5-18) khi thay $\boldsymbol{\mu} = \boldsymbol{\mu}_0$ chính là thống kê $T^2$ dùng để kiểm định $H_0 : \boldsymbol{\mu} = \boldsymbol{\mu}_0$ với $H_1 : \boldsymbol{\mu} \neq \boldsymbol{\mu}_0$ (xem (5-7)). Do đó, miền tin cậy (5-18) gồm \textbf{tất cả các vector} $\boldsymbol{\mu}_0$ mà kiểm định $T^2$ \textbf{không bác bỏ} $H_0$ ở mức ý nghĩa $\alpha$.
+\end{block}
+ 
+\paragraph{Tính đối ngẫu giữa miền tin cậy và kiểm định.}
+Xét kiểm định $H_0 : \boldsymbol{\mu} = \boldsymbol{\mu}_0$ ở mức $\alpha$ với quy tắc: bác bỏ $H_0$ khi $T^2(\boldsymbol{\mu}_0) = n(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0) > c^2$. Theo định nghĩa của $R(\mathbf{X})$,
+\[
+\text{bác bỏ } H_0 \iff T^2(\boldsymbol{\mu}_0) > c^2 \iff \boldsymbol{\mu}_0 \notin R(\mathbf{X}).
+\]
+Ngược lại, khi $H_0$ đúng thì
+\[
+P[\text{bác bỏ } H_0] = P[\boldsymbol{\mu}_0 \notin R(\mathbf{X})] = 1 - (1 - \alpha) = \alpha,
+\]
+nên từ một miền tin cậy $100(1-\alpha)\%$ ta luôn suy ra được một kiểm định có mức ý nghĩa đúng bằng $\alpha$, và ngược lại, tập các $\boldsymbol{\mu}_0$ không bị bác bỏ tạo thành miền tin cậy. Ưu điểm thực hành là chỉ cần dựng \textbf{một} ellipsoid, ta đã có câu trả lời cho \textbf{mọi} giả thuyết dạng $H_0 : \boldsymbol{\mu} = \boldsymbol{\mu}_0$ cùng lúc, không cần tính lại $T^2$ cho từng $\boldsymbol{\mu}_0$. Ví dụ 5.3 và Bài tập 5.5 dưới đây minh họa trực tiếp tính chất này.
+ 
+\subsubsection{Các trục của ellipsoid tin cậy}
+Khi $p \ge 4$, ta không thể vẽ được miền tin cậy đồng thời cho $\boldsymbol{\mu}$. Tuy nhiên, ta vẫn có thể xác định các trục của ellipsoid tin cậy và độ dài tương đối của chúng. Các trục này được xác định từ các cặp trị riêng, vector riêng $(\lambda_i, \mathbf{e}_i)$ của ma trận $\mathbf{S}$.
+ 
+Tương tự (4-7), hướng và độ dài các trục của ellipsoid
+\[
+n(\bar{\mathbf{x}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}) \le c^2 = \frac{p(n-1)}{n-p}F_{p,n-p}(\alpha)
+\]
+được xác định bằng cách đi một đoạn
+\[
+\sqrt{\lambda_i}\,\frac{c}{\sqrt{n}} = \sqrt{\lambda_i}\sqrt{\frac{p(n-1)F_{p,n-p}(\alpha)}{n(n-p)}}
+\]
+đơn vị dọc theo vector riêng $\mathbf{e}_i$.
+ 
+\paragraph{Chứng minh.}
+Vì $\mathbf{S}$ đối xứng, xác định dương nên có phân tích phổ
+\[
+\mathbf{S} = \sum_{i=1}^{p}\lambda_i\mathbf{e}_i\mathbf{e}_i', \qquad
+\mathbf{S}^{-1} = \sum_{i=1}^{p}\frac{1}{\lambda_i}\mathbf{e}_i\mathbf{e}_i',
+\]
+với $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_p > 0$ và $\mathbf{e}_1, \dots, \mathbf{e}_p$ trực chuẩn. Đặt $y_i = \mathbf{e}_i'(\boldsymbol{\mu} - \bar{\mathbf{x}})$, tức là tọa độ của $\boldsymbol{\mu} - \bar{\mathbf{x}}$ trong hệ trục mới gốc $\bar{\mathbf{x}}$, hướng theo các vector riêng (đây là một phép quay nên không làm thay đổi khoảng cách và hình dạng). Khi đó
+\[
+n(\bar{\mathbf{x}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu})
+= n\sum_{i=1}^{p}\frac{y_i^2}{\lambda_i} \le c^2
+\iff
+\sum_{i=1}^{p}\frac{y_i^2}{\big(c\sqrt{\lambda_i/n}\big)^2} \le 1 .
+\]
+Đây là phương trình chính tắc của một ellipsoid trong hệ tọa độ $(y_1, \dots, y_p)$, có các bán trục nằm dọc theo $\mathbf{e}_i$ với nửa độ dài
+\[
+\frac{c\sqrt{\lambda_i}}{\sqrt{n}} = \sqrt{\lambda_i}\sqrt{\frac{p(n-1)}{n(n-p)}F_{p,n-p}(\alpha)}, \qquad i = 1, \dots, p.
+\]
+Quay trở lại tọa độ ban đầu, ta nhận được kết quả (5-19) dưới đây.
+ 
+\begin{block}{Các trục của ellipsoid tin cậy}
+Bắt đầu từ tâm $\bar{\mathbf{x}}$, các trục của ellipsoid tin cậy là
+\begin{equation}
+\pm\sqrt{\lambda_i}\sqrt{\frac{p(n-1)}{n(n-p)}F_{p,n-p}(\alpha)}\;\mathbf{e}_i, \qquad \text{với } \mathbf{S}\mathbf{e}_i = \lambda_i\mathbf{e}_i, \quad i = 1, 2, \dots, p \tag{5-19}
+\end{equation}
+\end{block}
+ 
+\textbf{Ý nghĩa:} Tỉ số giữa các trị riêng $\lambda_i$ giúp nhận biết mức độ giãn dài tương đối của ellipsoid dọc theo từng cặp trục. Cụ thể, tỉ số độ dài hai trục ứng với $\lambda_i$ và $\lambda_k$ bằng $\sqrt{\lambda_i/\lambda_k}$. Trục ứng với trị riêng lớn nhất là hướng ellipsoid dài nhất, cũng là hướng mà ta kém chắc chắn nhất về $\boldsymbol{\mu}$.
+ 
+\paragraph{Nhận xét hình học.}
+\begin{itemize}
+\item \textbf{Hình dạng phản ánh tương quan giữa các trung bình mẫu.} Do $\operatorname{Cov}(\bar{\mathbf{X}}) = \frac{1}{n}\boldsymbol{\Sigma}$ được ước lượng bởi $\frac{1}{n}\mathbf{S}$, hướng các trục của ellipsoid chính là hướng các thành phần chính của $\bar{\mathbf{X}}$. Nếu hai trung bình mẫu $\bar{X}_i$, $\bar{X}_k$ tương quan dương (hoặc âm) mạnh, elip trong mặt phẳng $(\mu_i, \mu_k)$ sẽ nghiêng theo đường dốc lên (hoặc dốc xuống); nếu chúng không tương quan và có phương sai bằng nhau, elip trở thành hình tròn.
+\item \textbf{Miền thu hẹp khi $n$ tăng.} Mọi nửa trục tỉ lệ với $c/\sqrt{n}$. Khi $n \to \infty$, $\frac{p(n-1)}{n-p}F_{p,n-p}(\alpha) \to \chi^2_p(\alpha)$ nên $c$ tiến tới hằng số, còn nửa trục giảm như $1/\sqrt{n}$: muốn thu nhỏ ellipsoid đi một nửa theo mọi hướng, cần tăng cỡ mẫu khoảng bốn lần.
+\item \textbf{Thể tích.} Thể tích của ellipsoid tin cậy bằng
+\[
+V = \frac{\pi^{p/2}}{\Gamma(p/2 + 1)}\left(\frac{c}{\sqrt{n}}\right)^{p}|\mathbf{S}|^{1/2}
+= \frac{\pi^{p/2}}{\Gamma(p/2 + 1)}\left(\frac{c}{\sqrt{n}}\right)^{p}\prod_{i=1}^{p}\sqrt{\lambda_i},
+\]
+nên phương sai suy rộng $|\mathbf{S}|$ càng lớn thì miền tin cậy càng rộng. Với Ví dụ 5.3 ở dưới ($p = 2$), diện tích elip xấp xỉ $\pi(6.62/42)\sqrt{0.0144(0.0146) - 0.0117^2} \approx 0.0042$.
+\end{itemize}
+ 
+\subsubsection{Ví dụ minh họa: Dữ liệu bức xạ lò vi sóng}
+ 
+\paragraph{Ví dụ 5.3 (Xây dựng elip tin cậy cho $\boldsymbol{\mu}$):}
+Bảng~\ref{tab:lovisong} trình bày lượng bức xạ đo được từ $n = 42$ lò vi sóng trong hai trạng thái cửa đóng và cửa mở (dữ liệu đã được giới thiệu trong Ví dụ 4.10 và 4.17).
+ 
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|c||c|c|c|}
+\hline
+\textbf{Lò số} & \textbf{Cửa đóng} & \textbf{Cửa mở} & \textbf{Lò số} & \textbf{Cửa đóng} & \textbf{Cửa mở}\\
+\hline
+1 & 0.15 & 0.30 & 22 & 0.05 & 0.10\\ \hline
+2 & 0.09 & 0.09 & 23 & 0.03 & 0.05\\ \hline
+3 & 0.18 & 0.30 & 24 & 0.05 & 0.05\\ \hline
+4 & 0.10 & 0.10 & 25 & 0.15 & 0.15\\ \hline
+5 & 0.05 & 0.10 & 26 & 0.10 & 0.30\\ \hline
+6 & 0.12 & 0.12 & 27 & 0.15 & 0.15\\ \hline
+7 & 0.08 & 0.09 & 28 & 0.09 & 0.09\\ \hline
+8 & 0.05 & 0.10 & 29 & 0.08 & 0.09\\ \hline
+9 & 0.08 & 0.09 & 30 & 0.18 & 0.28\\ \hline
+10 & 0.10 & 0.10 & 31 & 0.10 & 0.10\\ \hline
+11 & 0.07 & 0.07 & 32 & 0.20 & 0.10\\ \hline
+12 & 0.02 & 0.05 & 33 & 0.11 & 0.10\\ \hline
+13 & 0.01 & 0.01 & 34 & 0.30 & 0.30\\ \hline
+14 & 0.10 & 0.45 & 35 & 0.02 & 0.12\\ \hline
+15 & 0.10 & 0.12 & 36 & 0.20 & 0.25\\ \hline
+16 & 0.10 & 0.20 & 37 & 0.20 & 0.20\\ \hline
+17 & 0.02 & 0.04 & 38 & 0.30 & 0.40\\ \hline
+18 & 0.10 & 0.10 & 39 & 0.30 & 0.33\\ \hline
+19 & 0.01 & 0.01 & 40 & 0.40 & 0.32\\ \hline
+20 & 0.40 & 0.60 & 41 & 0.30 & 0.12\\ \hline
+21 & 0.10 & 0.12 & 42 & 0.05 & 0.12\\ \hline
+\end{tabular}
+\caption{Bức xạ đo được từ 42 lò vi sóng khi cửa đóng và cửa mở.}
+\label{tab:lovisong}
+\end{table}
+ 
+Do dữ liệu gốc không có dạng chuẩn, ta sử dụng phép biến đổi căn bậc bốn và đặt
+\[
+x_1 = \sqrt[4]{\text{bức xạ đo được khi cửa đóng}}, \qquad x_2 = \sqrt[4]{\text{bức xạ đo được khi cửa mở}}
+\]
+Với $n = 42$ cặp quan sát đã biến đổi, ta tính được
+\begin{gather*}
+\bar{\mathbf{x}} = \begin{bmatrix} 0.564\\ 0.603 \end{bmatrix}, \qquad
+\mathbf{S} = \begin{bmatrix} 0.0144 & 0.0117\\ 0.0117 & 0.0146 \end{bmatrix}\\[4pt]
+\mathbf{S}^{-1} = \begin{bmatrix} 203.018 & -163.391\\ -163.391 & 200.228 \end{bmatrix}
+\end{gather*}
+Các cặp trị riêng, vector riêng của $\mathbf{S}$ là
+\begin{align*}
+\lambda_1 &= 0.026, & \mathbf{e}_1' &= [0.704,\ 0.710]\\
+\lambda_2 &= 0.002, & \mathbf{e}_2' &= [-0.710,\ 0.704]
+\end{align*}
+ 
+\textit{Bước 1. Lập elip tin cậy $95\%$.} Theo (5-18), thay $n = 42$, $p = 2$, $\alpha = 0.05$ cùng $\bar{\mathbf{x}}$ và $\mathbf{S}^{-1}$, elip tin cậy $95\%$ cho $\boldsymbol{\mu}$ gồm mọi $(\mu_1, \mu_2)$ thỏa mãn
+\[
+42\,[0.564 - \mu_1,\ 0.603 - \mu_2]
+\begin{bmatrix} 203.018 & -163.391\\ -163.391 & 200.228 \end{bmatrix}
+\begin{bmatrix} 0.564 - \mu_1\\ 0.603 - \mu_2 \end{bmatrix}
+\le \frac{2(41)}{40}F_{2,40}(0.05)
+\]
+Vì $F_{2,40}(0.05) = 3.23$ nên $\dfrac{2(41)}{40}(3.23) = 6.62$, và bất đẳng thức trở thành
+\begin{align*}
+42(203.018)(0.564 - \mu_1)^2 &+ 42(200.228)(0.603 - \mu_2)^2\\
+&- 84(163.391)(0.564 - \mu_1)(0.603 - \mu_2) \le 6.62
+\end{align*}
+ 
+\textit{Bước 2. Kiểm tra giá trị $\boldsymbol{\mu}_0' = [0.562,\ 0.589]$.} Thay $\mu_1 = 0.562$, $\mu_2 = 0.589$ vào vế trái:
+\begin{align*}
+42(203.018)(0.564 - 0.562)^2 &+ 42(200.228)(0.603 - 0.589)^2\\
+&- 84(163.391)(0.564 - 0.562)(0.603 - 0.589)\\
+&= 0.034 + 1.648 - 0.384 = 1.30 \le 6.62
+\end{align*}
+Do đó $\boldsymbol{\mu}_0' = [0.562,\ 0.589]$ thuộc miền tin cậy. Tương đương, kiểm định
+\[
+H_0 : \boldsymbol{\mu} = \begin{bmatrix} 0.562\\ 0.589 \end{bmatrix} \quad \text{với} \quad H_1 : \boldsymbol{\mu} \neq \begin{bmatrix} 0.562\\ 0.589 \end{bmatrix}
+\]
+không bác bỏ $H_0$ ở mức ý nghĩa $\alpha = 0.05$.
+ 
+\textit{Bước 3. Xác định các trục của elip.} Tâm elip là $\bar{\mathbf{x}}' = [0.564,\ 0.603]$. Theo (5-19), nửa độ dài trục lớn và trục nhỏ lần lượt là
+\begin{align*}
+\sqrt{\lambda_1}\sqrt{\frac{p(n-1)}{n(n-p)}F_{p,n-p}(\alpha)} &= \sqrt{0.026}\sqrt{\frac{2(41)}{42(40)}(3.23)} = 0.064\\
+\sqrt{\lambda_2}\sqrt{\frac{p(n-1)}{n(n-p)}F_{p,n-p}(\alpha)} &= \sqrt{0.002}\sqrt{\frac{2(41)}{42(40)}(3.23)} = 0.018
+\end{align*}
+Các trục nằm dọc theo $\mathbf{e}_1' = [0.704,\ 0.710]$ và $\mathbf{e}_2' = [-0.710,\ 0.704]$ khi vẽ với $\bar{\mathbf{x}}$ làm gốc.
+ 
+\textit{Bước 4. Đánh giá độ giãn dài của elip.} Độ giãn dài được thể hiện qua tỉ số giữa độ dài trục lớn và trục nhỏ:
+\[
+\frac{2\sqrt{\lambda_1}\sqrt{\dfrac{p(n-1)}{n(n-p)}F_{p,n-p}(\alpha)}}{2\sqrt{\lambda_2}\sqrt{\dfrac{p(n-1)}{n(n-p)}F_{p,n-p}(\alpha)}} = \frac{\sqrt{\lambda_1}}{\sqrt{\lambda_2}} = \frac{0.161}{0.045} = 3.6
+\]
+Như vậy, chiều dài trục lớn của elip gấp khoảng $3.6$ lần chiều dài trục nhỏ.
+ 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.68\textwidth, height=7.2cm,
+    xlabel={$\mu_1$}, ylabel={$\mu_2$},
+    xmin=0.49, xmax=0.64, ymin=0.53, ymax=0.67,
+    xtick={0.50,0.55,0.60}, ytick={0.55,0.60,0.65},
+    axis equal image,
+    ticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2, /pgf/number format/fixed zerofill, font=\small},
+    tick align=outside, tick pos=left, label style={font=\small}]
+\addplot[HustRed, very thick, fill=HustRed!6, domain=0:360, samples=150, variable=\t]
+    ({0.564 + 0.04520*cos(t) - 0.01477*sin(t)}, {0.603 + 0.04558*cos(t) + 0.01464*sin(t)});
+\addplot[HustRed, thin, dashed, forget plot] coordinates {(0.5188,0.5574) (0.6092,0.6486)};
+\addplot[HustRed, thin, dashed, forget plot] coordinates {(0.5788,0.5884) (0.5492,0.6176)};
+\addplot[only marks, mark=*, mark size=1.8pt, HustRed] coordinates {(0.564,0.603)} node[above left, font=\small] {$\bar{\mathbf{x}}$};
+\addplot[only marks, mark=x, mark size=4pt, very thick, red] coordinates {(0.562,0.589)};
+\addplot[only marks, mark=triangle*, mark size=2.6pt, black!75] coordinates {(0.55,0.60)};
+\end{axis}
+\end{tikzpicture}
+\caption{Elip tin cậy $95\%$ cho $\boldsymbol{\mu}$ từ dữ liệu bức xạ lò vi sóng.}
+\par\smallskip{\small \textit{Chú thích:} chấm tròn là tâm $\bar{\mathbf{x}}$; đường nét đứt là hai trục của elip; dấu $\times$ đỏ là $\boldsymbol{\mu}_0' = [0.562,\ 0.589]$ (Ví dụ 5.3); tam giác đen là $\boldsymbol{\mu}_0' = [0.55,\ 0.60]$ (Bài tập 5.5).\par}
+\label{fig:elip-lovisong}
+\end{figure}
+ 
+Hình~\ref{fig:elip-lovisong} cho thấy elip tin cậy có trục lớn nằm gần đường phân giác $\mu_1 = \mu_2$ (hướng $\mathbf{e}_1$). Điều này phản ánh hai trung bình mẫu $\bar{X}_1$ và $\bar{X}_2$ có tương quan dương mạnh: các giá trị hợp lý của $\mu_1$ và $\mu_2$ có xu hướng cùng lớn hoặc cùng nhỏ. Ta biết khá chính xác về hiệu $\mu_2 - \mu_1$ (hướng trục nhỏ $\mathbf{e}_2$) nhưng kém chắc chắn hơn về mức chung của hai kỳ vọng (hướng trục lớn $\mathbf{e}_1$).
+ 
+\begin{block}{Nhận xét về sai số làm tròn}
+Các giá trị $\lambda_2 = 0.002$, nửa trục nhỏ $0.018$ và tỉ số $3.6$ ở trên được giữ theo sách gốc. Khi tính lại trực tiếp từ $\mathbf{S}^{-1}$ đã cho (hoặc từ dữ liệu Bảng~\ref{tab:lovisong}), ta được $\lambda_1 \approx 0.0262$ và $\lambda_2 \approx 0.0027$. Như vậy $\lambda_2 = 0.002$ là giá trị đã bị cắt bớt chữ số; với $\lambda_2 \approx 0.0027$, nửa trục nhỏ xấp xỉ $0.021$ và tỉ số độ dài hai trục xấp xỉ $\sqrt{0.0262/0.0027} \approx 3.1$. Kết luận định tính không thay đổi: elip vẫn bị kéo dài rõ rệt theo hướng $\mathbf{e}_1$. Hình~\ref{fig:elip-lovisong} được vẽ theo giá trị chính xác.
+\end{block}
+ 
+\subsubsection{Bài tập áp dụng}
+ 
+\paragraph{Bài tập 5.5:}
+Các đại lượng $\bar{\mathbf{x}}$, $\mathbf{S}$ và $\mathbf{S}^{-1}$ được cho trong Ví dụ 5.3 cho dữ liệu bức xạ lò vi sóng đã biến đổi. Thực hiện kiểm định giả thuyết
+\[
+H_0 : \boldsymbol{\mu}' = [0.55,\ 0.60]
+\]
+ở mức ý nghĩa $\alpha = 0.05$. Kết quả có phù hợp với elip tin cậy $95\%$ cho $\boldsymbol{\mu}$ trong Hình~\ref{fig:elip-lovisong} không? Giải thích.
+ 
+\textbf{Lời giải.} Ta có $n = 42$, $p = 2$ và
+\[
+\bar{\mathbf{x}} = \begin{bmatrix} 0.564\\ 0.603 \end{bmatrix}, \qquad
+\mathbf{S}^{-1} = \begin{bmatrix} 203.018 & -163.391\\ -163.391 & 200.228 \end{bmatrix}
+\]
+Bài toán kiểm định là $H_0 : \boldsymbol{\mu} = \boldsymbol{\mu}_0$ với $H_1 : \boldsymbol{\mu} \neq \boldsymbol{\mu}_0$, trong đó $\boldsymbol{\mu}_0' = [0.55,\ 0.60]$.
+ 
+\textit{Bước 1. Tính thống kê $T^2$.} Ta có
+\[
+\bar{\mathbf{x}} - \boldsymbol{\mu}_0 = \begin{bmatrix} 0.564 - 0.55\\ 0.603 - 0.60 \end{bmatrix} = \begin{bmatrix} 0.014\\ 0.003 \end{bmatrix}
+\]
+\[
+\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0) = \begin{bmatrix} 203.018(0.014) - 163.391(0.003)\\ -163.391(0.014) + 200.228(0.003) \end{bmatrix} = \begin{bmatrix} 2.3521\\ -1.6868 \end{bmatrix}
+\]
+Suy ra
+\[
+T^2 = n(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0) = 42\,[0.014,\ 0.003]\begin{bmatrix} 2.3521\\ -1.6868 \end{bmatrix} = 42(0.02787) = 1.17
+\]
+ 
+\textit{Bước 2. Tính giá trị tới hạn.} Với $\alpha = 0.05$, $F_{2,40}(0.05) = 3.23$, nên
+\[
+\frac{(n-1)p}{n-p}F_{p,n-p}(0.05) = \frac{41(2)}{40}(3.23) = 6.62
+\]
+ 
+\textit{Bước 3. Kết luận.} Vì $T^2 = 1.17 < 6.62$ nên ta không bác bỏ $H_0$ ở mức ý nghĩa $5\%$. Vậy $\boldsymbol{\mu}_0' = [0.55,\ 0.60]$ là một giá trị hợp lý của vector kỳ vọng $\boldsymbol{\mu}$.
+ 
+\textit{Bước 4. Đối chiếu với elip tin cậy.} Kết quả này hoàn toàn phù hợp với Hình~\ref{fig:elip-lovisong}: điểm $\boldsymbol{\mu}_0' = [0.55,\ 0.60]$ (tam giác đen) nằm bên trong elip tin cậy $95\%$.
+ 
+\begin{block}{Giải thích}
+Miền tin cậy $95\%$ (5-18) chính là tập hợp mọi $\boldsymbol{\mu}_0$ mà kiểm định $T^2$ ở mức $\alpha = 0.05$ không bác bỏ $H_0$. Tại $\boldsymbol{\mu}_0' = [0.55,\ 0.60]$, vế trái của (5-18) bằng $T^2 = 1.17 \le 6.62$, nên $\boldsymbol{\mu}_0$ thuộc elip. Như vậy, ``không bác bỏ $H_0$'' và ``$\boldsymbol{\mu}_0$ nằm trong elip tin cậy'' là hai cách phát biểu của cùng một sự kiện.
+\end{block}
+ 
+\medskip
+Ellipsoid (5-18) mô tả đầy đủ tập các giá trị hợp lý \textbf{đồng thời} của cả vector $\boldsymbol{\mu}$. Tuy nhiên, trong thực hành ta thường cần thêm các khoảng tin cậy riêng cho từng kỳ vọng thành phần $\mu_i$ mà vẫn bảo đảm mức tin cậy chung; nội dung này được trình bày ở Mục~4.2.
+ 
