@@ -1,0 +1,608 @@
+\makeatletter
+\newenvironment{hinhcodinh}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\def\@captype{figure}}{\end{minipage}\par\medskip}
+\newenvironment{bangcodinh}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\renewcommand{\arraystretch}{1.3}\def\@captype{table}}{\end{minipage}\par\medskip}
+\makeatother
+\section{Biểu đồ kiểm soát chất lượng đa biến}
+\label{sec:kiemsoat}
+
+\subsection{Biểu đồ kiểm soát cho các quan sát đơn lẻ}
+\label{sec:donle}
+
+\subsubsection{Mục đích của biểu đồ kiểm soát}
+
+Mọi quá trình sản xuất hay vận hành, dù được kiểm soát tốt đến đâu, đều tồn tại biến động. Theo quan điểm kiểm soát chất lượng thống kê, biến động này xuất phát từ hai nhóm nguyên nhân:
+
+\begin{itemize}
+    \item \textit{Nguyên nhân thông thường} là các yếu tố ngẫu nhiên, luôn hiện diện trong quá trình. Biến động do chúng gây ra có tính ổn định và nằm trong một phạm vi dự đoán được.
+    \item \textit{Nguyên nhân đặc biệt} là các yếu tố phát sinh ngoài điều kiện vận hành bình thường, chẳng hạn thiết bị hỏng hóc, nguyên liệu không đạt chuẩn hay một sự kiện bất thường. Biến động do chúng gây ra thường lớn và không dự đoán trước được.
+\end{itemize}
+
+Một quá trình được gọi là \textit{ổn định} (hay \textit{trong tầm kiểm soát}) nếu biến động của nó chỉ do các nguyên nhân thông thường. Biểu đồ kiểm soát biểu diễn dữ liệu theo thời gian cùng với các \textit{giới hạn kiểm soát}, tức phạm vi biến động có thể quy cho nguyên nhân thông thường. Một điểm nằm ngoài giới hạn được xem là tín hiệu cho thấy nhiều khả năng đã xuất hiện nguyên nhân đặc biệt.
+
+Mục này xét trường hợp mỗi thời điểm chỉ có một vector quan sát, gọi là các quan sát đơn lẻ $\mathbf{x}_1,\mathbf{x}_2,\dots,\mathbf{x}_n$. Hai bài toán được giải quyết lần lượt như sau:
+
+\begin{enumerate}
+    \item \textit{Kiểm tra tính ổn định của dữ liệu đã có}: trong $n$ quan sát đã thu thập, có quan sát nào bất thường hay không?
+    \item \textit{Kiểm soát các quan sát tương lai}: khi quá trình đã ổn định, một quan sát mới $\mathbf{x}$ có phù hợp với quá trình hay không?
+\end{enumerate}
+
+Trong cả hai bài toán, ta giả thiết rằng khi quá trình ổn định, các quan sát độc lập và có cùng phân phối chuẩn $N_p(\bm{\mu},\bm{\Sigma})$.
+
+\subsubsection{Biểu đồ kiểm soát đơn biến}
+
+Trước hết, xét trường hợp chỉ theo dõi một đặc trưng. Biểu đồ kiểm soát đơn biến gồm các giá trị quan sát được vẽ theo thứ tự thời gian, một đường trung tâm và hai giới hạn kiểm soát. Gọi $\bar{x}$ là trung bình mẫu và $s$ là độ lệch chuẩn mẫu, các đường này được xác định như sau.
+
+\begin{block}{Giới hạn kiểm soát của biểu đồ đơn biến}
+\begin{itemize}
+    \item Giới hạn kiểm soát trên: $\mathrm{UCL} = \bar{x} + 3s$
+    \item Đường trung tâm: $\mathrm{CL} = \bar{x}$
+    \item Giới hạn kiểm soát dưới: $\mathrm{LCL} = \bar{x} - 3s$
+\end{itemize}
+\end{block}
+
+Hệ số $3$ xuất phát từ tính chất của phân phối chuẩn: khi quá trình ổn định, xác suất một quan sát rơi ra ngoài khoảng $\mu \pm 3\sigma$ chỉ khoảng $0.27\%$. Do đó, một điểm vượt giới hạn khó có thể được giải thích bằng biến động ngẫu nhiên.
+
+\paragraph{Ví dụ 5.8 (Giờ làm thêm của sở cảnh sát Madison):}
+Bảng~\ref{tab:madison} trình bày số giờ làm thêm thuộc năm loại công việc của sở cảnh sát Madison (Hoa Kỳ) trong $n=16$ tháng liên tiếp. Yêu cầu đặt ra là đánh giá số giờ làm thêm có ổn định trong giai đoạn này hay không.
+
+\begin{bangcodinh}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Tháng} & \textbf{$x_1$ (Ra tòa)} & \textbf{$x_2$ (Sự kiện ĐB)} & \textbf{$x_3$ (Giữ lại)} & \textbf{$x_4$ (COA)} & \textbf{$x_5$ (Họp)}\\
+\hline
+1 & 3387 & 2200 & 1181 & 14861 & 236\\
+\hline
+2 & 3109 & 875 & 3532 & 11367 & 310\\
+\hline
+3 & 2670 & 957 & 2502 & 13329 & 1182\\
+\hline
+4 & 3125 & 1758 & 4510 & 12328 & 1208\\
+\hline
+5 & 3469 & 868 & 3032 & 12847 & 1385\\
+\hline
+6 & 3120 & 398 & 2130 & 13979 & 1053\\
+\hline
+7 & 3671 & 1603 & 1982 & 13528 & 1046\\
+\hline
+8 & 4531 & 523 & 4675 & 12699 & 1100\\
+\hline
+9 & 3678 & 2034 & 2354 & 13534 & 1349\\
+\hline
+10 & 3238 & 1136 & 4606 & 11609 & 1150\\
+\hline
+11 & 3135 & 5326 & 3044 & 14189 & 1216\\
+\hline
+12 & 5217 & 1658 & 3340 & 15052 & 660\\
+\hline
+13 & 3728 & 1945 & 2111 & 12236 & 299\\
+\hline
+14 & 3506 & 344 & 1291 & 15482 & 206\\
+\hline
+15 & 3824 & 807 & 1365 & 14900 & 239\\
+\hline
+16 & 3516 & 1223 & 1175 & 15078 & 161\\
+\hline
+\end{tabular}
+
+\smallskip
+{\small Sự kiện ĐB: sự kiện đặc biệt; Giữ lại: giữ lại nhân sự sau ca trực; COA: được bù bằng nghỉ.}
+\caption{Số giờ làm thêm của sở cảnh sát Madison.}
+\label{tab:madison}
+\end{bangcodinh}
+
+Xét riêng biến $x_1$ (số giờ làm thêm do ra tòa). Từ Bảng~\ref{tab:madison}, ta có $\bar{x}_1 = 3558$ và $\sqrt{s_{11}} = 607$. Các giới hạn kiểm soát được tính như sau:
+\begin{align*}
+    \mathrm{UCL} &= 3558 + 3(607) = 5379\\
+    \mathrm{LCL} &= 3558 - 3(607) = 1737
+\end{align*}
+
+\begin{hinhcodinh}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.88\textwidth, height=6.2cm,
+    xlabel={Tháng}, ylabel={Giờ ra tòa $x_1$},
+    xmin=0.3, xmax=18.4, ymin=1200, ymax=5900,
+    xtick={1,...,16}, ytick={2000,3000,4000,5000},
+    scaled y ticks=false, yticklabel style={/pgf/number format/1000 sep={}},
+    tick align=outside, tick pos=left, label style={font=\small}, tick label style={font=\small}]
+\addplot[red, dashed, thick, forget plot] coordinates {(0.3,5379) (16.5,5379)} node[right, font=\small] {UCL};
+\addplot[black!60, thick, forget plot] coordinates {(0.3,3558) (16.5,3558)} node[right, font=\small] {CL};
+\addplot[red, dashed, thick, forget plot] coordinates {(0.3,1737) (16.5,1737)} node[right, font=\small] {LCL};
+\addplot[HustRed, thick, mark=*, mark size=1.7pt] coordinates {(1,3387)(2,3109)(3,2670)(4,3125)(5,3469)(6,3120)(7,3671)(8,4531)(9,3678)(10,3238)(11,3135)(12,5217)(13,3728)(14,3506)(15,3824)(16,3516)};
+\end{axis}
+\end{tikzpicture}
+\caption{Biểu đồ kiểm soát đơn biến cho số giờ ra tòa $x_1$.}
+\label{fig:x1}
+\end{hinhcodinh}
+
+Hình~\ref{fig:x1} cho thấy cả 16 điểm đều nằm giữa hai giới hạn kiểm soát. Do đó, số giờ làm thêm do ra tòa được xem là ổn định, và các biến động quan sát được có thể quy cho nguyên nhân thông thường.
+
+\paragraph{Hạn chế của phương pháp đơn biến:}
+Khi cần theo dõi đồng thời $p \geq 2$ đặc trưng, cách tiếp cận trực tiếp là lập $p$ biểu đồ đơn biến riêng rẽ. Cách tiếp cận này có hai nhược điểm chính.
+
+\begin{itemize}
+    \item \textit{Khó kiểm soát tỷ lệ báo động giả chung:} Nếu mỗi biểu đồ có xác suất báo động giả $\alpha$ và các đặc trưng độc lập, xác suất xảy ra ít nhất một báo động giả tại mỗi thời điểm là $1-(1-\alpha)^p$. Chẳng hạn, với $\alpha = 0.05$ và $p=10$, xác suất này xấp xỉ $0.40$. Khi các đặc trưng tương quan, xác suất chung còn phụ thuộc vào cấu trúc tương quan và không có công thức đơn giản.
+    \item \textit{Bỏ qua tương quan giữa các đặc trưng:} Các đặc trưng đo trên cùng một quá trình thường có liên hệ với nhau, nên khi quá trình ổn định chúng có xu hướng biến động cùng nhau. Biểu đồ đơn biến xét từng đặc trưng riêng rẽ nên không phản ánh được mối liên hệ này. Vì vậy, một quan sát có mọi đặc trưng đều nằm trong giới hạn vẫn có thể bất thường, do các đặc trưng không còn biến động cùng nhau như trước. Biểu đồ đa biến sử dụng ma trận hiệp phương sai mẫu $\mathbf{S}$ để phát hiện những trường hợp này.
+\end{itemize}
+
+Hai công cụ được trình bày dưới đây nhằm khắc phục các nhược điểm trên là biểu đồ dạng elip và biểu đồ $T^2$.
+
+\subsubsection{Biểu đồ dạng elip}
+
+Biểu đồ dạng elip áp dụng cho trường hợp $p=2$. Thay vì xét khoảng cách từ từng tọa độ đến trung bình tương ứng, ta xét khoảng cách thống kê từ toàn bộ vector $\mathbf{x}$ đến tâm $\bar{\mathbf{x}}$. Trong khoảng cách này, ma trận $\mathbf{S}^{-1}$ đưa cả phương sai lẫn tương quan giữa các biến vào phép đo.
+
+\begin{block}{Elip kiểm soát}
+Elip kiểm soát mức $100(1-\alpha)\%$ gồm các điểm $\mathbf{x}=[x_1,x_2]'$ thỏa mãn
+\[
+    (\mathbf{x}-\bar{\mathbf{x}})'\,\mathbf{S}^{-1}(\mathbf{x}-\bar{\mathbf{x}}) \le \chi^2_2(\alpha)
+\]
+trong đó
+\begin{itemize}
+    \item $\bar{\mathbf{x}}$ là vector trung bình mẫu và $\mathbf{S}$ là ma trận hiệp phương sai mẫu
+    \item $\chi^2_2(\alpha)$ là phân vị trên mức $\alpha$ của phân phối khi-bình phương với $2$ bậc tự do
+\end{itemize}
+\end{block}
+
+\paragraph{Ví dụ 5.9 (Elip kiểm soát cho giờ ra tòa và sự kiện đặc biệt):}
+Xét đồng thời hai biến $x_1$ (ra tòa) và $x_2$ (sự kiện đặc biệt) trong Bảng~\ref{tab:madison}. Từ 16 quan sát, vector trung bình mẫu và ma trận hiệp phương sai mẫu là
+\begin{gather*}
+    \bar{\mathbf{x}} = \begin{bmatrix} 3558\\ 1478 \end{bmatrix}\\[4pt]
+    \mathbf{S} = \begin{bmatrix} 367884.7 & -72093.8\\ -72093.8 & 1399053.1 \end{bmatrix}
+\end{gather*}
+Với $\alpha = 0.01$, ta có $\chi^2_2(0.01) = 9.21$. Elip kiểm soát $99\%$ là tập các điểm $\mathbf{x}$ thỏa mãn
+\[
+    \begin{bmatrix} x_1-3558\\ x_2-1478 \end{bmatrix}'
+    \mathbf{S}^{-1}
+    \begin{bmatrix} x_1-3558\\ x_2-1478 \end{bmatrix}
+    \le 9.21
+\]
+
+\begin{hinhcodinh}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.68\textwidth, height=7.2cm,
+    xlabel={Giờ ra tòa $x_1$}, ylabel={Giờ sự kiện đặc biệt $x_2$},
+    xmin=1300, xmax=5900, ymin=-2700, ymax=6100,
+    xtick={1500,2500,3500,4500,5500}, ytick={-2000,0,2000,4000,6000},
+    scaled ticks=false, ticklabel style={/pgf/number format/1000 sep={}, font=\small},
+    tick align=outside, tick pos=left, label style={font=\small}]
+\addplot[HustRed, very thick, fill=HustRed!6, domain=0:360, samples=150, variable=\t]
+    ({3557.75+1840.7*cos(t)}, {1478.44+3.03485*(-118.861*cos(t)+1176.830*sin(t))});
+\addplot[only marks, mark=*, mark size=1.7pt, black!70] coordinates {(3387,2200)(3109,875)(2670,957)(3125,1758)(3469,868)(3120,398)(3671,1603)(4531,523)(3678,2034)(3238,1136)(5217,1658)(3728,1945)(3506,344)(3824,807)(3516,1223)};
+\addplot[only marks, mark=*, mark size=2.4pt, red] coordinates {(3135,5326)} node[right, font=\small, xshift=3pt] {Tháng 11};
+\addplot[only marks, mark=x, mark size=4pt, very thick, HustRed] coordinates {(3557.75,1478.44)};
+\node[font=\small, text=HustRed] at (axis cs:3560,-900) {Vùng kiểm soát 99\%};
+\end{axis}
+\end{tikzpicture}
+\caption{Elip kiểm soát $99\%$ cho $(x_1,x_2)$.}
+\par\smallskip{\small \textit{Chú thích:} dấu $\times$ là vector trung bình mẫu $\bar{\mathbf{x}}$.\par}
+\label{fig:elip99}
+\end{hinhcodinh}
+
+Hình~\ref{fig:elip99} cho thấy điểm ứng với tháng 11 nằm ngoài elip, trong khi 15 điểm còn lại đều nằm bên trong. Như vậy, quá trình có dấu hiệu mất kiểm soát tại tháng 11.
+
+\subsubsection{\texorpdfstring{Biểu đồ $T^2$}{Biểu đồ T2}}
+
+Biểu đồ dạng elip chỉ áp dụng được cho hai biến và không thể hiện thứ tự thời gian của các quan sát. Biểu đồ $T^2$ khắc phục cả hai hạn chế này: mỗi vector quan sát $p$ chiều được quy về một giá trị duy nhất, sau đó các giá trị này được biểu diễn theo thời gian.
+
+\begin{block}{Biểu đồ $T^2$ cho các quan sát đơn lẻ}
+Với mỗi quan sát $\mathbf{x}_j$, $j=1,2,\dots,n$, tính thống kê
+\[
+    T_j^2 = (\mathbf{x}_j-\bar{\mathbf{x}})'\,\mathbf{S}^{-1}(\mathbf{x}_j-\bar{\mathbf{x}})
+\]
+Các giới hạn kiểm soát gồm:
+\begin{itemize}
+    \item Giới hạn dưới: $\mathrm{LCL} = 0$
+    \item Giới hạn trên: $\mathrm{UCL} = \chi^2_p(\alpha)$
+\end{itemize}
+\end{block}
+
+\paragraph{Ví dụ 5.10 (Biểu đồ $T^2$ cho giờ ra tòa và sự kiện đặc biệt):}
+Sử dụng $\bar{\mathbf{x}}$ và $\mathbf{S}$ đã tính ở Ví dụ 5.9. Với tháng 11, vector độ lệch so với trung bình và giá trị thống kê $T^2$ lần lượt là
+\begin{gather*}
+    \mathbf{x}_{11}-\bar{\mathbf{x}} =
+    \begin{bmatrix} 3135-3558\\ 5326-1478 \end{bmatrix} =
+    \begin{bmatrix} -423\\ 3848 \end{bmatrix}\\[4pt]
+    T_{11}^2 = (\mathbf{x}_{11}-\bar{\mathbf{x}})'\,\mathbf{S}^{-1}(\mathbf{x}_{11}-\bar{\mathbf{x}}) \approx 10.72
+\end{gather*}
+Tính tương tự cho các tháng còn lại, ta thu được kết quả trong Bảng~\ref{tab:T2madison} và biểu đồ $T^2$ trong Hình~\ref{fig:T2madison}.
+
+\begin{bangcodinh}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tháng $j$} & \textbf{$T_j^2$}\\
+\hline
+1 & 0.42\\
+\hline
+2 & 0.89\\
+\hline
+3 & 2.49\\
+\hline
+4 & 0.54\\
+\hline
+5 & 0.31\\
+\hline
+6 & 1.50\\
+\hline
+7 & 0.05\\
+\hline
+8 & 3.00\\
+\hline
+\end{tabular}\hspace{1cm}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tháng $j$} & \textbf{$T_j^2$}\\
+\hline
+9 & 0.28\\
+\hline
+10 & 0.40\\
+\hline
+11 & \textcolor{red}{10.72}\\
+\hline
+12 & 7.67\\
+\hline
+13 & 0.26\\
+\hline
+14 & 0.95\\
+\hline
+15 & 0.47\\
+\hline
+16 & 0.05\\
+\hline
+\end{tabular}
+\caption{Giá trị $T_j^2$ của 16 tháng với hai biến $x_1$, $x_2$.}
+\label{tab:T2madison}
+\end{bangcodinh}
+
+\begin{hinhcodinh}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.88\textwidth, height=6.2cm,
+    xlabel={Tháng}, ylabel={$T^2$},
+    xmin=0.3, xmax=16.7, ymin=0, ymax=12.8,
+    xtick={1,...,16}, ytick={0,2,4,6,8,10,12},
+    tick align=outside, tick pos=left, label style={font=\small}, tick label style={font=\small}]
+\addplot[red, dashed, thick, forget plot] coordinates {(0.3,9.21) (16.7,9.21)};
+\node[anchor=south west, font=\small, text=red] at (axis cs:0.5,9.21) {$\mathrm{UCL}=\chi^2_2(0.01)=9.21$};
+\addplot[HustRed, thick, mark=*, mark size=1.7pt] coordinates {(1,0.42)(2,0.89)(3,2.49)(4,0.54)(5,0.31)(6,1.50)(7,0.05)(8,3.00)(9,0.28)(10,0.40)(11,10.72)(12,7.67)(13,0.26)(14,0.95)(15,0.47)(16,0.05)};
+\addplot[only marks, mark=*, mark size=2.4pt, red] coordinates {(11,10.72)} node[above, font=\small] {Tháng 11};
+\end{axis}
+\end{tikzpicture}
+\caption{Biểu đồ $T^2$ cho $(x_1,x_2)$ với $\alpha = 0.01$.}
+\label{fig:T2madison}
+\end{hinhcodinh}
+
+Do $T_{11}^2 = 10.72 > 9.21$, biểu đồ $T^2$ cho kết luận thống nhất với elip kiểm soát: tháng 11 nằm ngoài tầm kiểm soát. Tháng 12 có giá trị $T^2$ lớn thứ hai nhưng vẫn nằm dưới giới hạn $99\%$.
+
+\paragraph{Truy vết nguyên nhân bằng khoảng Bonferroni:}
+Biểu đồ $T^2$ xác định được thời điểm bất thường nhưng không chỉ ra đặc trưng nào gây ra bất thường đó. Khi có tín hiệu tại quan sát $j$, ta kiểm tra từng biến bằng khoảng Bonferroni, trong đó mức ý nghĩa $\alpha$ được chia đều cho $p$ biến.
+
+\begin{block}{Khoảng Bonferroni cho từng biến}
+Với $k=1,2,\dots,p$, biến thứ $k$ được xem là nguyên nhân của tín hiệu tại quan sát $j$ nếu $x_{jk}$ nằm ngoài khoảng
+\[
+    \bar{x}_k \pm t_{n-1}\!\left(\frac{\alpha}{2p}\right)\sqrt{s_{kk}}
+\]
+\end{block}
+
+Áp dụng cho tháng 11 trong Ví dụ 5.10 với $\alpha=0.05$ và $p=2$, ta có $t_{15}(0.0125)\approx 2.490$. Các khoảng Bonferroni của hai biến là
+\[
+    \begin{aligned}
+    x_1: \quad & 3558 \pm 2.490\times 607 = (2048;\ 5068) \ni 3135\\
+    x_2: \quad & 1478 \pm 2.490\times 1183 = (-1467;\ 4424) \not\ni 5326
+    \end{aligned}
+\]
+Giá trị $x_1$ nằm trong khoảng tương ứng, còn $x_2$ nằm ngoài. Vậy số giờ làm thêm do sự kiện đặc biệt là nguyên nhân của tín hiệu tại tháng 11. Cần lưu ý rằng với $\alpha=0.01$, khoảng của $x_2$ mở rộng thành $(-2408;\ 5365)$ và chứa giá trị $5326$. Kết luận do đó phụ thuộc vào mức $\alpha$, nên khoảng Bonferroni cần được xem xét cùng với biểu đồ đơn biến.
+
+Cũng có trường hợp $T_j^2$ vượt giới hạn trong khi không biến nào nằm ngoài khoảng Bonferroni của nó. Khi đó, bất thường không nằm ở độ lớn của từng biến mà ở mối liên hệ giữa các biến, đúng như hạn chế của phương pháp đơn biến đã nêu ở trên.
+
+\paragraph{Ví dụ 5.11 (Kiểm soát chất lượng hàn):}
+Trong quá trình lắp ráp trục truyền động ô tô, các đầu nối được hàn vào ống bằng máy hàn tự động. Để kiểm soát chất lượng mối hàn, người ta đo $p=4$ đặc trưng: $X_1$ là điện áp (V), $X_2$ là cường độ dòng điện (A), $X_3$ là tốc độ cấp dây hàn (in/min) và $X_4$ là lưu lượng khí trơ (cfm). Dữ liệu gồm $n=40$ quan sát, lấy cách nhau 5 giây, được trình bày trong Bảng~\ref{tab:han}.
+
+\begin{bangcodinh}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Mẫu} & \textbf{$X_1$} & \textbf{$X_2$} & \textbf{$X_3$} & \textbf{$X_4$}\\
+\hline
+1 & 23.0 & 276 & 289.6 & 51.0\\
+\hline
+2 & 22.0 & 281 & 289.0 & 51.7\\
+\hline
+3 & 22.8 & 270 & 288.2 & 51.3\\
+\hline
+4 & 22.1 & 278 & 288.0 & 52.3\\
+\hline
+5 & 22.5 & 275 & 288.0 & 53.0\\
+\hline
+6 & 22.2 & 273 & 288.0 & 51.0\\
+\hline
+7 & 22.0 & 275 & 290.0 & 53.0\\
+\hline
+8 & 22.1 & 268 & 289.0 & 54.0\\
+\hline
+9 & 22.5 & 277 & 289.0 & 52.0\\
+\hline
+10 & 22.5 & 278 & 289.0 & 52.0\\
+\hline
+11 & 22.3 & 269 & 287.0 & 54.0\\
+\hline
+12 & 21.8 & 274 & 287.6 & 52.0\\
+\hline
+13 & 22.3 & 270 & 288.4 & 51.0\\
+\hline
+14 & 22.2 & 273 & 290.2 & 51.3\\
+\hline
+15 & 22.1 & 274 & 286.0 & 51.0\\
+\hline
+16 & 22.1 & 277 & 287.0 & 52.0\\
+\hline
+17 & 21.8 & 277 & 287.0 & 51.0\\
+\hline
+18 & 22.6 & 276 & 290.0 & 51.0\\
+\hline
+19 & 22.3 & 278 & 287.0 & 51.7\\
+\hline
+20 & 23.0 & 266 & 289.1 & 51.0\\
+\hline
+\end{tabular}\hspace{0.8cm}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Mẫu} & \textbf{$X_1$} & \textbf{$X_2$} & \textbf{$X_3$} & \textbf{$X_4$}\\
+\hline
+21 & 22.9 & 271 & 288.3 & 51.0\\
+\hline
+22 & 21.3 & 274 & 289.0 & 52.0\\
+\hline
+23 & 21.8 & 280 & 290.0 & 52.0\\
+\hline
+24 & 22.0 & 268 & 288.3 & 51.0\\
+\hline
+25 & 22.8 & 269 & 288.7 & 52.0\\
+\hline
+26 & 22.0 & 264 & 290.0 & 51.0\\
+\hline
+27 & 22.5 & 273 & 288.6 & 52.0\\
+\hline
+28 & 22.2 & 269 & 288.2 & 52.0\\
+\hline
+29 & 22.6 & 273 & 286.0 & 52.0\\
+\hline
+30 & 21.7 & 283 & 290.0 & 52.7\\
+\hline
+31 & 21.9 & 273 & 288.7 & 55.3\\
+\hline
+32 & 22.3 & 264 & 287.0 & 52.0\\
+\hline
+33 & 22.2 & 263 & 288.0 & 52.0\\
+\hline
+34 & 22.3 & 266 & 288.6 & 51.7\\
+\hline
+35 & 22.0 & 263 & 288.0 & 51.7\\
+\hline
+36 & 22.8 & 272 & 289.0 & 52.3\\
+\hline
+37 & 22.0 & 277 & 287.7 & 53.3\\
+\hline
+38 & 22.7 & 272 & 289.0 & 52.0\\
+\hline
+39 & 22.6 & 274 & 287.2 & 52.7\\
+\hline
+40 & 22.7 & 270 & 290.0 & 51.0\\
+\hline
+\end{tabular}
+\caption{Dữ liệu kiểm soát chất lượng hàn.}
+\label{tab:han}
+\end{bangcodinh}
+
+Giả thiết phân phối chuẩn phù hợp với ba biến đầu; riêng lưu lượng khí được biến đổi thành $\ln X_4$ để gần chuẩn hơn. Các quan sát liên tiếp của mỗi biến không có tự tương quan đáng kể, nên giả thiết độc lập được chấp nhận. Với bốn biến $X_1, X_2, X_3, \ln X_4$, ta tính được
+\begin{gather*}
+    \bar{\mathbf{x}} = \begin{bmatrix} 22.288\\ 272.575\\ 288.435\\ 3.951 \end{bmatrix}\\[4pt]
+    \mathbf{S} = \begin{bmatrix}
+        0.1498 & -0.4106 & 0.0153 & -0.0018\\
+        -0.4106 & 24.7635 & 0.4973 & 0.0105\\
+        0.0153 & 0.4973 & 1.2321 & -0.0015\\
+        -0.0018 & 0.0105 & -0.0015 & 0.0003
+    \end{bmatrix}
+\end{gather*}
+Giới hạn kiểm soát trên của biểu đồ $T^2$ là $\chi^2_4(0.05) = 9.49$ ở mức $95\%$ và $\chi^2_4(0.01)=13.28$ ở mức $99\%$.
+
+\begin{hinhcodinh}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\textwidth, height=6.6cm,
+    xlabel={Thứ tự quan sát}, ylabel={$T^2$},
+    xmin=0, xmax=41, ymin=0, ymax=15.5,
+    xtick={1,5,10,15,20,25,30,35,40}, ytick={0,2,...,14},
+    tick align=outside, tick pos=left, label style={font=\small}, tick label style={font=\small}]
+\addplot[red, dashed, thick] coordinates {(0,9.49) (41,9.49)};
+\addplot[red, thick] coordinates {(0,13.28) (41,13.28)};
+\node[anchor=south west, font=\small, text=red] at (axis cs:0.5,9.49) {Giới hạn 95\%: $9.49$};
+\node[anchor=south west, font=\small, text=red] at (axis cs:0.5,13.28) {Giới hạn 99\%: $13.28$};
+\addplot[HustRed, thick, mark=*, mark size=1.5pt] coordinates {(1,5.72)(2,3.48)(3,2.01)(4,1.50)(5,2.33)(6,1.55)(7,3.67)(8,6.44)(9,1.53)(10,1.98)(11,6.65)(12,2.22)(13,1.33)(14,3.08)(15,7.04)(16,2.80)(17,6.12)(18,3.77)(19,3.47)(20,4.91)(21,2.97)(22,7.32)(23,5.02)(24,3.20)(25,2.20)(26,7.99)(27,0.39)(28,0.68)(29,5.84)(30,7.39)(31,11.99)(32,4.36)(33,4.17)(34,1.92)(35,5.25)(36,2.53)(37,2.92)(38,1.49)(39,3.10)(40,3.64)};
+\addplot[only marks, mark=*, mark size=2.4pt, red] coordinates {(31,11.99)} node[right, font=\small, xshift=2pt] {Mẫu 31};
+\end{axis}
+\end{tikzpicture}
+\caption{Biểu đồ $T^2$ cho dữ liệu hàn với giới hạn $95\%$ và $99\%$.}
+\label{fig:T2han}
+\end{hinhcodinh}
+
+Hình~\ref{fig:T2han} cho thấy không có điểm nào vượt giới hạn $99\%$, nhưng mẫu 31 vượt giới hạn $95\%$ với $T_{31}^2 \approx 11.99$. Nếu sử dụng trực tiếp $X_4$ thay cho $\ln X_4$, ta có $T_{31}^2\approx 12.37$ và kết luận không thay đổi.
+
+Để xác định nguyên nhân, ta lập khoảng Bonferroni cho từng biến với $\alpha=0.01$ và $p=4$, trong đó $t_{39}(0.00125) \approx 3.232$. Kết quả được trình bày trong Bảng~\ref{tab:bonfhan}.
+
+\begin{bangcodinh}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Biến} & \textbf{$\bar{x}_k$} & \textbf{$\sqrt{s_{kk}}$} & \textbf{Khoảng Bonferroni} & \textbf{$x_{31,k}$}\\
+\hline
+$X_1$ (Điện áp) & 22.288 & 0.387 & $(21.04;\ 23.54)$ & 21.9\\
+\hline
+$X_2$ (Dòng điện) & 272.575 & 4.976 & $(256.49;\ 288.66)$ & 273\\
+\hline
+$X_3$ (Tốc độ cấp dây) & 288.435 & 1.110 & $(284.85;\ 292.02)$ & 288.7\\
+\hline
+$\ln X_4$ (Lưu lượng khí) & 3.951 & 0.0183 & $(3.892;\ 4.010)$ & \textcolor{red}{4.013}\\
+\hline
+\end{tabular}
+\caption{Truy vết nguyên nhân tại mẫu 31 bằng khoảng Bonferroni ($\alpha=0.01$).}
+\label{tab:bonfhan}
+\end{bangcodinh}
+
+Theo Bảng~\ref{tab:bonfhan}, chỉ có $\ln X_4$ nằm ngoài khoảng tương ứng. Hai biểu đồ trong Hình~\ref{fig:han2} cũng cho kết luận thống nhất: mẫu 31 nằm ngoài elip $99\%$ của điện áp và $\ln X_4$, đồng thời vượt giới hạn trên của biểu đồ đơn biến cho $\ln X_4$. Các giới hạn của biểu đồ này là
+\begin{gather*}
+    \mathrm{UCL} = 3.951 + 3(0.0183) \approx 4.005\\
+    \mathrm{LCL} = 3.951 - 3(0.0183) \approx 3.896
+\end{gather*}
+Vậy nguyên nhân của tín hiệu là lưu lượng khí lớn bất thường tại mẫu 31. Biểu đồ đơn biến của ba biến còn lại không có điểm nào vượt giới hạn kiểm soát.
+
+\begin{hinhcodinh}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.46\textwidth, height=5.8cm,
+    xlabel={Điện áp $X_1$}, ylabel={$\ln X_4$},
+    xmin=20.7, xmax=23.9, ymin=3.88, ymax=4.03,
+    xtick={21,22,23}, ylabel shift=-3pt, ytick={3.90,3.95,4.00}, yticklabel style={/pgf/number format/.cd,fixed,fixed zerofill,precision=2},
+    tick align=outside, tick pos=left, label style={font=\small}, tick label style={font=\small}]
+\addplot[HustRed, very thick, fill=HustRed!6, domain=0:360, samples=150, variable=\t]
+    ({22.2875+1.17476*cos(t)}, {3.9506-0.014325*cos(t)+0.053595*sin(t)});
+\addplot[only marks, mark=*, mark size=1.5pt, black!70] coordinates {(23.0,3.9318)(22.0,3.9455)(22.8,3.9377)(22.1,3.9570)(22.5,3.9703)(22.2,3.9318)(22.0,3.9703)(22.1,3.9890)(22.5,3.9512)(22.5,3.9512)(22.3,3.9890)(21.8,3.9512)(22.3,3.9318)(22.2,3.9377)(22.1,3.9318)(22.1,3.9512)(21.8,3.9318)(22.6,3.9318)(22.3,3.9455)(23.0,3.9318)(22.9,3.9318)(21.3,3.9512)(21.8,3.9512)(22.0,3.9318)(22.8,3.9512)(22.0,3.9318)(22.5,3.9512)(22.2,3.9512)(22.6,3.9512)(21.7,3.9646)(22.3,3.9512)(22.2,3.9512)(22.3,3.9455)(22.0,3.9455)(22.8,3.9570)(22.0,3.9759)(22.7,3.9512)(22.6,3.9646)(22.7,3.9318)};
+\addplot[only marks, mark=*, mark size=2.2pt, red] coordinates {(21.9,4.0128)} node[above, font=\small] {Mẫu 31};
+\end{axis}
+\end{tikzpicture}\hspace{0.2cm}%
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.46\textwidth, height=5.8cm,
+    xlabel={Thứ tự quan sát}, ylabel={$\ln X_4$},
+    xmin=0, xmax=41, ymin=3.88, ymax=4.03,
+    xtick={1,10,20,30,40}, ylabel shift=-3pt, ytick={3.90,3.95,4.00}, yticklabel style={/pgf/number format/.cd,fixed,fixed zerofill,precision=2},
+    tick align=outside, tick pos=left, label style={font=\small}, tick label style={font=\small}]
+\addplot[red, dashed, thick] coordinates {(0,4.0054) (41,4.0054)};
+\addplot[red, dashed, thick] coordinates {(0,3.8958) (41,3.8958)};
+\addplot[black!60, thick] coordinates {(0,3.9506) (41,3.9506)};
+\node[anchor=south west, font=\small, text=red] at (axis cs:0.5,4.0054) {UCL $=4.005$};
+\node[anchor=south west, font=\small, text=red] at (axis cs:0.5,3.8958) {LCL $=3.896$};
+\addplot[HustRed, thick, mark=*, mark size=1.2pt] coordinates {(1,3.9318)(2,3.9455)(3,3.9377)(4,3.9570)(5,3.9703)(6,3.9318)(7,3.9703)(8,3.9890)(9,3.9512)(10,3.9512)(11,3.9890)(12,3.9512)(13,3.9318)(14,3.9377)(15,3.9318)(16,3.9512)(17,3.9318)(18,3.9318)(19,3.9455)(20,3.9318)(21,3.9318)(22,3.9512)(23,3.9512)(24,3.9318)(25,3.9512)(26,3.9318)(27,3.9512)(28,3.9512)(29,3.9512)(30,3.9646)(31,4.0128)(32,3.9512)(33,3.9512)(34,3.9455)(35,3.9455)(36,3.9570)(37,3.9759)(38,3.9512)(39,3.9646)(40,3.9318)};
+\addplot[only marks, mark=*, mark size=2.2pt, red] coordinates {(31,4.0128)} node[above, font=\small] {Mẫu 31};
+\end{axis}
+\end{tikzpicture}
+\caption{Elip kiểm soát $99\%$ cho điện áp và $\ln X_4$, và biểu đồ đơn biến của $\ln X_4$.}
+\par\smallskip{\small \textit{Chú thích:} hình bên trái là elip kiểm soát, hình bên phải là biểu đồ đơn biến.\par}
+\label{fig:han2}
+\end{hinhcodinh}
+
+Ví dụ này chỉ ra một hạn chế của biểu đồ $T^2$: khi nhiều biến được gộp vào một giá trị, sự thay đổi ở một biến riêng lẻ có thể bị che khuất. Cụ thể, tín hiệu không được phát hiện với giới hạn $99\%$ và chỉ vừa vượt giới hạn $95\%$. Do đó, biểu đồ $T^2$ nên được sử dụng kết hợp với biểu đồ của từng biến.
+
+\subsubsection{Miền kiểm soát cho quan sát tương lai}
+\label{sec:tuonglai}
+
+Giả sử quá trình đã ổn định. Mục tiêu là sử dụng dữ liệu đã có để xác định vùng mà một quan sát mới $\mathbf{x}$ sẽ rơi vào với xác suất cho trước, từ đó đánh giá quan sát này có nằm trong tầm kiểm soát hay không. Quy trình thực hiện gồm ba bước:
+
+\begin{enumerate}
+    \item Kiểm tra dữ liệu đã có bằng elip kiểm soát hoặc biểu đồ $T^2$, sau đó loại bỏ các quan sát mất kiểm soát đã xác định được nguyên nhân đặc biệt.
+    \item Tính lại $\bar{\mathbf{x}}$ và $\mathbf{S}$ từ $n$ quan sát còn lại và kiểm tra lại tính ổn định.
+    \item Thiết lập miền kiểm soát cho các quan sát tương lai.
+\end{enumerate}
+
+Khác với các quan sát đã có, quan sát tương lai $\mathbf{X}$ không tham gia vào việc tính $\bar{\mathbf{X}}$ và $\mathbf{S}$, nên độc lập với cả hai đại lượng này. Nhờ tính độc lập, ma trận hiệp phương sai của độ lệch bằng tổng hai ma trận thành phần:
+\[
+    \mathrm{Cov}(\mathbf{X}-\bar{\mathbf{X}})
+    = \mathrm{Cov}(\mathbf{X}) + \mathrm{Cov}(\bar{\mathbf{X}})
+    = \bm{\Sigma} + \frac{1}{n}\bm{\Sigma}
+    = \frac{n+1}{n}\,\bm{\Sigma}
+\]
+Như vậy, độ lệch của quan sát mới so với $\bar{\mathbf{X}}$ có biến động lớn hơn bản thân quan sát đó, vì ngoài biến động của quá trình còn có sai số khi ước lượng $\bm{\mu}$ bởi $\bar{\mathbf{X}}$. Nhân độ lệch với $\sqrt{n/(n+1)}$ sẽ đưa ma trận hiệp phương sai về đúng $\bm{\Sigma}$.
+
+\begin{block}{Phân phối của $T^2$ và elipsoid dự đoán cho quan sát tương lai}
+Cho $\mathbf{X}_1,\dots,\mathbf{X}_n$ và $\mathbf{X}$ là các vector ngẫu nhiên độc lập, cùng phân phối $N_p(\bm{\mu},\bm{\Sigma})$, với $n>p$. Khi đó
+\[
+    T^2 = \frac{n}{n+1}(\mathbf{X}-\bar{\mathbf{X}})'\,\mathbf{S}^{-1}(\mathbf{X}-\bar{\mathbf{X}})
+    \;\sim\; \frac{(n-1)p}{n-p}\,F_{p,\,n-p}
+\]
+Do đó, elipsoid dự đoán $p$ chiều mức $100(1-\alpha)\%$ cho quan sát tương lai gồm các vector $\mathbf{x}$ thỏa mãn
+\[
+    (\mathbf{x}-\bar{\mathbf{x}})'\,\mathbf{S}^{-1}(\mathbf{x}-\bar{\mathbf{x}})
+    \le \frac{(n^2-1)p}{n(n-p)}\,F_{p,\,n-p}(\alpha)
+\]
+\end{block}
+
+\noindent\textit{Chứng minh:} Đặt $\mathbf{Z} = \sqrt{\dfrac{n}{n+1}}\,(\mathbf{X}-\bar{\mathbf{X}})$. Vì $\mathbf{X}$ và $\bar{\mathbf{X}}$ độc lập, cùng có phân phối chuẩn với kỳ vọng $\bm{\mu}$, kết hợp với biểu thức hiệp phương sai ở trên, ta suy ra $\mathbf{Z}\sim N_p(\mathbf{0},\bm{\Sigma})$. Mặt khác, $(n-1)\mathbf{S}$ có phân phối Wishart với $n-1$ bậc tự do, độc lập với $\bar{\mathbf{X}}$ và với $\mathbf{X}$, do đó độc lập với $\mathbf{Z}$. Vậy
+\[
+    T^2 = \mathbf{Z}'\,\mathbf{S}^{-1}\mathbf{Z}
+    = \mathbf{Z}'\left[\frac{(n-1)\mathbf{S}}{n-1}\right]^{-1}\mathbf{Z}
+\]
+có đúng dạng thống kê $T^2$ Hotelling, gồm một vector chuẩn và nghịch đảo của một ma trận Wishart độc lập chia cho số bậc tự do $n-1$. Theo phân phối của thống kê Hotelling, $T^2 \sim \dfrac{(n-1)p}{n-p}F_{p,n-p}$. Nhân giới hạn này với $(n+1)/n$, ta thu được miền elipsoid dự đoán.\nobreak\hfill$\blacksquare$
+
+\medskip
+Elipsoid dự đoán có tâm tại $\bar{\mathbf{x}}$ và các trục chính theo hướng các vector riêng của $\mathbf{S}$. Trước khi thu thập quan sát mới, xác suất để $\mathbf{X}$ rơi vào miền này đúng bằng $1-\alpha$.
+
+Từ kết quả trên, ta xây dựng được hai công cụ kiểm soát cho quan sát tương lai, tương ứng với hai loại biểu đồ ở phần trước.
+
+\begin{block}{Giới hạn kiểm soát cho quan sát tương lai}
+\textit{Biểu đồ $T^2$:} Với mỗi quan sát mới $\mathbf{x}$, tính
+\[
+    T^2 = \frac{n}{n+1}(\mathbf{x}-\bar{\mathbf{x}})'\,\mathbf{S}^{-1}(\mathbf{x}-\bar{\mathbf{x}})
+\]
+và biểu diễn theo thời gian với các giới hạn kiểm soát:
+\begin{itemize}
+    \item Giới hạn dưới: $\mathrm{LCL} = 0$
+    \item Giới hạn trên: $\mathrm{UCL} = \dfrac{(n-1)p}{n-p}\,F_{p,\,n-p}(\alpha)$
+\end{itemize}
+
+\textit{Elip dự đoán (với $p=2$):} Elip dự đoán mức $100(1-\alpha)\%$ gồm các điểm $\mathbf{x}$ thỏa mãn
+\[
+    (\mathbf{x}-\bar{\mathbf{x}})'\,\mathbf{S}^{-1}(\mathbf{x}-\bar{\mathbf{x}})
+    \le \frac{2(n^2-1)}{n(n-2)}\,F_{2,\,n-2}(\alpha)
+\]
+\end{block}
+
+Elip dự đoán chính là trường hợp $p=2$ của elipsoid dự đoán ở trên, và khi $p=2$ hai tiêu chuẩn trên là tương đương. Một quan sát mới nằm ngoài elip, hay tương đương có $T^2 > \mathrm{UCL}$, là tín hiệu của nguyên nhân đặc biệt. Khi đó, quá trình cần được kiểm tra để quyết định có cần can thiệp hay không.
+
+\subsubsection{Ví dụ: Dự đoán số giờ làm thêm trong tương lai}
+
+\paragraph{Ví dụ 5.12 (Elip dự đoán cho giờ ra tòa và sự kiện đặc biệt):}
+Tiếp tục với hai biến $x_1$, $x_2$ của sở cảnh sát Madison, ta lập elip dự đoán $95\%$ cho các tháng tiếp theo.
+
+\medskip
+\textit{Bước 1. Làm sạch dữ liệu:} Theo Ví dụ 5.9 và 5.10, tháng 11 đã được xác định là mất kiểm soát với nguyên nhân đặc biệt rõ ràng. Sau khi loại tháng này, còn lại $n=15$ quan sát với
+\begin{gather*}
+    \bar{\mathbf{x}} = \begin{bmatrix} 3586\\ 1222 \end{bmatrix}\\[4pt]
+    \mathbf{S} = \begin{bmatrix} 380545.6 & 46684.8\\ 46684.8 & 371081.6 \end{bmatrix}
+\end{gather*}
+Tính lại $T_j^2$ cho 15 tháng còn lại, giá trị lớn nhất là $7.14$ (tháng 12), nhỏ hơn giới hạn $9.21$. Vậy 15 tháng này ổn định.
+
+\medskip
+\textit{Bước 2. Tính giới hạn:} Với $n=15$, $p=2$, $\alpha=0.05$ và $F_{2,13}(0.05)\approx 3.806$, giới hạn của elip dự đoán là
+\[
+    \frac{2(n^2-1)}{n(n-2)}F_{2,n-2}(\alpha)
+    = \frac{2(15^2-1)}{15(15-2)}\times 3.806
+    \approx 2.297 \times 3.806 \approx 8.74
+\]
+
+\medskip
+\textit{Bước 3. Lập elip dự đoán:} Một quan sát tương lai $\mathbf{x}=[x_1,x_2]'$ được xem là nằm trong tầm kiểm soát nếu
+\[
+    \begin{bmatrix} x_1-3586\\ x_2-1222 \end{bmatrix}'
+    \mathbf{S}^{-1}
+    \begin{bmatrix} x_1-3586\\ x_2-1222 \end{bmatrix}
+    \le 8.74
+\]
+Elip dự đoán được biểu diễn trong Hình~\ref{fig:elipdudoan}.
+
+\begin{hinhcodinh}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.68\textwidth, height=6.2cm,
+    xlabel={Giờ ra tòa $x_1$}, ylabel={Giờ sự kiện đặc biệt $x_2$},
+    xmin=1400, xmax=5800, ymin=-1000, ymax=4000,
+    xtick={1500,2500,3500,4500,5500}, ytick={-1000,0,1000,2000,3000,4000},
+    scaled ticks=false, ticklabel style={/pgf/number format/1000 sep={}, font=\small},
+    tick align=outside, tick pos=left, label style={font=\small}]
+\addplot[HustRed, very thick, fill=HustRed!6, domain=0:360, samples=150, variable=\t, forget plot]
+    ({3585.93+1824.04*cos(t)}, {1221.93+2.956864*(75.6784*cos(t)+604.4455*sin(t))});
+\addplot[only marks, mark=*, mark size=1.7pt, black!70] coordinates {(3387,2200)(3109,875)(2670,957)(3125,1758)(3469,868)(3120,398)(3671,1603)(4531,523)(3678,2034)(3238,1136)(5217,1658)(3728,1945)(3506,344)(3824,807)(3516,1223)};
+\addplot[only marks, mark=x, mark size=4pt, very thick, HustRed, forget plot] coordinates {(3585.93,1221.93)};
+\end{axis}
+\end{tikzpicture}
+\caption{Elip dự đoán $95\%$ cho quan sát tương lai.}
+\par\smallskip{\small \textit{Chú thích:} các chấm là 15 tháng ổn định dùng để lập elip; dấu $\times$ là vector trung bình mẫu $\bar{\mathbf{x}}$ của 15 tháng này.\par}
+\label{fig:elipdudoan}
+\end{hinhcodinh}
