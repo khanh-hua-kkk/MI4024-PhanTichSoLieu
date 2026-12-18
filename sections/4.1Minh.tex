@@ -24,7 +24,7 @@ Xác suất này được tính dưới giá trị thật nhưng chưa biết c�
 Cần lưu ý rằng $R(\mathbf{X})$ là một miền ngẫu nhiên vì nó phụ thuộc vào mẫu, còn $\boldsymbol{\theta}$ là hằng số cố định. Do đó, mệnh đề (5-17) nói rằng nếu lặp lại việc lấy mẫu nhiều lần thì khoảng $100(1-\alpha)\%$ số miền được xây dựng sẽ chứa giá trị thật của $\boldsymbol{\theta}$.
  
 \subsubsection{Ellipsoid tin cậy cho vector kỳ vọng \texorpdfstring{$\boldsymbol{\mu}$}{mu}}
-Xét mẫu ngẫu nhiên $\mathbf{X}_1, \dots, \mathbf{X}_n$ từ tổng thể chuẩn $N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$. Theo (5-6), thống kê $T^2$ có phân phối $\dfrac{(n-1)p}{n-p}F_{p,n-p}$. Vì vậy, trước khi lấy mẫu,
+Xét mẫu ngẫu nhiên $\mathbf{X}_1, \dots, \mathbf{X}_n$ từ tổng thể chuẩn $N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$. Theo (5-5), thống kê $T^2$ có phân phối $\frac{(n-1)p}{n-p}F_{p,n-p}$. Vì vậy, trước khi lấy mẫu,
 \[
 P\left[n(\bar{\mathbf{X}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}} - \boldsymbol{\mu}) \le \frac{(n-1)p}{n-p}F_{p,n-p}(\alpha)\right] = 1 - \alpha
 \]
@@ -47,13 +47,13 @@ lần lượt là vector trung bình mẫu và ma trận hiệp phương sai m�
 \paragraph{Vì sao miền (5-18) là một ellipsoid?}
 Đặt
 \[
-c^2 = \frac{p(n-1)}{n-p}F_{p,n-p}(\alpha).
+c^2 = \frac{p(n-1)}{n-p}F_{p,n-p}(\alpha)
 \]
-Theo (5-6), với mọi giá trị thật $\boldsymbol{\mu}$ và $\boldsymbol{\Sigma}$, thống kê $T^2 = n(\bar{\mathbf{X}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}} - \boldsymbol{\mu})$ có phân phối $\frac{(n-1)p}{n-p}F_{p,n-p}$, nên
+Theo (5-5), với mọi giá trị thật $\boldsymbol{\mu}$ và $\boldsymbol{\Sigma}$, thống kê $T^2 = n(\bar{\mathbf{X}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}} - \boldsymbol{\mu})$ có phân phối $\frac{(n-1)p}{n-p}F_{p,n-p}$, nên
 \[
-P\left[T^2 \le c^2\right] = P\left[F_{p,n-p} \le F_{p,n-p}(\alpha)\right] = 1 - \alpha .
+P[T^2 \le c^2] = P[F_{p,n-p} \le F_{p,n-p}(\alpha)] = 1 - \alpha
 \]
-Biến cố $\{T^2 \le c^2\}$ trùng với biến cố $\{\boldsymbol{\mu} \in R(\mathbf{X})\}$, trong đó $R(\mathbf{X})$ là tập các $\boldsymbol{\mu}$ thỏa (5-18). Vì vậy $P[R(\mathbf{X}) \text{ phủ } \boldsymbol{\mu}] = 1 - \alpha$, tức là $R(\mathbf{X})$ đúng là miền tin cậy $100(1-\alpha)\%$ theo định nghĩa (5-17).
+Biến cố $\{T^2 \le c^2\}$ trùng với biến cố $\{\boldsymbol{\mu} \in R(\mathbf{X})\}$, trong đó $R(\mathbf{X})$ là tập các $\boldsymbol{\mu}$ thỏa (5-18). Vì vậy $P\big[R(\mathbf{X}) \text{ phủ } \boldsymbol{\mu}\big] = 1 - \alpha$, tức là $R(\mathbf{X})$ đúng là miền tin cậy $100(1-\alpha)\%$ theo định nghĩa (5-17).
  
 Để thấy hình dạng của $R(\mathbf{X})$, chú ý rằng khi $n > p$ thì $\mathbf{S}$ xác định dương với xác suất 1, do đó $\mathbf{S}^{-1}$ cũng xác định dương. Xét theo biến $\boldsymbol{\mu}$, hàm
 \[
@@ -66,7 +66,7 @@ là một dạng toàn phương xác định dương theo $\boldsymbol{\mu} - \b
 \[
 n(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)
 \]
-rồi so sánh với $\dfrac{p(n-1)}{n-p}F_{p,n-p}(\alpha)$:
+rồi so sánh với $\frac{p(n-1)}{n-p}F_{p,n-p}(\alpha)$:
 \begin{itemize}
 \item Nếu khoảng cách \textbf{lớn hơn} giá trị này thì $\boldsymbol{\mu}_0$ \textbf{không thuộc} miền tin cậy.
 \item Nếu khoảng cách \textbf{nhỏ hơn hoặc bằng} giá trị này thì $\boldsymbol{\mu}_0$ \textbf{thuộc} miền tin cậy và được xem là một giá trị hợp lý của $\boldsymbol{\mu}$.
@@ -79,11 +79,11 @@ Vế trái của (5-18) khi thay $\boldsymbol{\mu} = \boldsymbol{\mu}_0$ chính 
 \paragraph{Tính đối ngẫu giữa miền tin cậy và kiểm định.}
 Xét kiểm định $H_0 : \boldsymbol{\mu} = \boldsymbol{\mu}_0$ ở mức $\alpha$ với quy tắc: bác bỏ $H_0$ khi $T^2(\boldsymbol{\mu}_0) = n(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0) > c^2$. Theo định nghĩa của $R(\mathbf{X})$,
 \[
-\text{bác bỏ } H_0 \iff T^2(\boldsymbol{\mu}_0) > c^2 \iff \boldsymbol{\mu}_0 \notin R(\mathbf{X}).
+\text{bác bỏ } H_0 \iff T^2(\boldsymbol{\mu}_0) > c^2 \iff \boldsymbol{\mu}_0 \notin R(\mathbf{X})
 \]
 Ngược lại, khi $H_0$ đúng thì
 \[
-P[\text{bác bỏ } H_0] = P[\boldsymbol{\mu}_0 \notin R(\mathbf{X})] = 1 - (1 - \alpha) = \alpha,
+P[\text{bác bỏ } H_0] = P[\boldsymbol{\mu}_0 \notin R(\mathbf{X})] = 1 - (1 - \alpha) = \alpha
 \]
 nên từ một miền tin cậy $100(1-\alpha)\%$ ta luôn suy ra được một kiểm định có mức ý nghĩa đúng bằng $\alpha$, và ngược lại, tập các $\boldsymbol{\mu}_0$ không bị bác bỏ tạo thành miền tin cậy. Ưu điểm thực hành là chỉ cần dựng \textbf{một} ellipsoid, ta đã có câu trả lời cho \textbf{mọi} giả thuyết dạng $H_0 : \boldsymbol{\mu} = \boldsymbol{\mu}_0$ cùng lúc, không cần tính lại $T^2$ cho từng $\boldsymbol{\mu}_0$. Ví dụ 5.3 và Bài tập 5.5 dưới đây minh họa trực tiếp tính chất này.
  
@@ -96,7 +96,7 @@ n(\bar{\mathbf{x}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \bolds
 \]
 được xác định bằng cách đi một đoạn
 \[
-\sqrt{\lambda_i}\,\frac{c}{\sqrt{n}} = \sqrt{\lambda_i}\sqrt{\frac{p(n-1)F_{p,n-p}(\alpha)}{n(n-p)}}
+\sqrt{\lambda_i}\frac{c}{\sqrt{n}} = \sqrt{\lambda_i}\sqrt{\frac{p(n-1)}{n(n-p)}F_{p,n-p}(\alpha)}
 \]
 đơn vị dọc theo vector riêng $\mathbf{e}_i$.
  
@@ -104,18 +104,18 @@ n(\bar{\mathbf{x}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \bolds
 Vì $\mathbf{S}$ đối xứng, xác định dương nên có phân tích phổ
 \[
 \mathbf{S} = \sum_{i=1}^{p}\lambda_i\mathbf{e}_i\mathbf{e}_i', \qquad
-\mathbf{S}^{-1} = \sum_{i=1}^{p}\frac{1}{\lambda_i}\mathbf{e}_i\mathbf{e}_i',
+\mathbf{S}^{-1} = \sum_{i=1}^{p}\frac{1}{\lambda_i}\mathbf{e}_i\mathbf{e}_i'
 \]
 với $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_p > 0$ và $\mathbf{e}_1, \dots, \mathbf{e}_p$ trực chuẩn. Đặt $y_i = \mathbf{e}_i'(\boldsymbol{\mu} - \bar{\mathbf{x}})$, tức là tọa độ của $\boldsymbol{\mu} - \bar{\mathbf{x}}$ trong hệ trục mới gốc $\bar{\mathbf{x}}$, hướng theo các vector riêng (đây là một phép quay nên không làm thay đổi khoảng cách và hình dạng). Khi đó
 \[
 n(\bar{\mathbf{x}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu})
 = n\sum_{i=1}^{p}\frac{y_i^2}{\lambda_i} \le c^2
 \iff
-\sum_{i=1}^{p}\frac{y_i^2}{\big(c\sqrt{\lambda_i/n}\big)^2} \le 1 .
+\sum_{i=1}^{p}\frac{y_i^2}{\big(c\sqrt{\lambda_i/n}\big)^2} \le 1
 \]
 Đây là phương trình chính tắc của một ellipsoid trong hệ tọa độ $(y_1, \dots, y_p)$, có các bán trục nằm dọc theo $\mathbf{e}_i$ với nửa độ dài
 \[
-\frac{c\sqrt{\lambda_i}}{\sqrt{n}} = \sqrt{\lambda_i}\sqrt{\frac{p(n-1)}{n(n-p)}F_{p,n-p}(\alpha)}, \qquad i = 1, \dots, p.
+\frac{c\sqrt{\lambda_i}}{\sqrt{n}} = \sqrt{\lambda_i}\sqrt{\frac{p(n-1)}{n(n-p)}F_{p,n-p}(\alpha)}, \qquad i = 1, \dots, p
 \]
 Quay trở lại tọa độ ban đầu, ta nhận được kết quả (5-19) dưới đây.
  
@@ -135,7 +135,7 @@ Bắt đầu từ tâm $\bar{\mathbf{x}}$, các trục của ellipsoid tin cậy
 \item \textbf{Thể tích.} Thể tích của ellipsoid tin cậy bằng
 \[
 V = \frac{\pi^{p/2}}{\Gamma(p/2 + 1)}\left(\frac{c}{\sqrt{n}}\right)^{p}|\mathbf{S}|^{1/2}
-= \frac{\pi^{p/2}}{\Gamma(p/2 + 1)}\left(\frac{c}{\sqrt{n}}\right)^{p}\prod_{i=1}^{p}\sqrt{\lambda_i},
+= \frac{\pi^{p/2}}{\Gamma(p/2 + 1)}\left(\frac{c}{\sqrt{n}}\right)^{p}\prod_{i=1}^{p}\sqrt{\lambda_i}
 \]
 nên phương sai suy rộng $|\mathbf{S}|$ càng lớn thì miền tin cậy càng rộng. Với Ví dụ 5.3 ở dưới ($p = 2$), diện tích elip xấp xỉ $\pi(6.62/42)\sqrt{0.0144(0.0146) - 0.0117^2} \approx 0.0042$.
 \end{itemize}
@@ -201,7 +201,7 @@ Các cặp trị riêng, vector riêng của $\mathbf{S}$ là
 \begin{bmatrix} 0.564 - \mu_1\\ 0.603 - \mu_2 \end{bmatrix}
 \le \frac{2(41)}{40}F_{2,40}(0.05)
 \]
-Vì $F_{2,40}(0.05) = 3.23$ nên $\dfrac{2(41)}{40}(3.23) = 6.62$, và bất đẳng thức trở thành
+Vì $F_{2,40}(0.05) = 3.23$ nên $\frac{2(41)}{40}(3.23) = 6.62$, và bất đẳng thức trở thành
 \begin{align*}
 42(203.018)(0.564 - \mu_1)^2 &+ 42(200.228)(0.603 - \mu_2)^2\\
 &- 84(163.391)(0.564 - \mu_1)(0.603 - \mu_2) \le 6.62
