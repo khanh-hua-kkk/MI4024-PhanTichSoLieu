@@ -1,0 +1,385 @@
+\section{5.7 Suy luận về các vector trung bình khi thiếu một số quan sát}
+
+% ===================== 1. DẪN DẮT BÀI TOÁN =====================
+\begin{frame}{5.7 Suy luận về các vector trung bình khi thiếu một số quan sát}
+  \textbf{1. Dẫn dắt bài toán}
+  \begin{itemize}
+    \item Trong thực tế, một số thành phần của vector quan sát có thể bị thiếu do lỗi thiết bị ghi chép hoặc người tham gia không trả lời.
+    \item Cách xử lý tốt nhất phụ thuộc vào \textbf{nguyên nhân gây thiếu dữ liệu}.
+    \item Nếu giá trị thiếu có liên hệ chặt chẽ với biến cần phân tích, kết quả suy luận có thể bị sai lệch nghiêm trọng.
+    \begin{itemize}
+      \item Ví dụ: người có thu nhập rất cao không muốn trả lời câu hỏi về mức lương.
+      \item Hiện nay chưa có kỹ thuật thống kê hoàn chỉnh cho trường hợp này.
+    \end{itemize}
+    \item Tuy nhiên, có thể xử lý khi dữ liệu \textbf{thiếu ngẫu nhiên}: cơ chế gây mất dữ liệu không phụ thuộc vào giá trị của các biến.
+  \end{itemize}
+\end{frame}
+
+% ===================== 2. THUẬT TOÁN EM =====================
+\begin{frame}{5.7 Thuật toán EM (Dempster, Laird và Rubin)}
+  \textbf{2. Thuật toán EM} -- tính ước lượng hợp lý cực đại từ dữ liệu không đầy đủ, gồm 2 bước lặp:
+  \begin{enumerate}
+    \item \textbf{Bước dự đoán.} Với một ước lượng $\tilde{\theta}$ nào đó của các tham số chưa biết, dự đoán đóng góp của các quan sát bị thiếu vào thống kê đầy đủ (dữ liệu đầy đủ).
+    \item \textbf{Bước ước lượng.} Sử dụng thống kê đầy đủ đã dự đoán để tính ước lượng đã điều chỉnh của các tham số.
+  \end{enumerate}
+  \vspace{0.3cm}
+  Quá trình lặp đi lặp lại giữa hai bước này, cho đến khi các ước lượng được điều chỉnh không còn khác biệt đáng kể so với ước lượng của lần lặp trước.
+\end{frame}
+
+\begin{frame}{5.7 Thuật toán EM (tiếp theo)}
+  Khi $\mathbf{X}_1,\mathbf{X}_2,\dots,\mathbf{X}_n$ là mẫu ngẫu nhiên từ tổng thể chuẩn $p$ biến, thuật toán dự đoán--ước lượng dựa trên các \textbf{thống kê đầy đủ}:
+  \[
+    T_1=\sum_{j=1}^{n}\mathbf{X}_j=n\overline{\mathbf{X}}
+    \qquad\text{và}\qquad
+    T_2=\sum_{j=1}^{n}\mathbf{X}_j\mathbf{X}_j'=(n-1)\mathbf{S}+n\overline{\mathbf{X}}\,\overline{\mathbf{X}}'
+  \]
+  Giả định trung bình $\boldsymbol{\mu}$ và hiệp phương sai $\boldsymbol{\Sigma}$ của tổng thể \textbf{chưa biết} và cần được ước lượng.
+\end{frame}
+
+\begin{frame}{5.7 Thuật toán EM: Bước dự đoán}
+  Với mỗi vector $\mathbf{x}_j$ có giá trị thiếu, đặt $\mathbf{x}_j^{(1)}$ là các thành phần \textbf{thiếu} và $\mathbf{x}_j^{(2)}$ là các thành phần \textbf{có sẵn}:
+  $\mathbf{x}_j'=[\mathbf{x}_j^{(1)\prime},\mathbf{x}_j^{(2)\prime}]$.
+
+  Dựa trên $\tilde{\boldsymbol{\mu}}$ và $\tilde{\boldsymbol{\Sigma}}$ từ bước ước lượng, dùng kỳ vọng của phân phối chuẩn có điều kiện của $\mathbf{x}^{(1)}$ khi biết $\mathbf{x}^{(2)}$:
+  \begin{equation}
+    \begin{aligned}
+    \tilde{\mathbf{x}}_j^{(1)}
+    &=E\big(\mathbf{X}_j^{(1)}\,\big|\,\mathbf{x}_j^{(2)};\tilde{\boldsymbol{\mu}},\tilde{\boldsymbol{\Sigma}}\big)\\
+    &=\tilde{\boldsymbol{\mu}}^{(1)}+\tilde{\boldsymbol{\Sigma}}_{12}\tilde{\boldsymbol{\Sigma}}_{22}^{-1}\big(\mathbf{x}_j^{(2)}-\tilde{\boldsymbol{\mu}}^{(2)}\big)
+    \end{aligned}
+    \tag{5-38}
+  \end{equation}
+  là ước lượng đóng góp của $\mathbf{x}_j^{(1)}$ vào $T_1$.
+
+  {\footnotesize Nếu tất cả các thành phần của $\mathbf{x}_j$ đều thiếu, đặt $\tilde{\mathbf{x}}_j=\tilde{\boldsymbol{\mu}}$ và $\widetilde{\mathbf{x}_j\mathbf{x}_j'}=\tilde{\boldsymbol{\Sigma}}+\tilde{\boldsymbol{\mu}}\tilde{\boldsymbol{\mu}}'$.}
+\end{frame}
+
+\begin{frame}{5.7 Thuật toán EM: Bước dự đoán (tiếp theo)}
+  Đóng góp dự đoán của $\mathbf{x}_j^{(1)}$ vào $T_2$ là
+  \begin{align}
+    \widetilde{\mathbf{x}_j^{(1)}\mathbf{x}_j^{(1)\prime}}
+    &=E\big(\mathbf{X}_j^{(1)}\mathbf{X}_j^{(1)\prime}\,\big|\,\mathbf{x}_j^{(2)};\tilde{\boldsymbol{\mu}},\tilde{\boldsymbol{\Sigma}}\big)\notag\\
+    &=\tilde{\boldsymbol{\Sigma}}_{11}-\tilde{\boldsymbol{\Sigma}}_{12}\tilde{\boldsymbol{\Sigma}}_{22}^{-1}\tilde{\boldsymbol{\Sigma}}_{21}
+    +\tilde{\mathbf{x}}_j^{(1)}\tilde{\mathbf{x}}_j^{(1)\prime}
+    \tag{5-39}\\[4pt]
+    \widetilde{\mathbf{x}_j^{(1)}\mathbf{x}_j^{(2)\prime}}
+    &=E\big(\mathbf{X}_j^{(1)}\mathbf{X}_j^{(2)\prime}\,\big|\,\mathbf{x}_j^{(2)};\tilde{\boldsymbol{\mu}},\tilde{\boldsymbol{\Sigma}}\big)
+    =\tilde{\mathbf{x}}_j^{(1)}\mathbf{x}_j^{(2)\prime}
+    \notag
+  \end{align}
+  Các đóng góp trong (5-38) và (5-39) được \textbf{cộng dồn} trên tất cả các $\mathbf{x}_j$ có thành phần bị thiếu. Kết quả được kết hợp với dữ liệu mẫu để thu được $\tilde{T}_1$ và $\tilde{T}_2$.
+\end{frame}
+
+\begin{frame}{5.7 Thuật toán EM: Bước ước lượng}
+  Tính các ước lượng hợp lý cực đại đã điều chỉnh:
+  \begin{equation}
+    \tilde{\boldsymbol{\mu}}=\frac{1}{n}\tilde{T}_1,
+    \qquad
+    \tilde{\boldsymbol{\Sigma}}=\frac{1}{n}\tilde{T}_2-\tilde{\boldsymbol{\mu}}\tilde{\boldsymbol{\mu}}'
+    \tag{5-40}
+  \end{equation}
+  Lặp lại hai bước (dự đoán $\to$ ước lượng) cho đến khi $\tilde{\boldsymbol{\mu}}$ và $\tilde{\boldsymbol{\Sigma}}$ về cơ bản không thay đổi.
+\end{frame}
+
+% ===================== 3. VÍ DỤ 5.13 =====================
+\begin{frame}{Ví dụ 5.13: Minh họa thuật toán EM}
+  Ước lượng $\boldsymbol{\mu}$ và $\boldsymbol{\Sigma}$ của tổng thể chuẩn từ tập dữ liệu không đầy đủ
+  \[
+    \mathbf{X}=\begin{bmatrix}
+      - & 0 & 3\\
+      7 & 2 & 6\\
+      5 & 1 & 2\\
+      - & - & 5
+    \end{bmatrix}
+  \]
+  Ở đây $n=4$, $p=3$, một phần các thành phần của $\mathbf{x}_1$ và $\mathbf{x}_4$ bị thiếu.
+
+  \medskip
+  \textbf{Trung bình mẫu ban đầu} (từ các quan sát có sẵn):
+  \[
+    \tilde{\mu}_1=\frac{7+5}{2}=6,\quad
+    \tilde{\mu}_2=\frac{0+2+1}{3}=1,\quad
+    \tilde{\mu}_3=\frac{3+6+2+5}{4}=4
+  \]
+\end{frame}
+
+\begin{frame}{Ví dụ 5.13: Ước lượng ban đầu của $\boldsymbol{\Sigma}$}
+  \small
+  Thay các giá trị thiếu bằng các trung bình trên (ví dụ $\tilde{x}_{11}=6$), rồi tính hiệp phương sai với số chia $n$ (vì thuật toán cuối cùng cho ước lượng hợp lý cực đại):
+  \begin{align*}
+    \tilde{\sigma}_{11}&=\tfrac{(6-6)^2+(7-6)^2+(5-6)^2+(6-6)^2}{4}=\tfrac12,\\[4pt]
+    \tilde{\sigma}_{22}&=\frac12,\quad \tilde{\sigma}_{33}=\frac52,\\[4pt]
+    \tilde{\sigma}_{12}&=\tfrac{(6-6)(0-1)+(7-6)(2-1)+(5-6)(1-1)+(6-6)(1-1)}{4}=\tfrac14,\\[2pt]
+    \tilde{\sigma}_{23}&=\frac34,\quad \tilde{\sigma}_{13}=1
+  \end{align*}
+  Vậy
+  \[
+    \tilde{\boldsymbol{\mu}}=\begin{bmatrix}6\\1\\4\end{bmatrix},\qquad
+    \tilde{\boldsymbol{\Sigma}}=\begin{bmatrix}
+      1/2 & 1/4 & 1\\
+      1/4 & 1/2 & 3/4\\
+      1 & 3/4 & 5/2
+    \end{bmatrix}
+  \]
+\end{frame}
+
+\begin{frame}{Ví dụ 5.13: Bước dự đoán cho $\mathbf{x}_1$}
+  \small
+  Thành phần đầu của $\mathbf{x}_1$ bị thiếu, phân hoạch
+  $\tilde{\boldsymbol{\mu}}=\begin{bmatrix}\tilde{\boldsymbol{\mu}}^{(1)}\\ \tilde{\boldsymbol{\mu}}^{(2)}\end{bmatrix}$,
+  $\tilde{\boldsymbol{\Sigma}}=\begin{bmatrix}\tilde{\boldsymbol{\Sigma}}_{11}&\tilde{\boldsymbol{\Sigma}}_{12}\\ \tilde{\boldsymbol{\Sigma}}_{21}&\tilde{\boldsymbol{\Sigma}}_{22}\end{bmatrix}$ và dự đoán:
+  \begin{align*}
+    \tilde{x}_{11}
+    &=\tilde{\mu}_1+\tilde{\boldsymbol{\Sigma}}_{12}\tilde{\boldsymbol{\Sigma}}_{22}^{-1}\begin{bmatrix}x_{12}-\tilde{\mu}_2\\x_{13}-\tilde{\mu}_3\end{bmatrix}\\
+    &=6+\begin{bmatrix}\tfrac14&1\end{bmatrix}
+    \begin{bmatrix}\tfrac12&\tfrac34\\[2pt]\tfrac34&\tfrac52\end{bmatrix}^{-1}
+    \begin{bmatrix}0-1\\3-4\end{bmatrix}=5{,}73\\[6pt]
+    \widetilde{x_{11}^2}
+    &=\tilde{\sigma}_{11}-\tilde{\boldsymbol{\Sigma}}_{12}\tilde{\boldsymbol{\Sigma}}_{22}^{-1}\tilde{\boldsymbol{\Sigma}}_{21}+\tilde{x}_{11}^2\\
+    &=\frac12-\begin{bmatrix}\tfrac14&1\end{bmatrix}
+    \begin{bmatrix}\tfrac12&\tfrac34\\[2pt]\tfrac34&\tfrac52\end{bmatrix}^{-1}
+    \begin{bmatrix}\tfrac14\\[2pt]1\end{bmatrix}+(5{,}73)^2=32{,}99\\[6pt]
+    \widetilde{x_{11}}\,[x_{12},x_{13}]
+    &=\tilde{x}_{11}[x_{12},x_{13}]=5{,}73\,[0,3]=[0,\;17{,}18]
+  \end{align*}
+\end{frame}
+
+\begin{frame}{Ví dụ 5.13: Bước dự đoán cho $\mathbf{x}_4$}
+  \small
+  Hai thành phần đầu của $\mathbf{x}_4$ bị thiếu ($x_{43}=5$ có sẵn). Dự đoán:
+  \[
+    \begin{bmatrix}\tilde{x}_{41}\\ \tilde{x}_{42}\end{bmatrix}
+    =E\!\left(\begin{bmatrix}X_{41}\\X_{42}\end{bmatrix}\Big|\,x_{43}=5;\tilde{\boldsymbol{\mu}},\tilde{\boldsymbol{\Sigma}}\right)
+    =\begin{bmatrix}\tilde{\mu}_1\\ \tilde{\mu}_2\end{bmatrix}
+    +\begin{bmatrix}1\\ \tfrac34\end{bmatrix}\Big(\tfrac52\Big)^{-1}(5-4)
+    =\begin{bmatrix}6{,}4\\1{,}3\end{bmatrix}
+  \]
+  để tính đóng góp vào $T_1$. Ngoài ra, từ (5-39):
+  \begin{align*}
+    \begin{bmatrix}
+      \widetilde{x_{41}^2} & \widetilde{x_{41}x_{42}}\\
+      \widetilde{x_{41}x_{42}} & \widetilde{x_{42}^2}
+    \end{bmatrix}
+    &=\begin{bmatrix}\tfrac12&\tfrac14\\[2pt]\tfrac14&\tfrac12\end{bmatrix}
+    -\begin{bmatrix}1\\ \tfrac34\end{bmatrix}\Big(\tfrac52\Big)^{-1}\begin{bmatrix}1&\tfrac34\end{bmatrix}
+    +\begin{bmatrix}6{,}4\\1{,}3\end{bmatrix}\begin{bmatrix}6{,}4&1{,}3\end{bmatrix}\\
+    &=\begin{bmatrix}41{,}06&8{,}27\\8{,}27&1{,}97\end{bmatrix}
+  \end{align*}
+  và
+  \[
+    \begin{bmatrix}\widetilde{x_{41}x_{43}}\\ \widetilde{x_{42}x_{43}}\end{bmatrix}
+    =\begin{bmatrix}6{,}4\\1{,}3\end{bmatrix}(5)=\begin{bmatrix}32{,}0\\6{,}5\end{bmatrix}
+  \]
+\end{frame}
+
+\begin{frame}{Ví dụ 5.13: Thống kê đầy đủ $\tilde{T}_1$}
+  \[
+    \tilde{T}_1=
+    \begin{bmatrix}
+      \tilde{x}_{11}+x_{21}+x_{31}+\tilde{x}_{41}\\
+      x_{12}+x_{22}+x_{32}+\tilde{x}_{42}\\
+      x_{13}+x_{23}+x_{33}+x_{43}
+    \end{bmatrix}
+    =\begin{bmatrix}
+      5{,}73+7+5+6{,}4\\
+      0+2+1+1{,}3\\
+      3+6+2+5
+    \end{bmatrix}
+    =\begin{bmatrix}24{,}13\\4{,}30\\16{,}00\end{bmatrix}
+  \]
+\end{frame}
+
+\begin{frame}{Ví dụ 5.13: Thống kê đầy đủ $\tilde{T}_2$}
+  \scriptsize
+  Cộng dồn đóng góp dự đoán với dữ liệu quan sát được (các phần tử đối xứng):
+  \begin{align*}
+    \tilde{T}_{2,11}&=\widetilde{x_{11}^2}+x_{21}^2+x_{31}^2+\widetilde{x_{41}^2}=32{,}99+7^2+5^2+41{,}06=148{,}05\\
+    \tilde{T}_{2,12}&=\widetilde{x_{11}x_{12}}+x_{21}x_{22}+x_{31}x_{32}+\widetilde{x_{41}x_{42}}=0+7(2)+5(1)+8{,}27=27{,}27\\
+    \tilde{T}_{2,13}&=\widetilde{x_{11}x_{13}}+x_{21}x_{23}+x_{31}x_{33}+\widetilde{x_{41}x_{43}}=17{,}18+7(6)+5(2)+32=101{,}18\\
+    \tilde{T}_{2,22}&=x_{12}^2+x_{22}^2+x_{32}^2+\widetilde{x_{42}^2}=0^2+2^2+1^2+1{,}97=6{,}97\\
+    \tilde{T}_{2,23}&=x_{12}x_{13}+x_{22}x_{23}+x_{32}x_{33}+\widetilde{x_{42}x_{43}}=0(3)+2(6)+1(2)+6{,}5=20{,}50\\
+    \tilde{T}_{2,33}&=x_{13}^2+x_{23}^2+x_{33}^2+x_{43}^2=3^2+6^2+2^2+5^2=74{,}00
+  \end{align*}
+  \[
+    \tilde{T}_2=\begin{bmatrix}148{,}05&27{,}27&101{,}18\\27{,}27&6{,}97&20{,}50\\101{,}18&20{,}50&74{,}00\end{bmatrix}
+  \]
+  \normalsize Điều này hoàn tất một \textbf{bước dự đoán}.
+\end{frame}
+
+\begin{frame}{Ví dụ 5.13: Bước ước lượng}
+  \small
+  Sử dụng (5-40), ta được các ước lượng đã điều chỉnh:
+  \[
+    \tilde{\boldsymbol{\mu}}=\frac1n\tilde{T}_1=\frac14\begin{bmatrix}24{,}13\\4{,}30\\16{,}00\end{bmatrix}
+    =\begin{bmatrix}6{,}03\\1{,}08\\4{,}00\end{bmatrix}
+  \]
+  \[
+    \begin{aligned}
+    \tilde{\boldsymbol{\Sigma}}&=\frac1n\tilde{T}_2-\tilde{\boldsymbol{\mu}}\tilde{\boldsymbol{\mu}}'\\
+    &=\frac14\begin{bmatrix}148{,}05&27{,}27&101{,}18\\27{,}27&6{,}97&20{,}50\\101{,}18&20{,}50&74{,}00\end{bmatrix}
+    -\begin{bmatrix}6{,}03\\1{,}08\\4{,}00\end{bmatrix}\begin{bmatrix}6{,}03&1{,}08&4{,}00\end{bmatrix}\\
+    &=\begin{bmatrix}0{,}61&0{,}33&1{,}17\\0{,}33&0{,}59&0{,}83\\1{,}17&0{,}83&2{,}50\end{bmatrix}
+    \end{aligned}
+  \]
+  \begin{block}{Nhận xét}\footnotesize
+    $\tilde{\sigma}_{11}=0{,}61$ và $\tilde{\sigma}_{22}=0{,}59$ lớn hơn các ước lượng ban đầu (khi điền bằng trung bình mẫu); $\tilde{\sigma}_{33}$ không đổi vì không bị ảnh hưởng bởi các thành phần thiếu. Quá trình lặp lại cho đến khi $\tilde{\boldsymbol{\mu}}$, $\tilde{\boldsymbol{\Sigma}}$ về cơ bản không đổi (dễ thực hiện bằng máy tính).
+  \end{block}
+\end{frame}
+
+% ===================== 4. ELLIPSOID & LƯU Ý =====================
+\begin{frame}{5.7 Miền tin cậy sau khi dùng thuật toán EM}
+  Khi đã thu được các ước lượng cuối cùng $\hat{\boldsymbol{\mu}}$, $\hat{\boldsymbol{\Sigma}}$ và số thành phần thiếu trong $\mathbf{X}$ tương đối ít, có thể coi tập tất cả các $\boldsymbol{\mu}$ thỏa
+  \begin{equation}
+    n(\hat{\boldsymbol{\mu}}-\boldsymbol{\mu})'\hat{\boldsymbol{\Sigma}}^{-1}(\hat{\boldsymbol{\mu}}-\boldsymbol{\mu})\le\chi^2_p(\alpha)
+    \tag{5-41}
+  \end{equation}
+  là một ellipsoid tin cậy xấp xỉ $100(1-\alpha)\%$.
+
+  Các phát biểu tin cậy đồng thời được lập như Mục 5.5, nhưng thay $\overline{\mathbf{x}}$ bằng $\hat{\boldsymbol{\mu}}$ và $\mathbf{S}$ bằng $\hat{\boldsymbol{\Sigma}}$.
+\end{frame}
+
+\begin{frame}{5.7 Lưu ý quan trọng}
+  \begin{alertblock}{Lưu ý}
+    Thuật toán dự đoán--ước lượng được phát triển trên cơ sở các quan sát thành phần \textbf{bị thiếu một cách ngẫu nhiên}.
+  \end{alertblock}
+  \begin{itemize}
+    \item Nếu các giá trị bị thiếu có liên quan đến các mức phản ứng, việc xử lý theo đề xuất có thể gây sai lệch nghiêm trọng trong các quy trình ước lượng.
+    \item Thông thường, các giá trị thiếu có liên quan đến các phản ứng được đo lường. Do đó phải nghi ngờ bất kỳ phương pháp tính toán nào điền vào các giá trị như thể chúng bị mất ngẫu nhiên.
+    \item Khi có nhiều hơn một vài giá trị bị thiếu, nhà nghiên cứu bắt buộc phải tìm kiếm các nguyên nhân có hệ thống đã tạo ra chúng.
+  \end{itemize}
+\end{frame}
+
+% ===================== 5. BÀI TẬP 5.12 =====================
+\begin{frame}{Bài tập áp dụng: Bài 5.12}
+  Với dữ liệu
+  \[
+    \mathbf{X}=\begin{bmatrix}
+      3 & 6 & 0\\
+      4 & 4 & 3\\
+      - & 8 & 3\\
+      5 & - & -
+    \end{bmatrix}
+  \]
+  có các thành phần bị thiếu, hãy sử dụng thuật toán dự đoán--ước lượng trong Mục 5.7 để ước lượng $\boldsymbol{\mu}$ và $\boldsymbol{\Sigma}$. Xác định các ước lượng ban đầu, và lặp lại quá trình để tìm các \textbf{ước lượng sửa đổi đầu tiên}.
+\end{frame}
+
+\begin{frame}{Bài 5.12: Ước lượng ban đầu}
+  Trung bình mẫu ban đầu từ các quan sát có sẵn ($n=4$, $p=3$):
+  \[
+    \tilde{\mu}_1=\frac{3+4+5}{3}=4,\quad
+    \tilde{\mu}_2=\frac{6+4+8}{3}=6,\quad
+    \tilde{\mu}_3=\frac{0+3+3}{3}=2
+  \]
+  Thay giá trị thiếu bằng các trung bình này, tính hiệp phương sai với số chia $n=4$:
+  \[
+    \tilde{\boldsymbol{\mu}}=\begin{bmatrix}4\\6\\2\end{bmatrix},\qquad
+    \tilde{\boldsymbol{\Sigma}}=\begin{bmatrix}0{,}5&0&0{,}5\\0&2&0\\0{,}5&0&1{,}5\end{bmatrix}
+  \]
+\end{frame}
+
+\begin{frame}{Bài 5.12: Dự đoán cho $\mathbf{x}_3=[-,8,3]'$ (thiếu $x_{31}$)}
+  Phân hoạch phần thiếu $(1)$ và phần có sẵn $(2)$:
+  \[
+    \tilde{\mu}^{(1)}=4,\quad
+    \tilde{\boldsymbol{\mu}}^{(2)}=\begin{bmatrix}6\\2\end{bmatrix},\quad
+    \tilde{\Sigma}_{11}=0{,}5,\quad
+    \tilde{\boldsymbol{\Sigma}}_{12}=\begin{bmatrix}0&0{,}5\end{bmatrix}
+  \]
+  \[
+    \tilde{\boldsymbol{\Sigma}}_{22}=\begin{bmatrix}2&0\\0&1{,}5\end{bmatrix}
+    \;\Rightarrow\;
+    \tilde{\boldsymbol{\Sigma}}_{22}^{-1}=\begin{bmatrix}0{,}5&0\\0&2/3\end{bmatrix}
+  \]
+  \begin{align*}
+    \tilde{x}_{31}&=4+\begin{bmatrix}0&0{,}5\end{bmatrix}
+    \begin{bmatrix}0{,}5&0\\0&2/3\end{bmatrix}
+    \begin{bmatrix}8-6\\3-2\end{bmatrix}\\
+    &=4+\begin{bmatrix}0&\tfrac13\end{bmatrix}\begin{bmatrix}2\\1\end{bmatrix}
+    =4+\frac13=\frac{13}{3}\approx 4{,}333
+  \end{align*}
+\end{frame}
+
+\begin{frame}{Bài 5.12: Đóng góp của $\mathbf{x}_3$ vào $T_2$}
+  \begin{align*}
+    \widetilde{x_{31}^2}
+    &=\tilde{\Sigma}_{11}-\tilde{\boldsymbol{\Sigma}}_{12}\tilde{\boldsymbol{\Sigma}}_{22}^{-1}\tilde{\boldsymbol{\Sigma}}_{21}+\tilde{x}_{31}^2
+    =0{,}5-\begin{bmatrix}0&\tfrac13\end{bmatrix}\begin{bmatrix}0\\0{,}5\end{bmatrix}+\Big(\frac{13}{3}\Big)^2\\
+    &=0{,}5-\frac16+\frac{169}{9}=\frac{172}{9}\approx 19{,}111\\[6pt]
+    \widetilde{x_{31}x_{32}}&=\tilde{x}_{31}x_{32}=\frac{13}{3}\times 8=\frac{104}{3}\approx 34{,}667\\[6pt]
+    \widetilde{x_{31}x_{33}}&=\tilde{x}_{31}x_{33}=\frac{13}{3}\times 3=13
+  \end{align*}
+\end{frame}
+
+\begin{frame}{Bài 5.12: Dự đoán cho $\mathbf{x}_4=[5,-,-]'$ (thiếu $x_{42}$, $x_{43}$)}
+  Phần có sẵn là biến 1, phần thiếu là biến 2 và 3:
+  \[
+    \tilde{\mu}^{(2)}=4,\quad
+    \tilde{\boldsymbol{\mu}}^{(1)}=\begin{bmatrix}6\\2\end{bmatrix},\quad
+    \tilde{\Sigma}_{22}=0{,}5\Rightarrow\tilde{\Sigma}_{22}^{-1}=2
+  \]
+  \[
+    \tilde{\boldsymbol{\Sigma}}_{12}=\begin{bmatrix}0\\0{,}5\end{bmatrix},\quad
+    \tilde{\boldsymbol{\Sigma}}_{11}=\begin{bmatrix}2&0\\0&1{,}5\end{bmatrix}
+  \]
+  Dự đoán giá trị thiếu $\tilde{\mathbf{x}}_4^{(1)}$:
+  \[
+    \begin{bmatrix}\tilde{x}_{42}\\ \tilde{x}_{43}\end{bmatrix}
+    =\begin{bmatrix}6\\2\end{bmatrix}+\begin{bmatrix}0\\0{,}5\end{bmatrix}[2](5-4)
+    =\begin{bmatrix}6\\2\end{bmatrix}+\begin{bmatrix}0\\1\end{bmatrix}
+    =\begin{bmatrix}6\\3\end{bmatrix}
+  \]
+\end{frame}
+
+\begin{frame}{Bài 5.12: Đóng góp của $\mathbf{x}_4$ vào $T_2$}
+  \begin{align*}
+    \widetilde{\mathbf{x}_4^{(1)}\mathbf{x}_4^{(1)\prime}}
+    &=\begin{bmatrix}2&0\\0&1{,}5\end{bmatrix}
+    -\begin{bmatrix}0\\0{,}5\end{bmatrix}[2]\begin{bmatrix}0&0{,}5\end{bmatrix}
+    +\begin{bmatrix}6\\3\end{bmatrix}\begin{bmatrix}6&3\end{bmatrix}\\
+    &=\begin{bmatrix}2&0\\0&1\end{bmatrix}+\begin{bmatrix}36&18\\18&9\end{bmatrix}
+    =\begin{bmatrix}38&18\\18&10\end{bmatrix}
+  \end{align*}
+  Các tích chéo với giá trị đã biết:
+  \[
+    x_{41}\,[\tilde{x}_{42}\;\;\tilde{x}_{43}]=5\times\begin{bmatrix}6&3\end{bmatrix}=\begin{bmatrix}30&15\end{bmatrix}
+  \]
+\end{frame}
+
+\begin{frame}{Bài 5.12: Tính $\tilde{T}_1$}
+  \[
+    \tilde{T}_1=
+    \begin{bmatrix}3\\6\\0\end{bmatrix}+
+    \begin{bmatrix}4\\4\\3\end{bmatrix}+
+    \begin{bmatrix}13/3\\8\\3\end{bmatrix}+
+    \begin{bmatrix}5\\6\\3\end{bmatrix}
+    =\begin{bmatrix}49/3\\24\\9\end{bmatrix}
+    \approx\begin{bmatrix}16{,}333\\24\\9\end{bmatrix}
+  \]
+\end{frame}
+
+\begin{frame}{Bài 5.12: Tính $\tilde{T}_2$}
+  $\tilde{T}_2$ là tổng các ma trận đóng góp của từng quan sát:
+  {\small
+  \[
+    \mathbf{x}_1\mathbf{x}_1'=\begin{bmatrix}9&18&0\\18&36&0\\0&0&0\end{bmatrix},\quad
+    \mathbf{x}_2\mathbf{x}_2'=\begin{bmatrix}16&16&12\\16&16&12\\12&12&9\end{bmatrix}
+  \]
+  \[
+    \widetilde{\mathbf{x}_3\mathbf{x}_3'}=\begin{bmatrix}172/9&104/3&13\\104/3&64&24\\13&24&9\end{bmatrix},\quad
+    \widetilde{\mathbf{x}_4\mathbf{x}_4'}=\begin{bmatrix}25&30&15\\30&38&18\\15&18&10\end{bmatrix}
+  \]
+  }
+  \[
+    \tilde{T}_2=\begin{bmatrix}622/9&296/3&40\\296/3&154&54\\40&54&28\end{bmatrix}
+    \approx\begin{bmatrix}69{,}111&98{,}667&40\\98{,}667&154&54\\40&54&28\end{bmatrix}
+  \]
+\end{frame}
+
+\begin{frame}{Bài 5.12: Ước lượng sửa đổi đầu tiên}
+  Áp dụng (5-40) sau 1 vòng lặp: $\tilde{\boldsymbol{\mu}}^{(1)}=\tilde{T}_1/n$ và $\tilde{\boldsymbol{\Sigma}}^{(1)}=\tilde{T}_2/n-\tilde{\boldsymbol{\mu}}^{(1)}\tilde{\boldsymbol{\mu}}^{(1)\prime}$:
+  \[
+    \tilde{\boldsymbol{\mu}}^{(1)}\approx\begin{bmatrix}4{,}083\\6\\2{,}250\end{bmatrix},
+    \qquad
+    \tilde{\boldsymbol{\Sigma}}^{(1)}\approx\begin{bmatrix}0{,}604&0{,}167&0{,}813\\0{,}167&2{,}500&0\\0{,}813&0&1{,}938\end{bmatrix}
+  \]
+\end{frame}
