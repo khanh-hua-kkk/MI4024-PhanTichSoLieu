@@ -1,0 +1,234 @@
+\section[Suy luận mẫu lớn về vectơ kỳ vọng của tổng thể]{\parbox{11cm}{\raggedright Suy luận mẫu lớn về vectơ\\ kỳ vọng của tổng thể}}
+\label{hang:sec}
+
+Theo Johnson \& Wichern (2007), mục 5.5, tr.~234--238, ta có thể suy luận về kỳ vọng ngay cả khi phân phối tổng thể chưa biết. Vectơ và ma trận được in đậm, ký hiệu $\prime$ ở phía trên bên phải chỉ phép chuyển vị.
+
+% Cơ sở
+\subsection{Cơ sở lý thuyết}
+Nếu điểm số chỉ nhận hữu hạn giá trị thì giả thiết chuẩn không thể đúng hoàn toàn. Tuy vậy, với mẫu đủ lớn, mức ý nghĩa và độ tin cậy thực tế vẫn có thể gần mức danh nghĩa, kể cả với dữ liệu rời rạc (xem các bài tập 5.15--5.17). Việc chỉ giữ trung bình và hiệp phương sai mẫu có thể làm mất thông tin về phân phối. Với tổng thể chuẩn, hai thống kê này là đủ cho kỳ vọng và hiệp phương sai. Khi tổng thể gần chuẩn, cách tóm tắt này thường khai thác thông tin mẫu hiệu quả hơn.
+
+Cho $\mathbf{X}_1,\ldots,\mathbf{X}_n$ độc lập, cùng phân phối trong $\mathbb{R}^p$, có kỳ vọng $\boldsymbol{\mu}$ và ma trận hiệp phương sai hữu hạn $\boldsymbol{\Sigma}$ xác định dương. Đặt
+\[
+\bar{\mathbf{X}} = n^{-1}\sum_{j=1}^n \mathbf{X}_j, \qquad
+\mathbf{S} = (s_{ik}) = \frac{1}{n-1}\sum_{j=1}^n (\mathbf{X}_j - \bar{\mathbf{X}})(\mathbf{X}_j - \bar{\mathbf{X}})'.
+\]
+Ở đây $s_{ii}$ là phương sai mẫu, còn $s_{ik}$ với $i\ne k$ là hiệp phương sai mẫu. Ký hiệu $\bar{\mathbf{x}}$ là trung bình quan sát được. Khi dùng nghịch đảo, ta giả sử $\mathbf{S}$ khả nghịch.
+
+\begin{block}{Định lý giới hạn trung tâm đa biến}
+Với mẫu ngẫu nhiên thỏa các điều kiện trên và số chiều $p$ cố định, khi $n\to\infty$,
+\[
+\sqrt{n}(\bar{\mathbf{X}} - \boldsymbol{\mu}) \xrightarrow{d} N_p(\mathbf{0}, \boldsymbol{\Sigma}).
+\]
+Ký hiệu $\xrightarrow{d}$ biểu thị sự hội tụ theo phân phối.
+\end{block}
+
+Do $\mathbf{S}$ hội tụ theo xác suất đến $\boldsymbol{\Sigma}$, định lý Slutsky cho phép thay $\boldsymbol{\Sigma}$ bằng $\mathbf{S}$ trong dạng toàn phương chuẩn hóa. Giới hạn là tổng bình phương của $p$ biến chuẩn tắc độc lập, tức phân phối $\chi_p^2$ như trong (4-28) của sách. Cụ thể, vì $\mathbf{S}/n$ ước lượng ma trận hiệp phương sai của $\bar{\mathbf{X}}$, ta có
+\[
+(\bar{\mathbf{X}} - \boldsymbol{\mu})'(n^{-1}\mathbf{S})^{-1}(\bar{\mathbf{X}} - \boldsymbol{\mu})
+= n(\bar{\mathbf{X}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}} - \boldsymbol{\mu})
+\xrightarrow{d} \chi_p^2.
+\]
+Quy ước mọi phân vị đều tính theo đuôi phải, chẳng hạn $\Pr\{Y > \chi_p^2(\alpha)\} = \alpha$ với $Y \sim \chi_p^2$ và $0 < \alpha < 1$. Do đó
+\begin{equation}\label{hang:prob}
+P\!\left[n(\bar{\mathbf{X}} - \boldsymbol{\mu})'\mathbf{S}^{-1}(\bar{\mathbf{X}} - \boldsymbol{\mu})
+\le \chi_p^2(\alpha)\right] \doteq 1 - \alpha.
+\tag{5-31}
+\end{equation}
+Ở đây $\doteq$ chỉ đẳng thức xấp xỉ. Từ cùng một xác suất bao phủ, ta có thể xây dựng cả quy tắc kiểm định lẫn miền tin cậy.
+
+% Kiểm định
+\subsection{Kiểm định giả thuyết về vectơ kỳ vọng}
+Một vectơ tham chiếu $\boldsymbol{\mu}_0$ có phù hợp với dữ liệu hay không? Công thức \eqref{hang:prob} cho ngưỡng đánh giá khoảng cách có tính đến tương quan giữa các biến.
+
+\begin{block}{Kết quả 5.4: Kiểm định giả thuyết mẫu lớn}
+Cho $\mathbf{X}_1,\ldots,\mathbf{X}_n$ là mẫu ngẫu nhiên từ tổng thể có kỳ vọng $\boldsymbol{\mu}$ và ma trận hiệp phương sai $\boldsymbol{\Sigma}$ xác định dương. Khi $n-p$ đủ lớn, để kiểm định $H_0\colon \boldsymbol{\mu} = \boldsymbol{\mu}_0$ đối với $H_1\colon \boldsymbol{\mu} \ne \boldsymbol{\mu}_0$, bác bỏ $H_0$ ở mức ý nghĩa xấp xỉ $\alpha$ nếu
+\[
+n(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0) > \chi_p^2(\alpha).
+\]
+\end{block}
+
+Dưới $H_0$, xác suất bác bỏ xấp xỉ $\alpha$ theo \eqref{hang:prob}. Để thấy mối liên hệ với kiểm định Hotelling, xét trường hợp tổng thể chuẩn đa biến và $n>p$. Theo công thức (5-7) của Johnson \& Wichern, ta bác bỏ $H_0$ ở mức $\alpha$ nếu
+\begin{equation}
+T^2 = n(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)
+> \frac{(n-1)p}{n-p}F_{p,n-p}(\alpha).
+\tag{5-7}
+\end{equation}
+Hai kiểm định dùng cùng thống kê $T^2$. Điểm khác nhau nằm ở giá trị tới hạn. Khi $n$ lớn so với $p$, hai ngưỡng gần nhau vì
+\[
+\frac{(n-1)p}{n-p}F_{p,n-p}(\alpha) \approx \chi_p^2(\alpha).
+\]
+Thật vậy, với $p$ cố định, $(n-1)/(n-p) \to 1$. Nếu $Y_n$ có phân phối $F$ với $p$ và $n-p$ bậc tự do thì $pY_n \xrightarrow{d} \chi_p^2$, nên $pF_{p,n-p}(\alpha) \to \chi_p^2(\alpha)$. Có thể đối chiếu các phân vị trong Bảng 3 và 4 ở phụ lục sách.
+
+% Hình chiếu
+\subsection{Miền tin cậy và khoảng tin cậy đồng thời}
+Tập các giá trị không bị bác bỏ trong Kết quả 5.4 là miền elipxoit
+\[
+E = \left\{\mathbf{m} : n(\bar{\mathbf{x}} - \mathbf{m})'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \mathbf{m}) \le c^2\right\}, \qquad c = \sqrt{\chi_p^2(\alpha)}.
+\]
+Theo \eqref{hang:prob}, miền ngẫu nhiên tương ứng bao phủ $\boldsymbol{\mu}$ với xác suất xấp xỉ $1-\alpha$. Ta chiếu miền này để đọc kết quả theo từng hướng.
+
+\begin{block}{Kết quả 5.5: Khoảng tin cậy đồng thời}
+Cho $\mathbf{X}_1,\ldots,\mathbf{X}_n$ là mẫu ngẫu nhiên từ tổng thể có kỳ vọng $\boldsymbol{\mu}$ và ma trận hiệp phương sai $\boldsymbol{\Sigma}$ xác định dương. Khi $n-p$ đủ lớn, với xác suất xấp xỉ $1-\alpha$, khoảng
+\[
+\mathbf{a}'\bar{\mathbf{X}} \pm \sqrt{\chi_p^2(\alpha)}\sqrt{\frac{\mathbf{a}'\mathbf{S}\mathbf{a}}{n}}
+\]
+chứa $\mathbf{a}'\boldsymbol{\mu}$ đồng thời với mọi $\mathbf{a} \in \mathbb{R}^p$.
+\end{block}
+
+Ký hiệu $u \pm h$ chỉ đoạn $[u-h, u+h]$. Khi chỉ xét từng thành phần, ta thu được các khoảng tin cậy đồng thời ở mức danh nghĩa $100(1-\alpha)\%$ sau đây:
+\[
+\begin{array}{rcl}
+\displaystyle \bar{x}_1 \pm \sqrt{\chi_p^2(\alpha)}\sqrt{\frac{s_{11}}{n}} & \text{chứa} & \mu_1 \\[8pt]
+\displaystyle \bar{x}_2 \pm \sqrt{\chi_p^2(\alpha)}\sqrt{\frac{s_{22}}{n}} & \text{chứa} & \mu_2 \\
+\vdots & & \vdots \\
+\displaystyle \bar{x}_p \pm \sqrt{\chi_p^2(\alpha)}\sqrt{\frac{s_{pp}}{n}} & \text{chứa} & \mu_p
+\end{array}
+\]
+Với mỗi cặp $(\mu_i,\mu_k)$, $1 \le i < k \le p$, miền tin cậy tương ứng là elip có tâm $(\bar{x}_i,\bar{x}_k)$ gồm cả phần bên trong, xác định bởi
+\[
+n\begin{bmatrix}\bar{x}_i - \mu_i & \bar{x}_k - \mu_k\end{bmatrix}
+\begin{bmatrix}s_{ii} & s_{ik}\\ s_{ik} & s_{kk}\end{bmatrix}^{-1}
+\begin{bmatrix}\bar{x}_i - \mu_i\\ \bar{x}_k - \mu_k\end{bmatrix}
+\le \chi_p^2(\alpha).
+\]
+
+\paragraph{Chứng minh.}
+Áp dụng Kết quả 5A.1 của sách với $\mathbf{A} = \mathbf{S}/n$ và $c^2 = \chi_p^2(\alpha)$. Bất đẳng thức Cauchy--Schwarz cho
+\[
+\left|\mathbf{a}'(\mathbf{m} - \bar{\mathbf{x}})\right|
+\le \sqrt{\mathbf{a}'\mathbf{A}\mathbf{a}}\sqrt{(\mathbf{m} - \bar{\mathbf{x}})'\mathbf{A}^{-1}(\mathbf{m} - \bar{\mathbf{x}})}.
+\]
+Với $\mathbf{a} \ne \mathbf{0}$, hai đầu mút đạt được khi $\mathbf{m} - \bar{\mathbf{x}} = \pm c\mathbf{A}\mathbf{a}/\sqrt{\mathbf{a}'\mathbf{A}\mathbf{a}}$. Ngược lại, chọn $\mathbf{a} = \mathbf{A}^{-1}(\mathbf{m} - \bar{\mathbf{x}})$ cho thấy thỏa mọi khoảng tương đương với $\mathbf{m} \in E$. Vì vậy mức đồng thời cho mọi hướng là mức trong \eqref{hang:prob}.
+
+Đặt $\mathbf{a}' = [0,\ldots,0,1,0,\ldots,0]$, tức chọn vectơ đơn vị $\mathbf{e}_i$ có thành phần thứ $i$ bằng $1$ và các thành phần khác bằng $0$ để được khoảng từng tọa độ. Theo Kết quả 5A.2, phép chiếu với $\mathbf{U} = [\mathbf{e}_i,\mathbf{e}_k]$ thay $\mathbf{A}$ bằng $\mathbf{U}'\mathbf{A}\mathbf{U}$ và giữ nguyên $c^2$, cho elip đã nêu. \hfill$\square$
+
+\medskip
+Bậc tự do vẫn là $p$ vì tất cả các hình chiếu cùng xuất phát từ một miền $p$ chiều. Chỉ xét một cặp định trước thì có thể lập miền riêng với $\chi_2^2(\alpha)$. Khi chỉ giữ một số hình chiếu, xác suất bao phủ đồng thời có thể cao hơn mức của miền gốc.
+
+% Thực hành
+\subsection{Lưu ý thực hành}
+\paragraph{Khi nào cỡ mẫu đủ lớn?}
+Với $p=1$ hoặc $2$, khoảng 30 đến 50 quan sát thường được coi là mẫu lớn. Khi $p$ tăng, cần nhiều quan sát hơn để ước lượng ổn định ma trận hiệp phương sai. Chẳng hạn, $(p,n)=(2,50)$ và $(52,100)$ cùng có $n-p=48$ nhưng chất lượng xấp xỉ có thể rất khác nhau.
+
+\paragraph{Kiểm tra phân phối và ngoại lai.}
+Cần xem đồ thị phân vị Q--Q của từng biến, khảo sát các cặp biến và kiểm tra quan sát ngoại lai. Sai lệch nhẹ đến vừa so với chuẩn thường ít ảnh hưởng khi mẫu lớn. Đuôi rất nặng hoặc độ lệch lớn có thể khiến xác suất bác bỏ sai khác xa $\alpha$. Khi đó nên cân nhắc biến đổi dữ liệu hoặc phương pháp bền vững, đồng thời kiểm tra đại lượng kỳ vọng còn phù hợp với câu hỏi ban đầu hay không. Có trường hợp cả hai kết quả trên chỉ hữu ích với mẫu rất lớn.
+
+% Ứng dụng
+\subsection{Ví dụ và so sánh các phương pháp lập khoảng}
+
+\begin{block}{Ví dụ 5.7: Năng khiếu âm nhạc của học sinh Phần Lan}
+Để xây dựng chuẩn đánh giá năng khiếu âm nhạc, một nhà giáo dục khảo sát hàng nghìn học sinh Phần Lan. Bảng~\ref{hang:b0} tóm tắt điểm của 96 học sinh lớp 12 trong nghiên cứu này. Hãy lập các khoảng tin cậy đồng thời $90\%$ cho bảy trung bình và đánh giá một bộ điểm tham chiếu.
+\end{block}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Điểm năng khiếu âm nhạc của 96 học sinh lớp 12 Phần Lan}\label{hang:b0}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|}\hline
+ & \multicolumn{2}{c|}{Điểm thô} \\ \cline{2-3}
+Biến & Trung bình $(\bar{x}_i)$ & Độ lệch chuẩn $(\sqrt{s_{ii}})$ \\ \hline
+$X_1$ Giai điệu & 28.1 & 5.76 \\ \hline
+$X_2$ Hòa âm & 26.6 & 5.85 \\ \hline
+$X_3$ Nhịp độ & 35.4 & 3.82 \\ \hline
+$X_4$ Nhịp phách & 34.2 & 5.12 \\ \hline
+$X_5$ Ngắt câu & 23.6 & 3.76 \\ \hline
+$X_6$ Sự cân bằng & 22.0 & 3.93 \\ \hline
+$X_7$ Phong cách & 22.7 & 4.03 \\ \hline
+\multicolumn{3}{|l|}{\footnotesize Nguồn dữ liệu của V. Sell, dẫn theo Johnson \& Wichern (2007), tr.~236.} \\ \hline
+\end{tabular}
+\end{table}
+
+\paragraph{Lời giải.}
+Giả sử mẫu ngẫu nhiên thỏa các điều kiện của Kết quả 5.5. Với $n=96$, $p=7$ và $n-p=89$, ta dùng xấp xỉ mẫu lớn như trong sách. Lấy $\alpha=0.10$, tra được $\chi_7^2(0.10) \approx 12.02$. Các khoảng cần tìm có dạng
+\[
+\bar{x}_i \pm \sqrt{\chi_7^2(0.10)}\sqrt{\frac{s_{ii}}{96}}, \qquad i = 1,2,\ldots,7.
+\]
+Thay số từ Bảng~\ref{hang:b0} và làm tròn các cận đến hai chữ số thập phân, ta có
+\[
+\begin{aligned}
+28.1 \pm \sqrt{12.02}\,\frac{5.76}{\sqrt{96}} &\quad\text{chứa }\mu_1, \qquad & 26.06 &\le \mu_1 \le 30.14 \\[4pt]
+26.6 \pm \sqrt{12.02}\,\frac{5.85}{\sqrt{96}} &\quad\text{chứa }\mu_2, \qquad & 24.53 &\le \mu_2 \le 28.67 \\[4pt]
+35.4 \pm \sqrt{12.02}\,\frac{3.82}{\sqrt{96}} &\quad\text{chứa }\mu_3, \qquad & 34.05 &\le \mu_3 \le 36.75 \\[4pt]
+34.2 \pm \sqrt{12.02}\,\frac{5.12}{\sqrt{96}} &\quad\text{chứa }\mu_4, \qquad & 32.39 &\le \mu_4 \le 36.01 \\[4pt]
+23.6 \pm \sqrt{12.02}\,\frac{3.76}{\sqrt{96}} &\quad\text{chứa }\mu_5, \qquad & 22.27 &\le \mu_5 \le 24.93 \\[4pt]
+22.0 \pm \sqrt{12.02}\,\frac{3.93}{\sqrt{96}} &\quad\text{chứa }\mu_6, \qquad & 20.61 &\le \mu_6 \le 23.39 \\[4pt]
+22.7 \pm \sqrt{12.02}\,\frac{4.03}{\sqrt{96}} &\quad\text{chứa }\mu_7, \qquad & 21.27 &\le \mu_7 \le 24.13.
+\end{aligned}
+\]
+Giả sử từ một khảo sát trên học sinh Mỹ, nhà nghiên cứu đề xuất bộ điểm tham chiếu
+\[
+\boldsymbol{\mu}_0' = [31, 27, 34, 31, 23, 22, 22].
+\]
+Điểm giai điệu $31 > 30.14$, nhịp độ $34 < 34.05$ và nhịp phách $31 < 32.39$ đều nằm ngoài khoảng tương ứng. Bốn giá trị còn lại nằm trong khoảng. Chỉ cần một tọa độ nằm ngoài hình chiếu đã suy ra $\boldsymbol{\mu}_0 \notin E$. Vì vậy ta bác bỏ giả thuyết về toàn bộ vectơ ở mức xấp xỉ $10\%$. Bảng chỉ cho các độ lệch chuẩn nên không đủ để tính trực tiếp giá trị $T^2$.
+
+Để so sánh các khoảng trên cùng bộ dữ liệu, ta xét lần lượt trường hợp chỉ cần ước lượng một trung bình, cả bảy trung bình và mọi tổ hợp tuyến tính của chúng. Viết khoảng dưới dạng $\bar{x}_i \pm k\sqrt{s_{ii}/n}$.
+
+\begin{itemize}
+\item \textbf{Khoảng đơn lẻ.} Nếu chỉ quan tâm một trung bình định trước, dùng phân vị chuẩn tắc $k = z(\alpha/2)$:
+\[
+\bar{x}_i - z\!\left(\frac{\alpha}{2}\right)\sqrt{\frac{s_{ii}}{n}}
+\le \mu_i \le
+\bar{x}_i + z\!\left(\frac{\alpha}{2}\right)\sqrt{\frac{s_{ii}}{n}},
+\qquad i = 1,2,\ldots,p.
+\]
+Mức của từng khoảng không tự động là mức chung cho cả họ.
+
+\item \textbf{Khoảng Bonferroni.} Nếu cần đồng thời $p$ trung bình, phương pháp Bonferroni phân bổ xác suất sai $\alpha/p$ cho mỗi khoảng hai phía, nên $k = z(\alpha/(2p))$:
+\[
+\bar{x}_i - z\!\left(\frac{\alpha}{2p}\right)\sqrt{\frac{s_{ii}}{n}}
+\le \mu_i \le
+\bar{x}_i + z\!\left(\frac{\alpha}{2p}\right)\sqrt{\frac{s_{ii}}{n}},
+\qquad i = 1,2,\ldots,p.
+\]
+Theo bất đẳng thức hợp, xác suất bỏ sót ít nhất một trung bình không vượt quá tổng các xác suất sai. Tổng này xấp xỉ $\alpha$.
+
+\item \textbf{Khoảng hình chiếu.} Nếu cần cả những tổ hợp chọn sau khi xem dữ liệu, dùng hình chiếu với $k = c$ để bảo đảm cho mọi hướng.
+\end{itemize}
+
+Áp dụng cho dữ liệu âm nhạc ở mức $95\%$, ba hệ số lần lượt là $z(0.025) = 1.96$, $z(0.025/7) = 2.69$ và $\sqrt{\chi_7^2(0.05)} = \sqrt{14.07}$. Độ rộng bằng $2k\sqrt{s_{ii}/96}$. Với giai điệu, ta được lần lượt $2.30448$, $3.16278$ và $4.41026$ sau khi làm tròn.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Các khoảng $95\%$ dùng phân vị chuẩn và khi bình phương}\label{hang:b1}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+ & \multicolumn{2}{c|}{Đơn lẻ} & \multicolumn{2}{c|}{Bonferroni} & \multicolumn{2}{c|}{Hình chiếu} \\ \cline{2-7}
+Biến & Dưới & Trên & Dưới & Trên & Dưới & Trên \\ \hline
+$X_1$ Giai điệu & 26.95 & 29.25 & 26.52 & 29.68 & 25.90 & 30.30 \\ \hline
+$X_2$ Hòa âm & 25.43 & 27.77 & 24.99 & 28.21 & 24.36 & 28.84 \\ \hline
+$X_3$ Nhịp độ & 34.64 & 36.16 & 34.35 & 36.45 & 33.94 & 36.86 \\ \hline
+$X_4$ Nhịp phách & 33.18 & 35.22 & 32.79 & 35.61 & 32.24 & 36.16 \\ \hline
+$X_5$ Ngắt câu & 22.85 & 24.35 & 22.57 & 24.63 & 22.16 & 25.04 \\ \hline
+$X_6$ Sự cân bằng & 21.21 & 22.79 & 20.92 & 23.08 & 20.50 & 23.50 \\ \hline
+$X_7$ Phong cách & 21.89 & 23.51 & 21.59 & 23.81 & 21.16 & 24.24 \\ \hline
+\end{tabular}
+\end{table}
+
+Nếu giữ phân vị Student và Fisher của phương pháp chuẩn, thay ba hệ số trên lần lượt bằng
+\[
+t_{95}(0.025) = 1.99, \qquad t_{95}(0.025/7) = 2.75, \qquad
+\sqrt{\frac{95 \cdot 7}{89}F_{7,89}(0.05)} \approx \sqrt{\frac{95 \cdot 7}{89}\,2.11},
+\]
+với $F_{7,89}(0.05) = 2.11$. Các phân vị ở đây đều lấy gần đúng theo sách.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Các khoảng $95\%$ dùng phân vị Student và Fisher}\label{hang:b2}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+ & \multicolumn{2}{c|}{Đơn lẻ} & \multicolumn{2}{c|}{Bonferroni} & \multicolumn{2}{c|}{Hình chiếu} \\ \cline{2-7}
+Biến & Dưới & Trên & Dưới & Trên & Dưới & Trên \\ \hline
+$X_1$ Giai điệu & 26.93 & 29.27 & 26.48 & 29.72 & 25.76 & 30.44 \\ \hline
+$X_2$ Hòa âm & 25.41 & 27.79 & 24.96 & 28.24 & 24.23 & 28.97 \\ \hline
+$X_3$ Nhịp độ & 34.63 & 36.17 & 34.33 & 36.47 & 33.85 & 36.95 \\ \hline
+$X_4$ Nhịp phách & 33.16 & 35.24 & 32.76 & 35.64 & 32.12 & 36.28 \\ \hline
+$X_5$ Ngắt câu & 22.84 & 24.36 & 22.54 & 24.66 & 22.07 & 25.13 \\ \hline
+$X_6$ Sự cân bằng & 21.20 & 22.80 & 20.90 & 23.10 & 20.41 & 23.59 \\ \hline
+$X_7$ Phong cách & 21.88 & 23.52 & 21.57 & 23.83 & 21.07 & 24.33 \\ \hline
+\end{tabular}
+\end{table}
+
+Trong Bảng~\ref{hang:b1} và Bảng~\ref{hang:b2}, khoảng đơn lẻ ngắn nhất. Nếu chỉ cần bảy trung bình, Bonferroni cho khoảng hẹp hơn hình chiếu. Khi thay bằng $t$ và $F$, mọi khoảng tương ứng trong ví dụ đều rộng hơn, thường chỉ khác ở hàng phần mười hoặc phần trăm tại mỗi đầu mút. Nhiều nhà thống kê giữ cách tính thận trọng này vì khi $n$ tăng với $p$ cố định, phân vị $t$ tiến đến phân vị chuẩn và $\frac{(n-1)p}{n-p}F_{p,n-p}(\alpha)$ tiến đến phân vị khi bình phương. Với tổng thể chưa biết dạng phân phối, cách thay này vẫn là xấp xỉ.
+
+\paragraph{Ghi chú đối chiếu.}
+Hai bảng giữ nguyên các cận in ở trang 238. Nếu tính trực tiếp từ các phân vị và độ lệch chuẩn đã làm tròn, mỗi cận lệch $0.01$ ở năm khoảng. Cụ thể, Bảng~\ref{hang:b1} có khoảng hình chiếu của $X_1$ là $[25.89,30.31]$ khi tính lại. Trong Bảng~\ref{hang:b2}, khoảng đơn lẻ của $X_3$ tính lại là $[34.62,36.18]$, còn các khoảng hình chiếu của $X_1,X_4,X_5$ lần lượt là $[25.77,30.43]$, $[32.13,36.27]$ và $[22.08,25.12]$. Các sai khác này không làm thay đổi nhận xét trên.
