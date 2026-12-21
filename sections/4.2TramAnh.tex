@@ -1,0 +1,464 @@
+% =====================================================================
+%  PHẦN CỦA TRÂM ANH: Mục 4.2 - Các phát biểu tin cậy đồng thời
+%  Tương ứng Mục 5.4 (phần 2) -- Johnson & Wichern, Applied Multivariate
+%  Statistical Analysis (6th ed.).
+% =====================================================================
+
+\subsection{Các phát biểu tin cậy đồng thời}
+\label{subsec:TramAnh-dongthoi}
+
+\noindent\hspace*{\parindent}Giả sử vectơ ngẫu nhiên $\mathbf{X}$ tuân theo phân phối chuẩn nhiều chiều
+$N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$. Lập một tổ hợp tuyến tính bất kỳ
+của các thành phần trong $\mathbf{X}$:
+\[
+  Z = a_1 X_1 + a_2 X_2 + \cdots + a_p X_p = \mathbf{a}'\mathbf{X}.
+\]
+\indent Kỳ vọng và phương sai của $Z$ lần lượt là
+\[
+  \mu_Z = E(Z) = \mathbf{a}'\boldsymbol{\mu}, \qquad
+  \sigma_Z^2 = \operatorname{Var}(Z) = \mathbf{a}'\boldsymbol{\Sigma}\mathbf{a}.
+\]
+\indent Từ Kết quả 4.2, ta có $Z \sim N(\mathbf{a}'\boldsymbol{\mu},
+\mathbf{a}'\boldsymbol{\Sigma}\mathbf{a})$.
+
+Nếu có một mẫu ngẫu nhiên $\mathbf{X}_1, \mathbf{X}_2, \ldots, \mathbf{X}_n$
+lấy từ tổng thể $N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$, một mẫu tương ứng
+của các biến $Z$ có thể được tạo ra bằng cách lấy các tổ hợp tuyến tính, do đó:
+\[
+  Z_j = \mathbf{a}'\mathbf{X}_j, \qquad j = 1, 2, \ldots, n.
+\]
+\indent Trung bình mẫu và phương sai mẫu của các giá trị $z_1, z_2, \ldots, z_n$:
+\[
+  \bar{z} = \mathbf{a}'\bar{\mathbf{x}} \qquad \text{và} \qquad
+  s_z^2 = \mathbf{a}'\mathbf{S}\mathbf{a},
+\]
+($\bar{\mathbf{x}}$ và $\mathbf{S}$ lần lượt là vectơ trung bình mẫu và
+ma trận hiệp phương sai mẫu của các $\mathbf{x}_j$.)
+
+Với $\mathbf{a}$ cố định và $\sigma_z^2$ chưa biết, một khoảng tin cậy
+$100(1-\alpha)\%$ cho $\mu_Z = \mathbf{a}'\boldsymbol{\mu}$ dựa trên tỷ số $t$
+của Student là:
+\begin{equation}
+  t = \frac{\bar{z} - \mu_Z}{s_z / \sqrt{n}}
+    = \frac{\sqrt{n}\,(\mathbf{a}'\bar{\mathbf{x}} - \mathbf{a}'\boldsymbol{\mu})}
+           {\sqrt{\mathbf{a}'\mathbf{S}\mathbf{a}}}
+  \tag{5-20}\label{eq:5-20}
+\end{equation}
+\indent Từ đó:
+\[
+  \bar{z} - t_{n-1}(\alpha/2)\frac{s_z}{\sqrt{n}}
+  \;\le\; \mu_Z \;\le\;
+  \bar{z} + t_{n-1}(\alpha/2)\frac{s_z}{\sqrt{n}},
+\]
+\indent Hoặc:
+\begin{equation}
+  \begin{aligned}
+    \mathbf{a}'\bar{\mathbf{x}}
+    - t_{n-1}(\alpha/2)\frac{\sqrt{\mathbf{a}'\mathbf{S}\mathbf{a}}}{\sqrt{n}}
+    &\;\le\; \mathbf{a}'\boldsymbol{\mu}
+    &\;\le\; \mathbf{a}'\bar{\mathbf{x}}
+    + t_{n-1}(\alpha/2)\frac{\sqrt{\mathbf{a}'\mathbf{S}\mathbf{a}}}{\sqrt{n}}
+  \end{aligned}
+  \tag{5-21}\label{eq:5-21}
+\end{equation}
+
+Cho trước tập dữ liệu $\mathbf{x}_1, \ldots, \mathbf{x}_n$ và vectơ $\mathbf{a}$
+cụ thể, khoảng tin cậy trong \eqref{eq:5-21} thỏa mãn điều kiện:
+\[
+  |t| = \left| \frac{\sqrt{n}\,(\mathbf{a}'\bar{\mathbf{x}} - \mathbf{a}'\boldsymbol{\mu})}
+                    {\sqrt{\mathbf{a}'\mathbf{S}\mathbf{a}}} \right|
+  \le t_{n-1}(\alpha/2).
+\]
+\indent Bình phương hai vế, ta thu được:
+\begin{equation}
+  t^2 = \frac{n(\mathbf{a}'\bar{\mathbf{x}} - \mathbf{a}'\boldsymbol{\mu})^2}
+             {\mathbf{a}'\mathbf{S}\mathbf{a}}
+      = \frac{n\bigl(\mathbf{a}'(\bar{\mathbf{x}} - \boldsymbol{\mu})\bigr)^2}
+             {\mathbf{a}'\mathbf{S}\mathbf{a}}
+  \le t_{n-1}^2(\alpha/2)
+  \tag{5-22}\label{eq:5-22}
+\end{equation}
+
+Xét các giá trị của $\mathbf{a}$ mà tại đó $t^2 \le c^2$:
+\[
+  \max_{\mathbf{a}} t^2
+  = \max_{\mathbf{a}}
+    \frac{n\bigl(\mathbf{a}'(\bar{\mathbf{x}} - \boldsymbol{\mu})\bigr)^2}
+         {\mathbf{a}'\mathbf{S}\mathbf{a}}.
+\]
+\indent Áp dụng Bổ đề Cực đại hóa (2-50) với $\mathbf{x} = \mathbf{a}$,
+$\mathbf{d} = (\bar{\mathbf{x}} - \boldsymbol{\mu})$ và $\mathbf{B} = \mathbf{S}$:
+\begin{equation}
+  \max_{\mathbf{a}} t^2
+  = n \left[ \max_{\mathbf{a}}
+    \frac{\bigl(\mathbf{a}'(\bar{\mathbf{x}} - \boldsymbol{\mu})\bigr)^2}
+         {\mathbf{a}'\mathbf{S}\mathbf{a}} \right]
+  = n(\bar{\mathbf{x}} - \boldsymbol{\mu})'\mathbf{S}^{-1}
+    (\bar{\mathbf{x}} - \boldsymbol{\mu})
+  = T^2
+  \tag{5-23}\label{eq:5-23}
+\end{equation}
+Cực đại đạt được khi $\mathbf{a}$ tỉ lệ thuận với
+$\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu})$.
+
+\begin{block}{Kết quả 5.3}
+  Giả sử $\mathbf{X}_1, \mathbf{X}_2, \ldots, \mathbf{X}_n$ là một mẫu ngẫu
+  nhiên từ tổng thể $N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ với
+  $\boldsymbol{\Sigma}$ xác định dương. Khi đó, đồng thời cho tất cả các
+  vectơ $\mathbf{a}$, khoảng:
+  \[
+    \begin{aligned}
+      \Biggl(
+        &\mathbf{a}'\bar{\mathbf{X}}
+         - \sqrt{\frac{p(n-1)}{n(n-p)}\,F_{p,n-p}(\alpha)\,\mathbf{a}'\mathbf{S}\mathbf{a}}\,,
+        &\mathbf{a}'\bar{\mathbf{X}}
+         + \sqrt{\frac{p(n-1)}{n(n-p)}\,F_{p,n-p}(\alpha)\,\mathbf{a}'\mathbf{S}\mathbf{a}}
+      \,\Biggr)
+    \end{aligned}
+  \]
+  chứa $\mathbf{a}'\boldsymbol{\mu}$ với xác suất $1 - \alpha$.
+\end{block}
+
+\noindent\textbf{Chứng minh:} Từ \eqref{eq:5-23}, với mọi vectơ $\mathbf{a}$,
+ta có chuỗi biến đổi tương đương:
+\[
+  \begin{aligned}
+    T^2 \le c^2
+    &\iff \frac{n(\mathbf{a}'\bar{\mathbf{x}} - \mathbf{a}'\boldsymbol{\mu})^2}
+               {\mathbf{a}'\mathbf{S}\mathbf{a}} \le c^2 \quad \forall \mathbf{a} \\
+    &\iff \mathbf{a}'\bar{\mathbf{x}} - c\sqrt{\frac{\mathbf{a}'\mathbf{S}\mathbf{a}}{n}}
+          \;\le\; \mathbf{a}'\boldsymbol{\mu} \;\le\;
+          \mathbf{a}'\bar{\mathbf{x}} + c\sqrt{\frac{\mathbf{a}'\mathbf{S}\mathbf{a}}{n}}
+          \quad \forall \mathbf{a}.
+  \end{aligned}
+\]
+Chọn $c^2 = \dfrac{p(n-1)}{n-p} F_{p,n-p}(\alpha)$, ta thu được các khoảng $T^2$
+đồng thời chứa $\mathbf{a}'\boldsymbol{\mu}$ với xác suất
+$1 - \alpha = P(T^2 \le c^2)$. 
+
+Bằng cách chọn các vectơ $\mathbf{a}$ thích hợp, ta thu được các ứng dụng của Kết quả 5.3:
+\begin{itemize}
+  \item Khoảng tin cậy đồng thời cho các trung bình thành phần: \\
+        Lần lượt chọn $\mathbf{a}' = [1, 0, \ldots, 0]$, $[0, 1, \ldots, 0]$,
+        \ldots, $[0, 0, \ldots, 1]$\\
+        Đặt $c = \sqrt{\dfrac{p(n-1)}{n-p} F_{p,n-p}(\alpha)}$, ta có:
+        \begin{equation}
+          \begin{aligned}
+            \bar{x}_1 - c\sqrt{\frac{s_{11}}{n}} &\;\le\; \mu_1 \;\le\;
+            \bar{x}_1 + c\sqrt{\frac{s_{11}}{n}} \\
+            \bar{x}_2 - c\sqrt{\frac{s_{22}}{n}} &\;\le\; \mu_2 \;\le\;
+            \bar{x}_2 + c\sqrt{\frac{s_{22}}{n}} \\
+            &\;\;\vdots \\
+            \bar{x}_p - c\sqrt{\frac{s_{pp}}{n}} &\;\le\; \mu_p \;\le\;
+            \bar{x}_p + c\sqrt{\frac{s_{pp}}{n}}
+          \end{aligned}
+          \tag{5-24}\label{eq:5-24}
+        \end{equation}
+
+  \item Khoảng tin cậy cho hiệu các trung bình $(\mu_i - \mu_k)$: \\
+        Chọn $\mathbf{a}' = [0, \ldots, a_i, \ldots, a_k, \ldots, 0]$ với
+        $a_i = 1$, $a_k = -1$, suy ra
+        $\mathbf{a}'\mathbf{S}\mathbf{a} = s_{ii} - 2s_{ik} + s_{kk}$:
+        \begin{equation}
+          \begin{aligned}
+            (\bar{x}_i - \bar{x}_k)
+            &- \sqrt{\frac{p(n-1)}{n-p} F_{p,n-p}(\alpha)}
+               \sqrt{\frac{s_{ii} - 2s_{ik} + s_{kk}}{n}} \\
+            &\le \mu_i - \mu_k \le
+            (\bar{x}_i - \bar{x}_k)
+            + \sqrt{\frac{p(n-1)}{n-p} F_{p,n-p}(\alpha)}
+              \sqrt{\frac{s_{ii} - 2s_{ik} + s_{kk}}{n}}
+          \end{aligned}
+          \tag{5-25}\label{eq:5-25}
+        \end{equation}
+
+  \item Elip tin cậy đồng thời cho cặp $(\mu_i, \mu_k)$:
+        \begin{equation}
+          n \begin{bmatrix} \bar{x}_i - \mu_i & \bar{x}_k - \mu_k \end{bmatrix}
+          \begin{bmatrix} s_{ii} & s_{ik} \\ s_{ik} & s_{kk} \end{bmatrix}^{-1}
+          \begin{bmatrix} \bar{x}_i - \mu_i \\ \bar{x}_k - \mu_k \end{bmatrix}
+          \le \frac{p(n-1)}{n-p} F_{p,n-p}(\alpha)
+          \tag{5-26}\label{eq:5-26}
+        \end{equation}
+\end{itemize}
+
+\begin{block}{Ví dụ minh họa 5.4}
+  Xét bộ dữ liệu bức xạ lò vi sóng đã biến đổi với kích thước mẫu $n = 42$,
+  số biến $p = 2$ và độ tin cậy $95\%$ ($\alpha = 0{,}05$). Các thống kê mẫu là:
+  \[
+    \bar{x}_1 = 0{,}564, \quad s_{11} = 0{,}0144; \qquad
+    \bar{x}_2 = 0{,}603, \quad s_{22} = 0{,}0146.
+  \]
+  Tính các khoảng tin cậy đồng thời $T^2$ $95\%$ cho $\mu_1, \mu_2$ và minh họa
+  mối liên hệ hình học với elip tin cậy.
+\end{block}
+
+\noindent\textbf{Lời giải:} Với $F_{2,40}(0{,}05) = 3{,}23$, ta có hệ số tới hạn:
+\[
+  \sqrt{\frac{p(n-1)}{n-p} F_{p,n-p}(\alpha)}
+  = \sqrt{\frac{2(41)}{40}(3{,}23)} \approx 2{,}574.
+\]
+Áp dụng \eqref{eq:5-24}, các khoảng $T^2$ $95\%$ cho $\mu_1$ và $\mu_2$ là:
+\begin{align*}
+  \bar{x}_1 \pm \sqrt{\frac{p(n-1)}{n-p} F_{p,n-p}(\alpha)}\sqrt{\frac{s_{11}}{n}}
+  &= 0{,}564 \pm 2{,}574\sqrt{\frac{0{,}0144}{42}} \\
+  &= 0{,}564 \pm 0{,}048 \quad \text{hay} \quad (0{,}516;\, 0{,}612), \\[4pt]
+  \bar{x}_2 \pm \sqrt{\frac{p(n-1)}{n-p} F_{p,n-p}(\alpha)}\sqrt{\frac{s_{22}}{n}}
+  &= 0{,}603 \pm 2{,}574\sqrt{\frac{0{,}0146}{42}} \\
+  &= 0{,}603 \pm 0{,}048 \quad \text{hay} \quad (0{,}555;\, 0{,}651).
+\end{align*}
+Minh họa hình học cho thấy các khoảng $T^2$ đồng thời chính là hình chiếu của
+elip tin cậy $95\%$ lên các trục tọa độ $\mu_1$ và $\mu_2$
+(Hình~\ref{fig:TramAnh-hinh52}). 
+
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.75\textwidth,
+      height=7cm,
+      axis lines=left,
+      axis line style={->},
+      tick align=outside,
+      xmin=0.495, xmax=0.635,
+      ymin=0.54, ymax=0.665,
+      xtick={0.500, 0.552, 0.604},
+      xticklabels={0.500, 0.552, 0.604},
+      extra x ticks={0.516, 0.612},
+      extra x tick labels={0.516, 0.612},
+      extra x tick style={tick label style={yshift=-1.2em}},
+      ytick={0.54, 0.555, 0.58, 0.62, 0.651, 0.66},
+      yticklabels={0.54, 0.555, 0.58, 0.62, 0.651, 0.66},
+      xlabel={$\mu_1$},
+      ylabel={$\mu_2$},
+      every axis x label/.style={at={(ticklabel* cs:1.02)}, anchor=west},
+      every axis y label/.style={at={(ticklabel* cs:1.02)}, anchor=south},
+    ]
+      % Elip tin cậy 95% (tham số hóa Cholesky từ ma trận S)
+      \addplot[domain=0:360, samples=120, smooth, blue, thick]
+        ({0.564 + 0.04766*cos(x)}, {0.603 + 0.03870*cos(x) + 0.02835*sin(x)});
+
+      % Đường gióng hình chiếu lên hai trục
+      \draw[dashed, gray] (axis cs:0.516, 0.54) -- (axis cs:0.516, 0.651);
+      \draw[dashed, gray] (axis cs:0.612, 0.54) -- (axis cs:0.612, 0.651);
+      \draw[dashed, gray] (axis cs:0.495, 0.555) -- (axis cs:0.612, 0.555);
+      \draw[dashed, gray] (axis cs:0.495, 0.651) -- (axis cs:0.612, 0.651);
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Các khoảng $T^2$ đồng thời dưới dạng hình chiếu của elip tin cậy trên các trục.}
+  \label{fig:TramAnh-hinh52}
+\end{figure}
+
+\begin{block}{Ví dụ minh họa 5.5}
+  Xét dữ liệu Kiểm tra Cao đẳng (Bảng~\ref{tab:TramAnh-collegetest}) với
+  $n = 87$ cá nhân và $p = 3$ biến: $X_1 =$ KH xã hội \& lịch sử,
+  $X_2 =$ ngôn ngữ và $X_3 =$ khoa học.
+
+  Hãy tính các khoảng tin cậy đồng thời $95\%$ cho $\mu_1, \mu_2, \mu_3$, khoảng
+  tin cậy cho hiệu trung bình $\mu_2 - \mu_3$ và thiết lập elip tin cậy cho
+  các cặp trung bình thành phần.
+\end{block}
+
+ \begin{table}[!htb]
+  \centering\small
+  \setlength{\tabcolsep}{7pt}
+  \renewcommand{\arraystretch}{1}
+  \caption{Dữ liệu Kiểm tra Cao đẳng}
+  \label{tab:TramAnh-collegetest}
+
+  \begin{tabular}{cccc|cccc|cccc}
+    \toprule
+    \textbf{CN} & $X_1$ & $X_2$ & $X_3$ &
+    \textbf{CN} & $X_1$ & $X_2$ & $X_3$ &
+    \textbf{CN} & $X_1$ & $X_2$ & $X_3$ \\
+    \midrule
+     1 & 468 & 41 & 26 & 30 & 574 & 61 & 28 & 59 & 441 & 55 & 22 \\
+     2 & 428 & 39 & 26 & 31 & 547 & 64 & 27 & 60 & 435 & 60 & 20 \\
+     3 & 514 & 33 & 21 & 32 & 580 & 64 & 28 & 61 & 501 & 54 & 21 \\
+     4 & 547 & 67 & 33 & 33 & 494 & 53 & 26 & 62 & 507 & 42 & 24 \\
+     5 & 614 & 61 & 27 & 34 & 554 & 51 & 21 & 63 & 620 & 73 & 36 \\
+     6 & 501 & 67 & 29 & 35 & 647 & 58 & 23 & 64 & 415 & 52 & 20 \\
+     7 & 421 & 46 & 22 & 36 & 507 & 65 & 23 & 65 & 554 & 62 & 30 \\
+     8 & 527 & 50 & 23 & 37 & 454 & 52 & 28 & 66 & 348 & 28 & 18 \\
+     9 & 527 & 53 & 19 & 38 & 427 & 57 & 21 & 67 & 468 & 49 & 25 \\
+    10 & 620 & 72 & 32 & 39 & 521 & 66 & 26 & 68 & 507 & 54 & 26 \\
+    11 & 587 & 65 & 31 & 40 & 468 & 57 & 14 & 69 & 527 & 47 & 31 \\
+    12 & 541 & 39 & 19 & 41 & 587 & 55 & 30 & 70 & 527 & 47 & 26 \\
+    13 & 561 & 53 & 16 & 42 & 507 & 61 & 31 & 71 & 435 & 50 & 28 \\
+    14 & 468 & 62 & 20 & 43 & 574 & 54 & 31 & 72 & 660 & 70 & 28 \\
+    15 & 614 & 65 & 28 & 44 & 587 & 53 & 23 & 73 & 733 & 73 & 33 \\
+    16 & 527 & 48 & 21 & 45 & 494 & 41 & 24 & 74 & 507 & 45 & 28 \\
+    17 & 507 & 32 & 27 & 46 & 541 & 47 & 25 & 75 & 527 & 62 & 29 \\
+    18 & 580 & 64 & 21 & 47 & 542 & 36 & 17 & 76 & 428 & 37 & 19 \\
+    19 & 507 & 59 & 21 & 48 & 362 & 28 & 17 & 77 & 481 & 48 & 23 \\
+    20 & 521 & 54 & 23 & 49 & 594 & 68 & 25 & 78 & 507 & 61 & 19 \\
+    21 & 574 & 52 & 23 & 50 & 501 & 25 & 26 & 79 & 527 & 66 & 23 \\
+    22 & 587 & 64 & 31 & 51 & 687 & 75 & 33 & 80 & 488 & 41 & 28 \\
+    23 & 488 & 51 & 27 & 52 & 633 & 52 & 31 & 81 & 607 & 69 & 28 \\
+    24 & 488 & 62 & 18 & 53 & 647 & 67 & 29 & 82 & 561 & 59 & 34 \\
+    25 & 587 & 56 & 26 & 54 & 647 & 65 & 34 & 83 & 614 & 70 & 23 \\
+    26 & 421 & 38 & 16 & 55 & 614 & 59 & 35 & 84 & 527 & 49 & 30 \\
+    27 & 481 & 52 & 26 & 56 & 633 & 65 & 28 & 85 & 474 & 41 & 16 \\
+    28 & 428 & 40 & 19 & 57 & 448 & 55 & 24 & 86 & 441 & 47 & 26 \\
+    29 & 640 & 65 & 25 & 58 & 445 & 51 & 19 & 87 & 607 & 67 & 32 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{4pt}
+  \begin{minipage}{0.95\linewidth}
+    \scriptsize
+    \centering \textit{Ghi chú:} CN là số thứ tự cá nhân; $X_1$: KHXH \& Lịch sử; $X_2$: Ngôn ngữ; $X_3$: Khoa học.\\
+    \textit{Nguồn:} Johnson \& Wichern (2007), Bảng dữ liệu do Richard W.\ Johnson cung cấp.
+  \end{minipage}
+\end{table}
+
+\noindent\textbf{Lời giải:} Từ dữ liệu ($n = 87, p = 3$), ta tính được vectơ
+trung bình mẫu và ma trận hiệp phương sai mẫu:
+\[
+  \bar{\mathbf{x}} = \begin{bmatrix} 526{,}29 \\ 54{,}69 \\ 25{,}13 \end{bmatrix},
+  \qquad
+  \mathbf{S} = \begin{bmatrix}
+    5808{,}06 & 597{,}84 & 222{,}03 \\
+     597{,}84 & 126{,}05 &  23{,}39 \\
+     222{,}03 &  23{,}39 &  23{,}11
+  \end{bmatrix}.
+\]
+Với $\alpha = 0{,}05$, giá trị tới hạn là:
+\[
+  \frac{p(n-1)}{n-p} F_{p,n-p}(\alpha)
+  = \frac{3(87-1)}{87-3} F_{3,84}(0{,}05)
+  = \frac{3(86)}{84}(2{,}7) = 8{,}29.
+\]
+
+\begin{itemize}
+  \item Khoảng tin cậy đồng thời $95\%$ cho $\mu_1, \mu_2, \mu_3$:
+  \begin{align*}
+    \text{Khoảng cho } \mu_1 &: \quad
+      526{,}29 \pm \sqrt{8{,}29}\sqrt{\frac{5808{,}06}{87}}
+      \implies 502{,}76 \le \mu_1 \le 549{,}82, \\
+    \text{Khoảng cho } \mu_2 &: \quad
+      54{,}69 \pm \sqrt{8{,}29}\sqrt{\frac{126{,}05}{87}}
+      \implies 51{,}22 \le \mu_2 \le 58{,}16, \\
+    \text{Khoảng cho } \mu_3 &: \quad
+      25{,}13 \pm \sqrt{8{,}29}\sqrt{\frac{23{,}11}{87}}
+      \implies 23{,}65 \le \mu_3 \le 26{,}61.
+  \end{align*}
+
+  \item Khoảng tin cậy cho hiệu trung bình $\mu_2 - \mu_3$: \\
+  Chọn $\mathbf{a}' = [0,\, 1,\, -1] \implies \mu_Z = \mu_2 - \mu_3$.
+  Áp dụng \eqref{eq:5-25}, ta được:
+  \begin{align*}
+    (\bar{x}_2 - \bar{x}_3)
+    &\pm \sqrt{\frac{p(n-1)}{n-p} F_{p,n-p}(\alpha)}
+         \sqrt{\frac{s_{22} + s_{33} - 2s_{23}}{n}} \\
+    &= (54{,}69 - 25{,}13) \pm
+       \sqrt{8{,}29}\sqrt{\frac{126{,}05 + 23{,}11 - 2(23{,}39)}{87}} \\
+    &= 29{,}56 \pm 3{,}12 \implies (26{,}44;\, 32{,}68).
+  \end{align*}
+
+  \item Dựng elip tin cậy cho cặp $(\mu_2, \mu_3)$: \\
+  Theo \eqref{eq:5-26}, phương trình elip cho cặp $(\mu_2, \mu_3)$ là:
+  \[
+    87 \begin{bmatrix} 54{,}69 - \mu_2 & 25{,}13 - \mu_3 \end{bmatrix}
+    \begin{bmatrix} 126{,}05 & 23{,}39 \\ 23{,}39 & 23{,}11 \end{bmatrix}^{-1}
+    \begin{bmatrix} 54{,}69 - \mu_2 \\ 25{,}13 - \mu_3 \end{bmatrix} \le 8{,}29.
+  \]
+  Triển khai vế trái, ta thu được:
+  \[
+    \begin{aligned}
+      0{,}849(54{,}69 - \mu_2)^2
+      &+ 4{,}633(25{,}13 - \mu_3)^2 
+      &- 2 \times 0{,}859(54{,}69 - \mu_2)(25{,}13 - \mu_3) \le 8{,}29.
+    \end{aligned}
+  \]
+\end{itemize}
+
+Thực hiện tương tự cho các cặp $(\mu_1, \mu_2)$ và $(\mu_1, \mu_3)$, các elip
+tin cậy $95\%$ cùng hình chiếu là các khoảng $T^2$ đồng thời được minh họa trên
+Hình~\ref{fig:TramAnh-hinh53}.
+
+\begin{figure}[!t]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}
+    % 1. Cặp (mu1, mu2) - Trên trái
+    \begin{axis}[
+      name=ax1,
+      width=6.8cm,
+      height=4.8cm,
+      axis lines=left,
+      axis line style={->},
+      tick align=outside,
+      xmin=490, xmax=560,
+      ymin=49.5, ymax=59.5,
+      xtick={500, 522, 544},
+      ytick={50, 54, 58},
+      xlabel={$\mu_1$},
+      ylabel={$\mu_2$},
+      every axis x label/.style={at={(ticklabel* cs:1.02)}, anchor=west},
+      every axis y label/.style={at={(ticklabel* cs:1.02)}, anchor=south},
+    ]
+      \addplot[domain=0:360, samples=120, smooth, blue, thick]
+        ({526.29 + 23.525*cos(x)}, {54.69 + 2.4215*cos(x) + 2.4794*sin(x)});
+      \draw[dashed, gray] (axis cs:502.76, 49.5) -- (axis cs:502.76, 58.6);
+      \draw[dashed, gray] (axis cs:549.82, 49.5) -- (axis cs:549.82, 58.6);
+      \draw[dashed, gray] (axis cs:495, 51.22) -- (axis cs:554, 51.22);
+      \draw[dashed, gray] (axis cs:495, 58.16) -- (axis cs:554, 58.16);
+    \end{axis}
+
+    % 2. Cặp (mu2, mu3) - Dưới trái
+    \begin{axis}[
+      name=ax2,
+      at={(0,-4.8cm)},
+      width=6.8cm,
+      height=4.8cm,
+      axis lines=left,
+      axis line style={->},
+      tick align=outside,
+      xmin=49.5, xmax=60,
+      ymin=22.8, ymax=27.6,
+      xtick={50.5, 54.5, 58.5},
+      ytick={23, 25, 27},
+      xlabel={$\mu_2$},
+      ylabel={$\mu_3$},
+      every axis x label/.style={at={(ticklabel* cs:1.02)}, anchor=west},
+      every axis y label/.style={at={(ticklabel* cs:1.02)}, anchor=south},
+    ]
+      \addplot[domain=0:360, samples=120, smooth, blue, thick]
+        ({54.69 + 3.4657*cos(x)}, {25.13 + 0.6431*cos(x) + 1.3374*sin(x)});
+      \draw[dashed, gray] (axis cs:51.22, 22.8) -- (axis cs:51.22, 26.9);
+      \draw[dashed, gray] (axis cs:58.16, 22.8) -- (axis cs:58.16, 26.9);
+      \draw[dashed, gray] (axis cs:50.2, 23.65) -- (axis cs:59, 23.65);
+      \draw[dashed, gray] (axis cs:50.2, 26.61) -- (axis cs:59, 26.61);
+    \end{axis}
+
+    % 3. Cặp (mu1, mu3) - Giữa phải
+    \begin{axis}[
+      name=ax3,
+      at={(7.5cm,-2.4cm)},
+      width=6.8cm,
+      height=4.8cm,
+      axis lines=left,
+      axis line style={->},
+      tick align=outside,
+      xmin=490, xmax=560,
+      ymin=22.8, ymax=27.6,
+      xtick={500, 522, 544},
+      ytick={23, 25, 27},
+      xlabel={$\mu_1$},
+      ylabel={$\mu_3$},
+      every axis x label/.style={at={(ticklabel* cs:1.02)}, anchor=west},
+      every axis y label/.style={at={(ticklabel* cs:1.02)}, anchor=south},
+    ]
+      \addplot[domain=0:360, samples=120, smooth, blue, thick]
+        ({526.29 + 23.525*cos(x)}, {25.13 + 0.8993*cos(x) + 1.1804*sin(x)});
+      \draw[dashed, gray] (axis cs:502.76, 22.8) -- (axis cs:502.76, 26.9);
+      \draw[dashed, gray] (axis cs:549.82, 22.8) -- (axis cs:549.82, 26.9);
+      \draw[dashed, gray] (axis cs:495, 23.65) -- (axis cs:554, 23.65);
+      \draw[dashed, gray] (axis cs:495, 26.61) -- (axis cs:554, 26.61);
+    \end{axis}
+  \end{tikzpicture}%
+  }
+  \caption{Các elip tin cậy $95\%$ cho các cặp trung bình và các khoảng $T^2$ đồng thời -- dữ liệu thi cao đẳng.}
+  \label{fig:TramAnh-hinh53}
+\end{figure}
