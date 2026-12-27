@@ -1,0 +1,104 @@
+\section[Khó khăn do sự phụ thuộc thời gian trong các quan sát đa biến]{Sự phụ thuộc thời gian của quan sát}
+
+\subsection{Vấn đề về sự phụ thuộc thời gian}
+
+\begin{block}{Giả thiết độc lập}
+Các phương pháp đã trình bày trong những phần trước đều giả sử các quan sát đa biến
+$\mathbf{X}_1, \mathbf{X}_2, \ldots, \mathbf{X}_n$ lập thành một mẫu ngẫu nhiên,
+tức là chúng độc lập với nhau.
+\end{block}
+
+Nếu các quan sát được thu thập theo thời gian, giả thiết này có thể không còn đúng.
+Sự phụ thuộc thời gian giữa các quan sát, dù chỉ ở mức độ vừa phải, cũng có thể gây ra
+những khó khăn nghiêm trọng cho các kiểm định, miền tin cậy và khoảng tin cậy đồng thời,
+vì tất cả đều được xây dựng trên giả định độc lập.
+
+\subsection{Mô hình tự hồi quy bậc 1 đa biến AR(1)}
+
+Để minh họa bản chất của vấn đề, ta xét trường hợp sự phụ thuộc thời gian được biểu diễn
+bằng mô hình tự hồi quy bậc 1 đa biến. Giả sử vector ngẫu nhiên $\mathbf{X}_t$
+cỡ $p \times 1$ tuân theo mô hình AR(1)
+\begin{equation}
+\mathbf{X}_t - \boldsymbol{\mu} = \boldsymbol{\Phi}(\mathbf{X}_{t-1} - \boldsymbol{\mu}) + \boldsymbol{\varepsilon}_t,
+\tag{5-42}
+\end{equation}
+trong đó:
+\begin{itemize}
+    \item $\boldsymbol{\varepsilon}_t$ là các vector độc lập, cùng phân phối, với
+    $E[\boldsymbol{\varepsilon}_t] = \mathbf{0}$ và
+    $\mathrm{Cov}(\boldsymbol{\varepsilon}_t) = \boldsymbol{\Sigma}_{\varepsilon}$;
+    \item mọi trị riêng của ma trận hệ số $\boldsymbol{\Phi}$ đều nằm trong khoảng từ $-1$ đến $1$.
+\end{itemize}
+
+Mô hình (5-42) liên hệ quan sát tại thời điểm $t$ với quan sát tại thời điểm $t-1$ thông qua
+ma trận hệ số $\boldsymbol{\Phi}$. Dưới giả thiết chuẩn đa biến, các quan sát độc lập nếu
+mọi phần tử của $\boldsymbol{\Phi}$ đều bằng $0$. Tên gọi \emph{tự hồi quy} xuất phát từ việc
+(5-42) có dạng một mô hình hồi quy đa biến, trong đó $\mathbf{X}_t$ là biến phụ thuộc và giá trị
+trước đó $\mathbf{X}_{t-1}$ là biến độc lập.
+
+\subsection{Hiệp phương sai và sự hội tụ trong mô hình AR(1)}
+
+Dưới mô hình này,
+$\mathrm{Cov}(\mathbf{X}_t, \mathbf{X}_{t-r}) = \boldsymbol{\Phi}^r \boldsymbol{\Sigma}_{\mathbf{x}}$,
+trong đó
+\[
+\boldsymbol{\Sigma}_{\mathbf{x}} = \sum_{j=0}^{\infty} \boldsymbol{\Phi}^j \boldsymbol{\Sigma}_{\varepsilon} \boldsymbol{\Phi}'^{\,j}.
+\]
+
+Theo Johnson và Langeland, các đại lượng mẫu hội tụ theo xác suất:
+\[
+\overline{\mathbf{X}} \xrightarrow{p} \boldsymbol{\mu}, \qquad
+\mathbf{S} = \frac{1}{n-1} \sum_{t=1}^{n} (\mathbf{X}_t - \overline{\mathbf{X}})(\mathbf{X}_t - \overline{\mathbf{X}})'
+\xrightarrow{p} \boldsymbol{\Sigma}_{\mathbf{x}}.
+\]
+Ngoài ra,
+\begin{equation}
+\mathrm{Cov}\left( n^{-1/2} \sum_{t=1}^{n} \mathbf{X}_t \right) \to
+(\mathbf{I} - \boldsymbol{\Phi})^{-1} \boldsymbol{\Sigma}_{\mathbf{x}}
++ \boldsymbol{\Sigma}_{\mathbf{x}} (\mathbf{I} - \boldsymbol{\Phi}')^{-1}
+- \boldsymbol{\Sigma}_{\mathbf{x}},
+\tag{5-43}
+\end{equation}
+và với $n$ lớn, $\sqrt{n}\,(\overline{\mathbf{X}} - \boldsymbol{\mu})$ có phân phối xấp xỉ chuẩn
+với vector kỳ vọng $\mathbf{0}$ và ma trận hiệp phương sai cho bởi (5-43).
+
+\subsection{Ảnh hưởng đến miền tin cậy}
+
+Để việc tính toán đơn giản, giả sử quá trình cơ sở có $\boldsymbol{\Phi} = \phi \mathbf{I}$
+với $\lvert \phi \rvert < 1$. Xét ellipsoid tin cậy $95\%$ danh nghĩa cho $\boldsymbol{\mu}$ khi mẫu lớn:
+\[
+\left\{ \text{mọi } \boldsymbol{\mu} \text{ sao cho }
+n(\overline{\mathbf{X}} - \boldsymbol{\mu})' \mathbf{S}^{-1} (\overline{\mathbf{X}} - \boldsymbol{\mu})
+\le \chi^2_p(0{,}05) \right\}.
+\]
+Nếu các quan sát độc lập, ellipsoid này có xác suất bao phủ mẫu lớn bằng $0{,}95$. Tuy nhiên,
+nếu các quan sát phụ thuộc theo mô hình tự hồi quy trên, xác suất bao phủ mẫu lớn trở thành
+\[
+P\left[ \chi^2_p \le (1-\phi)(1+\phi)^{-1} \chi^2_p(0{,}05) \right].
+\]
+
+Bảng dưới đây cho thấy xác suất bao phủ phụ thuộc vào hệ số $\phi$ và số biến $p$.
+
+\begin{table}[h!]
+\centering
+\caption{Xác suất bao phủ của ellipsoid tin cậy $95\%$ danh nghĩa (Bảng 5.10)}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$p$ & $\phi = -0{,}25$ & $\phi = 0$ & $\phi = 0{,}25$ & $\phi = 0{,}5$ \\
+\hline
+1 & 0,989 & 0,950 & 0,871 & 0,742 \\
+2 & 0,993 & 0,950 & 0,834 & 0,632 \\
+5 & 0,998 & 0,950 & 0,751 & 0,405 \\
+10 & 0,999 & 0,950 & 0,641 & 0,193 \\
+15 & 1,000 & 0,950 & 0,548 & 0,090 \\
+\hline
+\end{tabular}
+\end{table}
+
+Theo bảng trên, xác suất bao phủ có thể giảm xuống rất thấp, chẳng hạn còn $0{,}632$
+ngay cả trong trường hợp hai biến ($p=2$, $\phi = 0{,}5$).
+
+\begin{block}{Kết luận}
+Giả thiết độc lập là vô cùng quan trọng. Các kết quả dựa trên giả thiết này có thể gây hiểu lầm
+nghiêm trọng nếu thực tế các quan sát phụ thuộc lẫn nhau.
+\end{block}
