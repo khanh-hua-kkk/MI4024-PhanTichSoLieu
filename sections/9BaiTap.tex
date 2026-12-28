@@ -481,7 +481,106 @@ Khoảng tin cậy:
 lớn hơn chiều dài khoảng $12{,}5$ đến $13{,}8$ cm. Vì $m = 7$ nên để độ tin cậy chung của cả bảy
 phát biểu đạt ít nhất $95\%$, sáu khoảng cho từng trung bình cũng phải dùng $z(0{,}05/14) = 2{,}69$
 thay cho $2{,}64$ ở câu (c).
+% ================= BÀI TẬP 5.12 =================
+\subsection{Bài tập 5.12}
 
+\textbf{Đề bài.} Cho dữ liệu có một số thành phần bị thiếu (ký hiệu ``--''):
+\[
+\mathbf{X} = \begin{bmatrix} 3 & 6 & 0 \\ 4 & 4 & 3 \\ \text{--} & 8 & 3 \\ 5 & \text{--} & \text{--} \end{bmatrix}.
+\]
+Dùng thuật toán dự đoán -- ước lượng ở mục 5.7 để ước lượng $\boldsymbol{\mu}$ và $\boldsymbol{\Sigma}$: xác định các ước lượng ban đầu, sau đó lặp để tìm ước lượng sửa đổi đầu tiên.
+
+\subsubsection*{(a) Ước lượng ban đầu}
+
+Ở đây $n = 4$, $p = 3$. Trung bình của mỗi biến được tính từ các giá trị có sẵn:
+\[
+\tilde{\mu}_1 = \frac{3+4+5}{3} = 4, \qquad
+\tilde{\mu}_2 = \frac{6+4+8}{3} = 6, \qquad
+\tilde{\mu}_3 = \frac{0+3+3}{3} = 2.
+\]
+Thay các giá trị thiếu bằng trung bình tương ứng rồi tính hiệp phương sai với số chia $n = 4$:
+\[
+\tilde{\boldsymbol{\mu}} = \begin{bmatrix} 4 \\ 6 \\ 2 \end{bmatrix}, \qquad
+\tilde{\boldsymbol{\Sigma}} = \begin{bmatrix} 0{,}5 & 0 & 0{,}5 \\ 0 & 2 & 0 \\ 0{,}5 & 0 & 1{,}5 \end{bmatrix}.
+\]
+
+\subsubsection*{(b) Bước dự đoán}
+
+Với mỗi quan sát có giá trị thiếu, ký hiệu $(1)$ là phần thiếu và $(2)$ là phần có sẵn.
+
+\textbf{Quan sát $\mathbf{x}_3 = [\text{--}, 8, 3]'$ (thiếu $x_{31}$).} Ta có
+\[
+\tilde{\boldsymbol{\Sigma}}_{11} = 0{,}5, \qquad
+\tilde{\boldsymbol{\Sigma}}_{12} = \begin{bmatrix} 0 & 0{,}5 \end{bmatrix}, \qquad
+\tilde{\boldsymbol{\Sigma}}_{22} = \begin{bmatrix} 2 & 0 \\ 0 & 1{,}5 \end{bmatrix}.
+\]
+Theo (5-38):
+\[
+\tilde{x}_{31} = 4 + \begin{bmatrix} 0 & 0{,}5 \end{bmatrix}
+\begin{bmatrix} 2 & 0 \\ 0 & 1{,}5 \end{bmatrix}^{-1}
+\begin{bmatrix} 8 - 6 \\ 3 - 2 \end{bmatrix} = \frac{13}{3} \approx 4{,}333.
+\]
+Theo (5-39):
+\[
+\widetilde{x_{31}^2} = 0{,}5 - \frac{1}{6} + \left(\frac{13}{3}\right)^2 = \frac{172}{9},
+\]
+\[
+\widetilde{x_{31}x_{32}} = \frac{13}{3}\cdot 8 = \frac{104}{3}, \qquad
+\widetilde{x_{31}x_{33}} = \frac{13}{3}\cdot 3 = 13.
+\]
+
+\textbf{Quan sát $\mathbf{x}_4 = [5, \text{--}, \text{--}]'$ (thiếu $x_{42}$, $x_{43}$).} Lúc này
+\[
+\tilde{\boldsymbol{\Sigma}}_{11} = \begin{bmatrix} 2 & 0 \\ 0 & 1{,}5 \end{bmatrix}, \qquad
+\tilde{\boldsymbol{\Sigma}}_{12} = \begin{bmatrix} 0 \\ 0{,}5 \end{bmatrix}, \qquad
+\tilde{\boldsymbol{\Sigma}}_{22} = 0{,}5.
+\]
+Giá trị dự đoán:
+\[
+\begin{bmatrix} \tilde{x}_{42} \\ \tilde{x}_{43} \end{bmatrix}
+= \begin{bmatrix} 6 \\ 2 \end{bmatrix} + \begin{bmatrix} 0 \\ 0{,}5 \end{bmatrix}(0{,}5)^{-1}(5 - 4)
+= \begin{bmatrix} 6 \\ 3 \end{bmatrix}.
+\]
+Các đóng góp bậc hai:
+\[
+\widetilde{\mathbf{x}_4^{(1)}\mathbf{x}_4^{(1)\prime}}
+= \begin{bmatrix} 2 & 0 \\ 0 & 1{,}5 \end{bmatrix}
+- \begin{bmatrix} 0 \\ 0{,}5 \end{bmatrix}(0{,}5)^{-1}\begin{bmatrix} 0 & 0{,}5 \end{bmatrix}
++ \begin{bmatrix} 6 \\ 3 \end{bmatrix}\begin{bmatrix} 6 & 3 \end{bmatrix}
+= \begin{bmatrix} 38 & 18 \\ 18 & 10 \end{bmatrix},
+\]
+\[
+x_{41}\,[\tilde{x}_{42}, \tilde{x}_{43}] = 5\,[6, 3] = [30, 15].
+\]
+
+\textbf{Thống kê đủ.} Cộng đóng góp của cả bốn quan sát:
+\[
+\tilde{\mathbf{T}}_1 =
+\begin{bmatrix} 3 \\ 6 \\ 0 \end{bmatrix} +
+\begin{bmatrix} 4 \\ 4 \\ 3 \end{bmatrix} +
+\begin{bmatrix} 13/3 \\ 8 \\ 3 \end{bmatrix} +
+\begin{bmatrix} 5 \\ 6 \\ 3 \end{bmatrix}
+= \begin{bmatrix} 49/3 \\ 24 \\ 9 \end{bmatrix},
+\]
+\begin{align*}
+\tilde{\mathbf{T}}_2
+&= \begin{bmatrix} 9 & 18 & 0 \\ 18 & 36 & 0 \\ 0 & 0 & 0 \end{bmatrix}
++ \begin{bmatrix} 16 & 16 & 12 \\ 16 & 16 & 12 \\ 12 & 12 & 9 \end{bmatrix}
++ \begin{bmatrix} 172/9 & 104/3 & 13 \\ 104/3 & 64 & 24 \\ 13 & 24 & 9 \end{bmatrix}
++ \begin{bmatrix} 25 & 30 & 15 \\ 30 & 38 & 18 \\ 15 & 18 & 10 \end{bmatrix} \\
+&= \begin{bmatrix} 622/9 & 296/3 & 40 \\ 296/3 & 154 & 54 \\ 40 & 54 & 28 \end{bmatrix}.
+\end{align*}
+
+\subsubsection*{(c) Bước ước lượng}
+
+Theo (5-40), ước lượng sửa đổi đầu tiên là
+\[
+\tilde{\boldsymbol{\mu}} = \frac{1}{4}\tilde{\mathbf{T}}_1 \approx \begin{bmatrix} 4{,}083 \\ 6{,}000 \\ 2{,}250 \end{bmatrix}, \qquad
+\tilde{\boldsymbol{\Sigma}} = \frac{1}{4}\tilde{\mathbf{T}}_2 - \tilde{\boldsymbol{\mu}}\tilde{\boldsymbol{\mu}}'
+\approx \begin{bmatrix} 0{,}604 & 0{,}167 & 0{,}813 \\ 0{,}167 & 2{,}500 & 0{,}000 \\ 0{,}813 & 0{,}000 & 1{,}938 \end{bmatrix}.
+\]
+
+\textbf{Nhận xét.} So với ước lượng ban đầu, $\tilde{\mu}_1$ tăng từ $4$ lên khoảng $4{,}083$, $\tilde{\mu}_3$ tăng từ $2$ lên $2{,}25$, và các phương sai đều lớn hơn. Lý do là bước dự đoán đã tận dụng tương quan giữa các biến và tính thêm độ bất định của phần bị thiếu. Để thu được ước lượng cuối cùng, ta tiếp tục lặp cho đến khi $\tilde{\boldsymbol{\mu}}$ và $\tilde{\boldsymbol{\Sigma}}$ hầu như không đổi.
 % ================= BÀI TẬP 5.22 =================
 \subsection{Bài tập 5.22}
 
