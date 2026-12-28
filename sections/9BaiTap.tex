@@ -1,4 +1,57 @@
 \section{Bài tập}
+%BT 5.3
+\begin{block}{Bài 5.3}
+(a) Sử dụng công thức (5-15) để tính $T^2$ với dữ liệu trong bài 5.1. \\
+(b) Sử dụng dữ liệu trong bài 5.1 để tính $\Lambda$ trong công thức (5-13), từ đó tính Wilks' lambda.
+
+\vspace{6pt}
+Bài 5.1: Kiểm định giả thuyết $H_0 : \bm{\mu}' = [7, 11]$, với $\mathbf{X} = \begin{bmatrix} 2 & 12 \\ 8 & 9 \\ 6 & 9 \\ 8 & 10 \end{bmatrix}$.
+\end{block}
+
+\noindent\textbf{Giải:}
+
+\begin{itemize}
+\item Ta có:
+\[
+T^2 = \frac{(n - 1)\left|\displaystyle\sum_{j=1}^{n}(\mathbf{x}_j - \bm{\mu}_0)(\mathbf{x}_j - \bm{\mu}_0)'\right|}{\left|\displaystyle\sum_{j=1}^{n}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})'\right|} - (n - 1)
+\]
+với $n = 4$.
+
+\item Ta có: $\mathbf{x}_1 = \begin{bmatrix} 2 \\ 12 \end{bmatrix}$, $\mathbf{x}_2 = \begin{bmatrix} 8 \\ 9 \end{bmatrix}$, $\mathbf{x}_3 = \begin{bmatrix} 6 \\ 9 \end{bmatrix}$, $\mathbf{x}_4 = \begin{bmatrix} 8 \\ 10 \end{bmatrix}$. \\
+Khi đó:
+\[
+\bar{\mathbf{x}} = \frac{1}{4}\sum_{j=1}^{4}\mathbf{x}_j = \begin{bmatrix} (2 + 8 + 6 + 8)/4 \\ (12 + 9 + 9 + 10)/4 \end{bmatrix} = \begin{bmatrix} 6 \\ 10 \end{bmatrix}
+\]
+
+\item Tính: $(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})'$
+\begin{align*}
+j = 1 : \begin{bmatrix} 16 & -8 \\ -8 & 4 \end{bmatrix} &\qquad\qquad j = 2 : \begin{bmatrix} 4 & -2 \\ -2 & 1 \end{bmatrix} \\[6pt]
+j = 3 : \begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix} &\qquad\qquad j = 4 : \begin{bmatrix} 4 & 0 \\ 0 & 0 \end{bmatrix}
+\end{align*}
+\[
+\Rightarrow \left|\sum_{j=1}^{4}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})'\right| = \left|\begin{bmatrix} 24 & -10 \\ -10 & 6 \end{bmatrix}\right| = 44
+\]
+
+\item Tính: $(\mathbf{x}_j - \bm{\mu}_0)(\mathbf{x}_j - \bm{\mu}_0)'$
+\begin{align*}
+j = 1 : \begin{bmatrix} 25 & -5 \\ -5 & 1 \end{bmatrix} &\qquad\qquad j = 2 : \begin{bmatrix} 1 & -2 \\ -2 & 4 \end{bmatrix} \\[6pt]
+j = 3 : \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix} &\qquad\qquad j = 4 : \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}
+\end{align*}
+\[
+\Rightarrow \left|\sum_{j=1}^{4}(\mathbf{x}_j - \bm{\mu}_0)(\mathbf{x}_j - \bm{\mu}_0)'\right| = \left|\begin{bmatrix} 28 & -6 \\ -6 & 10 \end{bmatrix}\right| = 244
+\]
+\end{itemize}
+
+\noindent\textbf{(a)} Vậy $T^2 = \dfrac{(4 - 1) \times 244}{44} - (4 - 1) = \dfrac{150}{11} \approx 13.64$.
+
+\vspace{8pt}
+\noindent\textbf{(b)}
+\[
+\Lambda = \left(\frac{|\hat{\bm{\Sigma}}|}{|\hat{\bm{\Sigma}}_0|}\right)^{n/2} = \left(\frac{\left|\displaystyle\sum_{j=1}^{4}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})'\right|}{\left|\displaystyle\sum_{j=1}^{4}(\mathbf{x}_j - \bm{\mu}_0)(\mathbf{x}_j - \bm{\mu}_0)'\right|}\right)^{n/2} = \left(\frac{44}{244}\right)^{4/2} = \frac{121}{3721} \approx 0.0325
+\]
+\[
+\Rightarrow \text{Wilks' lambda}: \Lambda^{2/n} = \frac{11}{61} \approx 0.1803
+\]
 
 %BT 5-25 nội dung của chương 6
 % \section{ Bài tập 5.25: }
