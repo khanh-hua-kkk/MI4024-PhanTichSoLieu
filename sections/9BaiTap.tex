@@ -315,6 +315,49 @@
 %     \item \textbf{Kiểm soát chặt chẽ tỷ lệ sai lầm loại I tổng thể:}
 %     Biểu đồ elip và biểu đồ $T^2$ thiết lập chính xác xác suất báo động giả chung ở mức $\alpha = 0.05$ trên không gian 2 chiều đồng thời, tránh hiện tượng sai lệch mức ý nghĩa thực tế khi ghép nhiều biểu đồ đơn biến rời rạc.
 % \end{enumerate}
+
+% ================= BÀI TẬP 5.5 =================
+\subsection{Bài tập 5.5}
+\label{sec:bt55}
+
+\textbf{Đề bài.} Các đại lượng $\bar{\mathbf{x}}$, $\mathbf{S}$ và $\mathbf{S}^{-1}$ được cho trong Ví dụ 5.3 cho dữ liệu bức xạ lò vi sóng đã biến đổi. Thực hiện kiểm định giả thuyết
+\[
+H_0 : \boldsymbol{\mu}' = [0{,}55;\ 0{,}60]
+\]
+ở mức ý nghĩa $\alpha = 0{,}05$. Kết quả có phù hợp với elip tin cậy $95\%$ cho $\boldsymbol{\mu}$ trong Hình~\ref{fig:elip-lovisong} không? Giải thích.
+
+\textbf{Lời giải.} Ta có $n = 42$, $p = 2$ và
+\[
+\bar{\mathbf{x}} = \begin{bmatrix} 0{,}564\\ 0{,}603 \end{bmatrix}, \qquad
+\mathbf{S}^{-1} = \begin{bmatrix} 203{,}018 & -163{,}391\\ -163{,}391 & 200{,}228 \end{bmatrix}
+\]
+Bài toán kiểm định là $H_0 : \boldsymbol{\mu} = \boldsymbol{\mu}_0$ với $H_1 : \boldsymbol{\mu} \neq \boldsymbol{\mu}_0$, trong đó $\boldsymbol{\mu}_0' = [0{,}55;\ 0{,}60]$.
+
+\textit{Bước 1. Tính thống kê $T^2$.} Ta có
+\[
+\bar{\mathbf{x}} - \boldsymbol{\mu}_0 = \begin{bmatrix} 0{,}564 - 0{,}55\\ 0{,}603 - 0{,}60 \end{bmatrix} = \begin{bmatrix} 0{,}014\\ 0{,}003 \end{bmatrix}
+\]
+\[
+\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0) = \begin{bmatrix} 203{,}018(0{,}014) - 163{,}391(0{,}003)\\ -163{,}391(0{,}014) + 200{,}228(0{,}003) \end{bmatrix} = \begin{bmatrix} 2{,}3521\\ -1{,}6868 \end{bmatrix}
+\]
+Suy ra
+\[
+T^2 = n(\bar{\mathbf{x}} - \boldsymbol{\mu}_0)'\mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}_0) = 42\,[0{,}014;\ 0{,}003]\begin{bmatrix} 2{,}3521\\ -1{,}6868 \end{bmatrix} = 42(0{,}02787) = 1{,}17
+\]
+
+\textit{Bước 2. Tính giá trị tới hạn.} Với $\alpha = 0{,}05$, $F_{2,40}(0{,}05) = 3{,}23$, nên
+\[
+\frac{(n-1)p}{n-p}F_{p,n-p}(0{,}05) = \frac{41(2)}{40}(3{,}23) = 6{,}62
+\]
+
+\textit{Bước 3. Kết luận.} Vì $T^2 = 1{,}17 < 6{,}62$ nên ta không bác bỏ $H_0$ ở mức ý nghĩa $5\%$. Vậy $\boldsymbol{\mu}_0' = [0{,}55;\ 0{,}60]$ là một giá trị hợp lý của vector kỳ vọng $\boldsymbol{\mu}$.
+
+\textit{Bước 4. Đối chiếu với elip tin cậy.} Kết quả này hoàn toàn phù hợp với Hình~\ref{fig:elip-lovisong}: điểm $\boldsymbol{\mu}_0' = [0{,}55;\ 0{,}60]$ (tam giác đen) nằm bên trong elip tin cậy $95\%$.
+
+\begin{block}{Giải thích}
+Miền tin cậy $95\%$ (5-18) chính là tập hợp mọi $\boldsymbol{\mu}_0$ mà kiểm định $T^2$ ở mức $\alpha = 0{,}05$ không bác bỏ $H_0$. Tại $\boldsymbol{\mu}_0' = [0{,}55;\ 0{,}60]$, vế trái của (5-18) bằng $T^2 = 1{,}17 \le 6{,}62$, nên $\boldsymbol{\mu}_0$ thuộc elip. Như vậy, ``không bác bỏ $H_0$'' và ``$\boldsymbol{\mu}_0$ nằm trong elip tin cậy'' là hai cách phát biểu của cùng một sự kiện.
+\end{block}
+
 % ================= BÀI TẬP 5.9 =================
 \subsection{Bài tập 5.9}
 
