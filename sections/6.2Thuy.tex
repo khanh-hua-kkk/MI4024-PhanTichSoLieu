@@ -1,3 +1,4 @@
+
 \subsection{Cơ sở lý thuyết về Biểu đồ kiểm soát chất lượng đa biến}
 
 % ==================== SUBSECTION 1.1: 5.6.2 SUBSAMPLE MEANS ====================
@@ -198,7 +199,7 @@ Cần lưu ý sự khác biệt một thừa số $m$ giữa ngưỡng của d�
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.84\textwidth]{figures/fig1_ucl_convergence.pdf}
+    \includegraphics[width=0.84\textwidth]{fig1_ucl_convergence.pdf}
     \caption{So sánh giới hạn kiểm soát trên $\UCL$ của biểu đồ $T^2$ trung bình mẫu con giữa Giai đoạn I, Giai đoạn II và ngưỡng xấp xỉ $\chi_2^2(0.05) = 5.991$ theo số mẫu con $n$ (minh họa với $m = 5$, $p = 2$, $\alpha = 0.05$).}
     \label{fig:ucl-convergence}
 \end{figure}
@@ -212,9 +213,9 @@ Cần lưu ý sự khác biệt một thừa số $m$ giữa ngưỡng của d�
     \renewcommand{\arraystretch}{1.42}
     \footnotesize
     \setlength{\tabcolsep}{4pt}
-    \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.35cm} >{\centering\arraybackslash}p{4.05cm} >{\raggedright\arraybackslash}X}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}p{2.35cm} >{\centering\arraybackslash}p{4.65cm} >{\raggedright\arraybackslash}p{8.0cm}}
         \toprule
-        \rowcolor{TableHead}
+        \rowcolor{TableHead!15}
         \textbf{Trường hợp} & \textbf{Thống kê kiểm soát} & \textbf{Giới hạn kiểm soát trên ($\UCL$) / Ngưỡng Elip ($\alpha$)} \\
         \midrule
         Cá thể --- GĐ I \newline ($m=1$, $p$ biến)
@@ -237,6 +238,6 @@ Cần lưu ý sự khác biệt một thừa số $m$ giữa ngưỡng của d�
             & Elip ($p=2$, 5-37): $\frac{(n+1)(m-1)2}{m(nm-n-1)}F_{2,\,nm-n-1}(\alpha) \approx \frac{\chi_2^2(\alpha)}{m}$ \newline
               Biểu đồ $T^2$: $\frac{(n+1)(m-1)p}{nm-n-p+1}F_{p,\,nm-n-p+1}(\alpha) \approx \chi_p^2(\alpha)$ \\
         \bottomrule
-    \end{tabularx}
+    \end{tabular}
 \end{table}
 \FloatBarrier
